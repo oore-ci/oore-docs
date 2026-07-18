@@ -3,7 +3,7 @@ status: implemented
 description: 'A minimal checklist to help alpha testers file reproducible reports on their first try.'
 ---
 
-# Issue Report Checklist
+# Report an issue
 
 Before filing a report on GitHub, use this checklist to ensure the team has enough information to reproduce and fix the issue quickly.
 
@@ -46,7 +46,7 @@ Before filing, try these high-level checks:
 
 - Is the daemon running? (`oore status`)
 - Is your browser online?
-- If using a temporary tunnel, did you check the [tunnel troubleshooting example](/getting-started/public-alpha#tunnel-troubleshooting) in the Public Alpha guide?
+- If using a temporary tunnel, did you check the [tunnel troubleshooting example](/operations/release-channels#tunnel-troubleshooting)?
 
 ## Where to file
 

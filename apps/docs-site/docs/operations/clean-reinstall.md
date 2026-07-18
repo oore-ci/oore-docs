@@ -3,7 +3,7 @@ status: implemented
 description: 'Clean reinstall guide for alpha users'
 ---
 
-# Clean Reinstall Guide for Alpha Users
+# Clean reinstall
 
 If you need to reset your Oore CI instance after a mis‑configuration or a failed setup, follow these steps. **Warning:** This will permanently delete all data, including projects, builds, users, and signing credentials.
 
@@ -58,5 +58,5 @@ You should see an empty instance with no projects.
 
 **Links**
 
-- Linked from the [Public Alpha guide](/getting-started/public-alpha) under _Troubleshooting_.
+- Linked from [release channels](/operations/release-channels) under _Troubleshooting_.
 - Also referenced in [Operations → Troubleshooting](/operations/troubleshooting).

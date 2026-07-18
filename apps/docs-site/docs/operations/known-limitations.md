@@ -3,7 +3,7 @@ status: implemented
 description: 'Current public-alpha limitations and constraints for Oore CI v0.1.x.'
 ---
 
-# Known Alpha Limitations (v0.1.x)
+# Known limitations
 
 This page lists intentional constraints and known gaps for the current public alpha.
 
@@ -45,4 +45,4 @@ This page lists intentional constraints and known gaps for the current public al
 File actionable feedback in GitHub Issues:
 
 - <https://github.com/oore-ci/oore.build/issues>
-- [Alpha Feedback Playbook](/getting-started/alpha-feedback-playbook)
+- [Alpha feedback playbook](/operations/alpha-feedback)

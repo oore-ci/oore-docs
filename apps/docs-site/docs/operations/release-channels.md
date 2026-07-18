@@ -3,7 +3,7 @@ status: implemented
 description: 'Public alpha release notes + the fastest paths to first success (and how to avoid common setup blockers).'
 ---
 
-# Public Alpha (v0.1.x)
+# Public alpha and release channels
 
 Oore CI is in **public alpha**.
 
@@ -12,7 +12,7 @@ Oore CI is in **public alpha**.
 
 If you’re evaluating Oore CI, this page is the shortest path to your first green build.
 
-Before broader rollout, review: [Known Alpha Limitations](/getting-started/known-limitations).
+Before broader rollout, review the [known limitations](/operations/known-limitations).
 
 ## Release Channels
 
@@ -139,7 +139,7 @@ If you use `cloudflared` as a temporary HTTPS tunnel for Hosted UI testing, chec
    - **Fix**: Ensure your backend URL in `ci.oore.build` starts with `https://`.
    - **Check**: Look for the `trycloudflare.com` URL in your terminal logs.
 
-For a full reset of your Oore CI instance, see the [Clean Reinstall Guide](/getting-started/clean-reinstall).
+For a full reset of your Oore CI instance, see [Clean reinstall](/operations/clean-reinstall).
 
 Continue with:
 
@@ -173,5 +173,5 @@ Use:
 
 ## How to report issues and security findings
 
-- Bugs/UX issues: GitHub issues (use the [Alpha Feedback Playbook](/getting-started/alpha-feedback-playbook))
+- Bugs and UX issues: GitHub issues (use the [alpha feedback playbook](/operations/alpha-feedback))
 - Security reports: follow [SECURITY.md](https://github.com/oore-ci/oore.build/blob/master/SECURITY.md) (private disclosure)

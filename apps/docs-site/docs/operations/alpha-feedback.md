@@ -3,7 +3,7 @@ status: implemented
 description: 'How to file actionable alpha feedback with the minimum evidence needed to reproduce and fix issues quickly.'
 ---
 
-# Alpha Feedback Playbook
+# Alpha feedback playbook
 
 Use this checklist when filing public alpha feedback so issues are reproducible on first pass.
 
