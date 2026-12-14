@@ -8,3 +8,11 @@ count.txt
 .wrangler
 playwright-report
 test-results
+
+# Materialized from the core contract at setup time
+/public/openapi.json
+/public/schema/oore-yaml-v2.json
+/content/docs/reference/cli/commands.mdx
+/content/docs/reference/config/oore-yaml-v2.mdx
+/content/docs/reference/webhooks.mdx
+/content/docs/reference/(product-values)/errors.mdx

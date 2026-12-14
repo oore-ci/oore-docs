@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    ".astro/**",
+    "dist/**",
+    ".github/**",
+    "public/openapi.json",
+    "content/docs/reference/cli/commands.mdx"
+  ]
+}

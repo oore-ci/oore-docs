@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    ".agent/**",
+    ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".continue/**",
+    ".cursor/**",
+    ".gemini/**",
+    ".opencode/**",
+    ".pi/**",
+    ".roo/**",
+    ".windsurf/**",
+    "**/.nx/**",
+    "**/.svelte-kit/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/snap/**",
+    "**/vite.config.*.timestamp-*.*",
+    "**/tools/oxlint/anti-slop/**",
+    "**/generated/**",
+    "**/routeTree.gen.ts"
+  ],
+  "jsPlugins": ["oxlint-tailwindcss"],
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "src/styles.css"
+    }
+  },
+  "rules": {
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-duplicate-classes": "error",
+    "tailwindcss/no-contradicting-variants": "error",
+    "tailwindcss/no-unnecessary-whitespace": "error",
+    "tailwindcss/no-deprecated-classes": "error",
+    "tailwindcss/enforce-sort-order": "error",
+    "tailwindcss/enforce-canonical": "error",
+    "tailwindcss/enforce-shorthand": "error"
+  },
+  "plugins": ["react", "import", "react-perf", "oxc", "promise", "typescript"]
+}
