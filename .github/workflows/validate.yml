@@ -4,12 +4,17 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      core_sha:
+        description: Optional full oore-ci/oore commit for a paired preview
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: validate-${{ github.event_name }}-${{ github.ref }}-${{ inputs.core_sha }}
   cancel-in-progress: true
 
 jobs:
@@ -20,11 +25,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          path: docs
+      - name: Validate optional preview revision
+        env:
+          CORE_SHA: ${{ inputs.core_sha }}
+        run: |
+          [[ -z "$CORE_SHA" || "$CORE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+      - name: Read core contracts
+        id: core
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: oore-ci/oore
+          ref: ${{ inputs.core_sha || 'master' }}
+          path: core
+          sparse-checkout: contracts
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.4
-      - run: make setup
-      - run: make validate
+      - name: Build and validate against core
+        working-directory: docs
+        run: make setup validate CORE_DIR=../core
+      - name: Upload static preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-preview-${{ github.sha }}-${{ steps.core.outputs.commit }}
+          path: docs/dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+          overwrite: true

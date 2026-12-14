@@ -42,8 +42,29 @@ the pipeline schema and reference, error codes and webhook examples.
 Run `make validate` before submitting changes. It checks formatting, lint,
 tests, types, the static build and its Markdown and reference outputs.
 `make build` writes `dist/`. Core owns release selection and Pages deployment.
-During the extraction, core continues publishing its bundled site while
-checking this repository's build against it.
+Core releases use the docs commit in `tools/docs.commit` and the contracts
+from the release itself. After a successful push validation on `main`,
+core's sync workflow proposes a pin update for review.
+
+## Cross-repository previews
+
+PRs and pushes build against the current `oore-ci/oore` master contracts.
+CI checks the CLI usage blocks in the reference guides and compares the
+rendered API pages with the OpenAPI operations. Download the seven-day
+`docs-preview-<docs-sha>-<core-sha>` artifact to inspect the static site.
+
+For a paired change, run **Validate** on your docs branch with the full
+core commit SHA. The workflow reads the contract files from that revision.
+Locally, extract the core PR's `docs-contracts-<sha>` artifact and run
+
+```sh
+make sync-reference CONTRACTS_DIR=/path/to/extracted-contracts
+make validate
+make preview
+```
+
+Use the directory containing `openapi.json`. Run `make sync-reference`
+without overrides to return to the development pin. Previews never deploy.
 
 ## History
 
