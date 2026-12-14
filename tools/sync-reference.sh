@@ -3,7 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ -n "${CORE_DIR:-}" ]]; then
+if [[ -n "${CONTRACTS_DIR:-}" ]]; then
+  [[ -z "${CORE_DIR:-}" ]] || { echo "Choose either CONTRACTS_DIR or CORE_DIR" >&2; exit 1; }
+  contracts="$CONTRACTS_DIR"
+  echo "Reading preview contracts from $contracts"
+elif [[ -n "${CORE_DIR:-}" ]]; then
   contracts="$CORE_DIR/contracts"
   echo "Reading local contracts from $contracts"
 else

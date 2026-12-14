@@ -3,6 +3,7 @@
 // llms-full.txt carries every authored page and the API operation index.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { apiProblems } from './reference-coverage'
 
 const dist = path.resolve(import.meta.dir, '../dist')
 const origin = 'https://docs.oore.build'
@@ -64,11 +65,17 @@ for (const page of authored) {
 const operations = htmlPages.filter((page) =>
   page.startsWith('openapi/operations/'),
 )
+const spec = JSON.parse(readFileSync(path.join(dist, 'openapi.json'), 'utf8'))
+const pages = new Map<string, string>()
 for (const page of operations) {
+  const markdown = path.join(dist, page.replace(/\.html$/, '.md'))
+  pages.set(path.basename(page, '.html'), readFileSync(markdown, 'utf8'))
   const url = `${origin}/${page.replace(/\.html$/, '.md')}`
   if (!full.includes(`(${url})`))
     failures.push(`llms-full.txt does not index ${url}`)
 }
+
+failures.push(...apiProblems(spec, pages))
 
 for (const file of [
   ...htmlPages.map((page) => page.replace(/\.html$/, '.md')),
