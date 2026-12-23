@@ -146,8 +146,9 @@ The audit log records each approval, refusal and token.
 For the chat app's developers, Oore follows the authorization part of MCP
 revision `2026-07-28`:
 
+- OAuth is offered only over HTTPS, or on the daemon's own computer.
 - `/mcp` answers `401` with `WWW-Authenticate: Bearer resource_metadata=...`
-  when there is no valid token.
+  and the scopes to ask for when there is no valid token.
 - Protected resource metadata is at
   `/.well-known/oauth-protected-resource/mcp` (and at
   `/.well-known/oauth-protected-resource`). The daemon is its own
@@ -161,7 +162,8 @@ revision `2026-07-28`:
 - Public clients only (`token_endpoint_auth_method: none`), authorization
   code with PKCE `S256`, and the `resource` parameter set to `<OORE_URL>/mcp`.
   Redirect URIs must be HTTPS or `http://localhost`, and must match one in the
-  document exactly. The authorization response carries `iss`.
+  document. Only the port of a `localhost` address may differ. The
+  authorization response carries `iss`.
 - Scopes are the token abilities: `read`, `build`, `release_operate`,
   `release_manage` and `manage`. They only suggest what to tick; the person
   approving decides.
@@ -202,12 +204,14 @@ Read tools change nothing:
 | `diagnose_build`               | Why a build failed: step, exit code, cause, fix, log tail, failed tests. |
 | `wait_for_build`               | Waits up to about 50 seconds, then says whether to ask again.            |
 | `list_artifacts`               | Files a build produced.                                                  |
-| `get_install_link`             | A short-lived install link for an artifact.                              |
 | `list_releases`, `get_release` | Store releases and what can be done next.                                |
 | `get_store_readiness`          | Whether a pipeline can publish, and what blocks it.                      |
 | `validate_pipeline_file`       | Checks the text of an `.oore.yaml`.                                      |
 | `list_workflows`               | Workflows a pipeline can run at a branch or commit.                      |
 | `list_tester_groups`           | Tester groups a build can be sent to.                                    |
+
+`get_install_link` gives a short-lived install link for an artifact. It is not
+marked read-only, because anyone with the link can install the build.
 
 Build tools need a role that may run builds and a token with the `build`
 ability. QA viewers do not see them:
@@ -251,7 +255,8 @@ ran.
 Apps and pipelines can be given by name or ID. Results are kept small: builds
 leave out their full configuration, and log tools say when lines were left
 out and how to read more. A failed call answers with the API's error `code`,
-its HTTP `status` and a `hint`.
+its HTTP `status` and a `hint`. Arguments a tool does not know are refused, not
+ignored. Each token may make 240 tool calls a minute.
 
 The server also offers the [`.oore.yaml` version 2
 reference](/reference/config/oore-yaml-v2) as a resource, and a **Diagnose this
@@ -286,7 +291,8 @@ The token is wrong, expired or revoked. Create a new one.
 
 **A chat app says it cannot reach the authorization server**
 
-**Public URL** is not set, or is not the HTTPS address the chat app uses.
+**Public URL** is not set, or is not the HTTPS address the chat app uses. Oore
+does not offer sign-in over plain HTTP.
 Oore names that address as the authorization server and the resource; it must
 match `<OORE_URL>` exactly.
 
@@ -300,7 +306,8 @@ says.
 **`403` and `origin_not_allowed`**
 
 The request came from a web page on another address. Browsers may only call
-`/mcp` from the Oore instance's own address. Desktop agents send no `Origin`
+`/mcp` from the **Public URL**, an allowed frontend origin or the same
+computer. Desktop agents send no `Origin`
 and are not affected.
 
 **A tool answers `404` for an app or build you expect**
