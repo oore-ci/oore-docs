@@ -12,7 +12,8 @@ same TestFlight build. Nothing is rebuilt or uploaded again, so what users
 get is exactly what testers checked.
 
 The API and the CLI call a track an **environment**
-(`/environments`, `environment_id`). The web app calls it a track.
+(`/environments`, `environment_id`). In the web app, the tracks of an app are
+the steps of its **Path**, on the **Releases** tab.
 
 Apps without tracks keep working as before: each pipeline's
 publish settings decide where its uploads go.
@@ -34,13 +35,24 @@ publish settings decide where its uploads go.
 
 ## 1. Add tracks
 
-Tracks have no screen in the web app yet. Add them with the
-[Create environment](/openapi/operations/create_project_environment)
-operation, shown below, and change one in place with
-[Update environment](/openapi/operations/update_project_environment). Each
-has a name, a key, a store and where it goes (`track`), `approval_required`
-where someone must sign off (see [Choose who approves](#choose-who-approves)),
-and a rollout policy. Add them in promotion order, for example:
+1. Open the app and its **Releases** tab.
+2. Under **Path**, select **Add step**.
+3. Enter a **Name** and choose the **Store**. The store is fixed once the
+   step is saved.
+4. In **Goes to**, choose the store's track. For **TestFlight group**, enter
+   the group's name. For **Closed testing**, enter the **Track name** if it is
+   not `closed`.
+5. For **Production**, **Open testing** and **App Store**, set the rollout:
+   - **Opens to, in percent** is the list of steps, such as `5, 20, 50, 100`.
+   - **Time between** is the number of hours from one step to the next.
+   - **Stop at a crash rate of** halts the rollout at that rate.
+6. Turn on **Needs approval** if someone must sign off. See
+   [Choose who approves](#choose-who-approves).
+7. Select **Save**.
+
+Add the steps in promotion order, or reorder them with **Move up** and
+**Move down** in a step's menu. **Edit** and **Delete step** are there too.
+For example, with the keys that Oore makes from the names:
 
 | Name       | Key          | Play track   | Approval | Rollout                           |
 | ---------- | ------------ | ------------ | -------- | --------------------------------- |
@@ -48,7 +60,8 @@ and a rollout policy. Add them in promotion order, for example:
 | Beta       | `beta`       | `open`       | On       | 50%, then 100% after 12 hours     |
 | Production | `production` | `production` | On       | 1, 5, 20, 50, 100% every 24 hours |
 
-The key is fixed once created. A pipeline file uploads straight to a track
+The key is fixed once created. The web app makes it from the name, so set your
+own through the API when a file needs another one. A pipeline file uploads straight to a track
 with `publish: { environment: <key> }`; see
 [Publish to a track](/reference/config/oore-yaml-v2#publish-to-a-track).
 Each store destination belongs to at most one track. Google Play runs staged
@@ -57,7 +70,7 @@ and custom tracks a promotion is always a full release, so Oore refuses a
 staged rollout policy for those tracks when you save them, instead of Play
 refusing it in the middle of a promotion.
 
-App Store tracks go to one of two places, named in `track`:
+App Store tracks go to one of two places, named in `track` in the API:
 
 | Name       | Key          | Goes to              | Approval | Rollout                        |
 | ---------- | ------------ | -------------------- | -------- | ------------------------------ |
@@ -72,11 +85,14 @@ App Store tracks go to one of two places, named in `track`:
   than one step turns on Apple's phased release, over seven days on Apple's
   schedule (1, 2, 5, 10, 20, 50, 100%); without one the version goes to
   everyone once Apple approves it. Oore's steps and interval do not change
-  Apple's schedule. Set `submit_for_review` to submit the version for App
+  Apple's schedule. Turn on **Send for review** (`submit_for_review`) to submit the version for App
   Review after the build is attached; otherwise it waits for you to submit
   it in App Store Connect. Submit for review is only available here.
 
-For example:
+For automation, use the
+[Create environment](/openapi/operations/create_project_environment) and
+[Update environment](/openapi/operations/update_project_environment)
+operations:
 
 ```bash
 curl -X POST "$OORE_URL/v1/projects/$PROJECT_ID/environments" \
@@ -115,7 +131,8 @@ The app's **Releases** tab lists the newest release of every track, under
    in its menu.
 3. In **To**, choose the target track. The list shows only tracks in the
    store the build was released to.
-4. In **Reason**, say why, such as `QA signed off on 2.4.0`.
+4. In **Reason**, say why, such as `QA signed off on 2.4.0`. **What the store
+   says** lists anything the store would refuse.
 5. Select **Promote**. When the target requires approval, the button reads
    **Ask to promote** and the promotion waits for an approver.
 
@@ -173,7 +190,7 @@ approval, so the new release does not wait again.
 ### Choose who approves
 
 By default any app maintainer approves. To narrow or widen that, set the
-track's `approvers`:
+track's `approvers` through the API; the web app has no field for them yet:
 
 - `role`: `maintainer`, or `developer` for developers and maintainers. Leave
   it out for only named approvers.

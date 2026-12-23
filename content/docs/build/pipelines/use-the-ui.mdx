@@ -47,19 +47,21 @@ and opens the build page. A starter that needs signing first is added with
 
 ## 4. Change what it builds
 
-A pipeline from a starter builds from settings Oore keeps. Open the pipeline
-to change them:
+A pipeline from a starter builds from settings Oore keeps. Open the
+pipeline's **Setup** tab to change them:
 
 - **Builds** > **Change** for the build command of each platform and the
   **Files** each build keeps, as patterns separated by commas.
 - **iOS signing** and **Android signing** > **Change** for the certificate
   or keystore, from the app's signing library.
 - **App Store** and **Google Play** > **Change** for store uploads.
-- **Edit** in the pipeline's menu for its name, the events and branches that
-  start it, and the minutes after which a build stops.
+- **Rules** > **Change** for what starts it, including schedules, who approves
+  its builds, how many run at once, and how large its files may get.
+- **Edit** in the pipeline's menu for its name and the minutes after which a
+  build stops.
 
 Everything else, such as commands before and after the build, variables, the
-Flutter version, schedules, and runner labels, is set in a pipeline file. See
+Flutter version, and runner labels, is set in a pipeline file. See
 [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml). The same
 settings can be changed over the API, as listed in
 [Pipeline settings](/reference/config/pipeline-settings).

@@ -37,10 +37,9 @@ instance owner turns them on and adds a provider.
 4. Enter the **API key**. A local server such as Ollama may not need one.
 5. Select **Save**.
 
-To check the key without waiting for a failed build, an owner makes one
-short call with the
-[Test AI settings](/openapi/operations/test_ai_settings) operation. It
-returns the model that answered, or the provider's error.
+To check the key without waiting for a failed build, select **Test** next to
+**AI explanations** after you save. It makes one short call, then says which
+model answered or shows the provider's error.
 
 Oore stores the key encrypted and never returns it. The settings show only its
 last four characters. If you change the provider or the address, Oore drops

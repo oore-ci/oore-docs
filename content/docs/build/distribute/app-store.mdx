@@ -97,7 +97,7 @@ version.
 
 Release notes belong to the app version, not the pipeline or one build. Every
 build of 2.5.1 sends the notes of 2.5.1: drafted from commits, written
-through the API, or read from a `CHANGELOG.md` section that `.oore.yaml`
+in Oore, or read from a `CHANGELOG.md` section that `.oore.yaml`
 names.
 TestFlight and the App Store get every language; Apple does not take "What's
 New" on an app's first version. See
@@ -106,8 +106,8 @@ New" on an app's first version. See
 ## Ready to submit?
 
 Before a long build, check what Apple or Google would refuse, such as
-unanswered age rating questions.
-[`oore pipeline readiness`](/reference/cli/oore-pipeline-readiness) prints
+unanswered age rating questions. The pipeline's **Setup** tab lists it under
+**What the stores say**. [`oore pipeline readiness`](/reference/cli/oore-pipeline-readiness) prints
 the list for a pipeline or workflow that uploads to a store, each line with a
 link to the page that fixes it.
 

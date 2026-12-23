@@ -64,9 +64,10 @@ still downloadable.
 
 Retention never removes a build that a release still needs: one with a
 release in progress, or the version that is live on a store track. Anyone
-who can share a build's files can also keep it with the
-[Keep build](/openapi/operations/keep_build) operation, so retention leaves
-it alone until someone stops keeping it.
+who can share a build's files can also select **Keep files** in the build's
+menu, or use the [Keep build](/openapi/operations/keep_build) operation.
+Retention then leaves the build alone until someone selects **Stop keeping
+files**.
 
 Changing an app's linked source does not rewrite an active build's checkout
 identity. Queued work tied to the previous source is canceled rather than
