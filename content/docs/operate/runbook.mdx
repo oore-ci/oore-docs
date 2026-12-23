@@ -31,14 +31,14 @@ going. Each section says what to do, then links to the full page.
 4. **Watch the release.** The build page and the app's **Releases** tab show
    each store's state. The table below says what each state means.
 5. **Roll out.** A Play release with a schedule raises its share on its own.
-   **Update rollout** sets an exact share, **Pause** and **Halt rollout** stop
+   **Raise** sets an exact share, **Pause** and **Halt** stop
    it, and **Release to everyone** finishes it. See
    [Tracks and rollouts](/build/distribute/environments).
-6. **If something is wrong**, choose **Halt rollout**, then build the fix
+6. **If something is wrong**, choose **Halt**, then build the fix
    from a branch. See [Freeze, fix and record releases](/build/distribute/release-safety).
 
 Hold all releases with **Freeze releases** in the app's menu, for example
-during a sale or while nobody is around to watch a rollout. **Halt rollout**
+during a sale or while nobody is around to watch a rollout. **Halt**
 and **Pause** still work during a freeze.
 
 ### Release states
@@ -52,7 +52,7 @@ and **Pause** still work during a freeze.
 | Approved    | Review passed and the release waits for someone to release it             | **Release now**                                                                      |
 | Rejected    | Review rejected it                                                        | Read Apple's reasons, fix, then run a new build or **Resubmit for review**           |
 | Rolling out | Out to a share of users                                                   | Watch crash rates, then raise or **Release to everyone**                             |
-| Paused      | The rollout waits at its current share                                    | **Resume**, or **Halt rollout**                                                      |
+| Paused      | The rollout waits at its current share                                    | **Resume**, or **Halt**                                                              |
 | Halted      | No new users get this version. People who have it keep it                 | **Resume**, ship a hotfix, or build the previous version again                       |
 | Complete    | Out to everyone on the track                                              | Nothing                                                                              |
 | Failed      | Oore stopped trying. The reason is on the release and in the notification | Fix the reason, then build and release again                                         |
@@ -72,7 +72,7 @@ and **Pause** still work during a freeze.
 | Screenshots are missing for a device size                              | Add them in the store listing                                              |
 | That version or build number was uploaded before                       | Raise the build number in `pubspec.yaml` and build again                   |
 
-## Warnings on Home
+## Warnings in the Inbox
 
 | Warning                               | What to do                                                                                                                 |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -81,7 +81,7 @@ and **Pause** still work during a freeze.
 | A certificate or profile expires soon | Replace it under **Signing and stores** on the app's **Settings** tab before release builds fail                           |
 | A TestFlight build expires soon       | Release a newer build to testers                                                                                           |
 | A build stays **Queued**              | No online runner has the labels the pipeline asks for. Start that runner, or change the pipeline's labels                  |
-| Tester feedback on Home               | Open the build it names                                                                                                    |
+| Tester notes on a build               | Open the build it names                                                                                                    |
 
 To get these in Slack or email as well, add a channel in **Settings >
 Notifications** with at least **Build failed**, **Release failed**, **Release
@@ -165,7 +165,7 @@ password manager.
 - At least two people hold the **Owner** or **Admin** instance role, so no one
   needs the setup person's account. See [Roles](/team/roles).
 - A notification channel sends the events listed under
-  [Warnings on Home](#warnings-on-home).
+  [Warnings in the Inbox](#warnings-in-the-inbox).
 - The team agrees when to freeze releases, and who lifts the freeze.
 - A recent backup has passed `oore backup verify`.
 - Someone has run one rehearsal of each app on the current release.
