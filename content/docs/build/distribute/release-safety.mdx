@@ -24,11 +24,11 @@ and while the freeze holds:
 
 - builds still run and testers can still install them;
 - the runner skips store uploads and says so in the build log;
-- promotions, approvals and **Update rollout**, **Resume**, **Release to
+- promotions, approvals and **Raise**, **Resume**, **Release to
   everyone**, **Release now** and **Resubmit for review** are refused with
   the reason;
 - scheduled rollout steps wait, and continue after the freeze is lifted;
-- **Pause** and **Halt rollout** still work, so a bad release can always be
+- **Pause** and **Halt** still work, so a bad release can always be
   stopped.
 
 Choose **Lift freeze** to end it. The API is `PUT /v1/release-freezes` and
