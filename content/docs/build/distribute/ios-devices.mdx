@@ -37,7 +37,14 @@ On a Mac, use either method:
 
 ### 2. Register the device
 
-Registering by UDID has no screen in the web app yet. Use the
+1. Open the pipeline and its **Setup** tab.
+2. Under **Test devices**, select **Add device**.
+3. Enter a **Name** and the **Device ID (UDID)**.
+4. Select **Add**.
+
+The section shows only for a pipeline that signs for **Ad hoc**
+distribution, and **Add device** needs an App Store Connect key. For
+automation, use the
 [Register iOS device](/openapi/operations/register_pipeline_ios_device)
 operation:
 
@@ -51,16 +58,18 @@ synchronize provisioning profiles.
 
 ### 3. Synchronize when needed
 
-If the response has `profile_sync_triggered` as `false`, synchronize the
-profiles yourself with the
-[Sync iOS signing](/openapi/operations/sync_pipeline_ios_signing) operation
-and note the warnings it returns.
+If the profiles did not update, open the **iOS signing** row with **Change**
+and select **Save**. With **From App Store Connect** as the certificate,
+saving synchronizes the profiles and shows Apple's reason if it refuses. For
+the warnings in full, use the
+[Sync iOS signing](/openapi/operations/sync_pipeline_ios_signing) operation.
 
 ## Verify the result
 
+**Test devices** lists the device with its name and a shortened UDID. A device
+that Apple disabled shows **Turned off by Apple**.
 [List registered iOS devices](/openapi/operations/list_pipeline_ios_devices)
-returns the device with its name, normalized UDID, and Apple status. The
-pipeline's signing has an updated profile for each bundle identifier that
+returns the whole UDID and the Apple status. The pipeline's signing has an updated profile for each bundle identifier that
 the device must install.
 
 ## Troubleshooting

@@ -62,9 +62,18 @@ A size budget fails or warns on the check when an artifact is too large or
 grows too much compared with the last build on the base branch. It never fails
 the build itself, and the artifacts and releases are unaffected.
 
-The size budget has no fields in the web app yet. Set `size_budget` on the
-pipeline with the [Update pipeline](/openapi/operations/update_pipeline)
-operation:
+1. Open the pipeline and its **Setup** tab.
+2. Under **Rules**, select **Change** in the **App size** row.
+3. Enter the largest size of each kind of file in MB, such as **Android bundle
+   up to**.
+4. In **Bigger than the last build by**, enter how much an app may grow, in
+   percent.
+5. Turn on **Fail the build when over** to fail the check. Leave it off to
+   only warn, for example to try a budget out first.
+6. Select **Save**.
+
+For automation, or to limit growth in bytes, set `size_budget` with the
+[Update pipeline](/openapi/operations/update_pipeline) operation:
 
 ```bash
 oore api update_pipeline -p pipeline_id=<PIPELINE_ID> -F size_budget='{

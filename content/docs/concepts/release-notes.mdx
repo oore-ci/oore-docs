@@ -19,13 +19,13 @@ Oore keeps two different things apart:
 
 ## Where release notes come from
 
-A version's notes come from one of three places. The build page shows which,
-under the notes.
+A version's notes come from one of three places. The page of a
+release shows which, next to **What is new**.
 
 | Source                   | How it starts                                                                                                                                             | Who changes it                                               |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | **Drafted from commits** | The first build of a new version drafts notes from the commit titles since the last version that reached a store. Authors and merge commits are left out. | Oore redrafts them with each build until someone edits them. |
-| **Written in Oore**      | `oore notes set`, or `oore build run --notes`.                                                                                                            | Anyone who can upload builds to the project.                 |
+| **Written in Oore**      | **What is new** on a release, the notes field of **Run build**, `oore notes set`, or `oore build run --notes`.                                            | Anyone who can upload builds to the project.                 |
 | **From the repository**  | A `release_notes` entry in `.oore.yaml` that names a changelog file or a directory of `<locale>.txt` files.                                               | Change the file and build again.                             |
 
 Notes from the repository win: when a build finds notes for its version in the
@@ -83,10 +83,19 @@ repository keeps sending those files to Play.
 
 ## Edit notes
 
-Notes are edited from the command line. The web app shows a tester what is
-new in a build, but has no editor for the notes yet. The notes are saved for the version, so the next
-upload or promotion sends them. Builds already uploaded keep the notes they
-were sent with.
+1. Open a release of the version. Under **What is new**, select **Edit**, or
+   **Write notes** when there are none.
+2. Write the notes in **English**. **Draft** fills them in from the commits
+   since the last version.
+3. For more languages, list them in **Other languages**, such as
+   `de-DE, fr-FR`, and fill in the field of each.
+4. Select **Save**.
+
+The notes are saved for the version, so the next upload or promotion sends
+them. Builds already uploaded keep the notes they were sent with. Notes that
+come from the repository cannot be edited here; change the file instead.
+
+From a terminal:
 
 ```bash
 oore notes show --project proj_123 --version 2.5.1
@@ -98,6 +107,7 @@ See [`oore notes`](/reference/cli/oore-notes).
 ## Before this change
 
 Older versions of Oore kept static per-locale "What's New" text in the
-pipeline's App Store settings and a **What's new in this release** field in
-**Run build**. Both are gone. Text saved in the App Store settings seeds the
+pipeline's App Store settings, and the notes typed in **Run build** belonged to
+that one build. Now **What is new, for testers and stores**, under **More
+options** in **Run build**, sets the notes of the version. Text saved in the App Store settings seeds the
 notes of a project's first version once and is not used after that.

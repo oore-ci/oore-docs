@@ -18,12 +18,13 @@ The invitation sets an instance role. It does not grant access to individual app
 
 1. Open **Settings > Users**.
 2. Select **Invite person**.
-3. Enter the person's **Email**.
+3. In **Emails**, enter the person's email. Separate several with commas.
 4. Choose a **Role**:
    - **Admin** can manage instance settings, users, and apps.
    - **Developer** can work in apps where they have explicit membership.
    - **QA viewer** can view builds and artifacts in assigned apps.
-5. Select **Invite**.
+5. For a Developer or a QA viewer, tick the **Apps** they need.
+6. Select **Invite**.
 
 ## 2. Share the instance URL
 
@@ -46,7 +47,8 @@ In **Settings > Users**, confirm that:
 - the intended instance role is shown; and
 - the status is `invited` before first sign-in and `active` after a matching sign-in.
 
-The new user can sign in to Oore, but a Developer or QA Viewer will not see an app until you grant app access.
+The new user can sign in to Oore, but a Developer or QA Viewer sees only the apps you ticked. You can
+[grant access to more apps](/team/roles) later.
 
 ## Troubleshooting
 
@@ -60,7 +62,7 @@ The identity provider or proxy probably supplied a different email. Compare the 
 
 ### The user can sign in but cannot see an app
 
-An instance role does not create app membership. Add the user from that app's **Settings** tab.
+An instance role does not create app membership. Open the user in **Settings > Users** and select **Add to apps**.
 
 ## Next step
 

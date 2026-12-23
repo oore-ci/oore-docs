@@ -49,8 +49,9 @@ Start with 2 and watch the Mac's CPU and memory while both builds run. Raise the
 80% at the builds' peak. Xcode and Gradle builds use several cores each, so
 the right limit depends on the apps more than on the Mac.
 
-To keep a pipeline from taking every slot, set its own
-`concurrency.max_concurrent` through the API; see
+To keep a pipeline from taking every slot, give it its own limit: on the
+pipeline's **Setup** tab, under **Rules**, select **Change** in the
+**Together** row and set **Builds at once**. See
 [Max concurrent builds](/reference/config/pipeline-settings#max-concurrent-builds).
 
 ## What runs one at a time
@@ -74,8 +75,8 @@ builds take turns on them:
 
 Check **Version** on the runner's page. Update the runner to 0.1.48 or newer.
 Then check that the queued builds can run on this runner: their `runs_on`
-labels must match it, and their pipeline must be under its own
-`concurrency.max_concurrent` limit.
+labels must match it, and their pipeline must be under its own **Builds at
+once** limit.
 
 ### A CocoaPods step fails while another build installs pods
 

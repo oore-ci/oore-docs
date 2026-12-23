@@ -20,11 +20,15 @@ first release.
 
 ## Rehearse
 
-Rehearsals start from the CLI or the API; the web app has no button for one
-yet. Add `--rehearsal` to
-[`oore build run`](/reference/cli/oore-build-run), with the pipeline, the
-branch or commit and the workflow as for a real release. The rehearsal
-checks the version's release notes too.
+1. Open the pipeline and select **Run build**.
+2. Choose the **Branch** and, if asked, the **Workflow**, as for the real
+   release.
+3. Select **More options** and turn on **Rehearse, and send nothing to the
+   stores**.
+4. Select **Run build**.
+
+The rehearsal checks the version's release notes too. From a terminal, add
+`--rehearsal` to [`oore build run`](/reference/cli/oore-build-run):
 
 ```bash
 oore build run --pipeline <PIPELINE> --branch main --workflow release --rehearsal --wait
@@ -56,8 +60,10 @@ would fail to sign.
 
 ## Read the result
 
-When the rehearsal finishes, read its findings with the
-[Get build rehearsal](/openapi/operations/get_build_rehearsal) operation:
+When the rehearsal finishes, its findings are listed under **Release
+rehearsal** on the build page. The
+[Get build rehearsal](/openapi/operations/get_build_rehearsal) operation
+returns the same list:
 
 ```bash
 oore api get_build_rehearsal -p build_id=<BUILD_ID>

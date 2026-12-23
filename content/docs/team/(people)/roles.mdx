@@ -38,14 +38,14 @@ Only the Owner can promote someone to Admin or change an existing Admin. You can
 
 1. Open the app and select its **Settings** tab.
 2. In the **Access** section, select **Add person**.
-3. Pick the **Person**.
-4. Choose their **Role**:
+3. Under **People**, tick everyone to add.
+4. In **As**, choose their role:
    - **Maintainer** manages the app's settings and members as well as its build work.
    - **Developer** manages pipelines, triggers or cancels builds, and reads or writes artifacts, but cannot manage app settings or membership.
    - **Viewer** reads the app, builds, logs, and artifacts.
 5. Select **Add**.
 
-The web app adds one person at a time. To add many people, or one person to several apps, call [Add project member](/openapi/operations/add_project_member) for each, for example with [`oore api`](/reference/cli/oore-api).
+To add one person to several apps, open them in **Settings > Users**, select **Add to apps**, choose the **Role**, tick the **Apps** and select **Add**. For automation, call [Add project member](/openapi/operations/add_project_member) for each person and app, for example with [`oore api`](/reference/cli/oore-api).
 
 Owners and Admins are not listed because they already see every app, and neither are disabled users.
 
@@ -69,7 +69,7 @@ Only the Owner can promote a user to Admin or modify an existing Admin. Sign in 
 
 QA Viewer is intentionally capped at Viewer for every app. Change the person's instance role first if they need broader app access.
 
-### The user does not appear under **Person**
+### The user does not appear under **People**
 
 The user may already have explicit membership, be disabled, or have implicit access as Owner or Admin. Check **Settings > Users** and the existing app member list.
 

@@ -40,9 +40,11 @@ within minutes, including Android debug builds and iOS ad hoc builds.
 ## 1. Invite each tester as a QA viewer
 
 1. Open **Settings > Users** and select **Invite person**.
-2. Enter the tester's **Email**, exactly as your identity provider sends it.
+2. In **Emails**, enter the tester's email exactly as your identity provider
+   sends it. Separate several testers with commas.
 3. For **Role**, choose **QA viewer**.
-4. Select **Invite**, then send the tester the External Access address
+4. Tick the **Apps** they test. You can then skip step 2.
+5. Select **Invite**, then send the tester the External Access address
    of Oore.
 
 A QA viewer can see builds and install their files in the apps you add them
@@ -52,11 +54,11 @@ to, and nothing else. See [Invite a team member](/team/invite) for details.
 
 1. Open the app and its **Settings** tab.
 2. In the **Access** section, select **Add person**.
-3. Choose the tester in **Person**.
-4. Keep **Role** at **Viewer**. A QA viewer is always limited to Viewer.
-5. Select **Add person**.
+3. Under **People**, tick the testers.
+4. Leave **As** at **Viewer**. A QA viewer is always limited to Viewer.
+5. Select **Add**.
 
-To add testers to several apps at once, see
+To add a tester to several apps at once, see
 [Manage roles and app access](/team/roles).
 
 ## 3. Build an installable iOS version
@@ -83,7 +85,8 @@ testers:
    Oore, which registers it with Apple and syncs the profiles. The page says
    when the iPhone is on the team. This needs the HTTPS External Access
    address and the app's App Store connection.
-   Alternatively, register a device by its UDID through the API, as in
+   If you have the UDID, you can add the device yourself under **Test
+   devices** on the pipeline's **Setup** tab, as in
    [Register an iOS test device](/build/distribute/ios-devices).
 5. Run a build of the `iOS ad hoc` pipeline.
 
@@ -123,9 +126,12 @@ the whole group from its page:
 
 1. An instance owner or admin opens **Settings > Tester groups**, selects
    **New group**, names it, chooses its **Members** and selects **Save**.
-2. Send the build with the
-   [Send build to group](/openapi/operations/send_build_to_group) operation.
-   Sending has no button in the web app yet.
+2. Open a successful build. In its **Testers** section, select **Send**.
+3. Choose the **Tester group**, say **What to test**, and select **Send to**
+   with the number of people.
+
+For automation, use the
+[Send build to group](/openapi/operations/send_build_to_group) operation:
 
 ```bash
 oore api send_build_to_group -p build_id="$BUILD_ID" \
@@ -136,10 +142,11 @@ Each member gets an email with their own install link, through the instance
 email channel. A member who cannot open the app is reported with no access
 and gets nothing. Sending needs the same access as making a share link.
 
-[List build shares](/openapi/operations/list_build_shares) returns each send
-with who installed, and when.
-[List build installs](/openapi/operations/list_build_installs) counts every
-install of the build, from build pages, share links and latest-build links.
+The build's **Testers** section lists each send and counts every install of
+the build, from build pages, share links and latest-build links. For who
+installed, and when, use
+[List build shares](/openapi/operations/list_build_shares) and
+[List build installs](/openapi/operations/list_build_installs).
 
 ## Give testers one link for every build
 
@@ -147,27 +154,35 @@ A latest-build link always installs the newest successful build of a
 pipeline, so testers can bookmark it, or you can print its QR code, instead
 of sending a new link for each build.
 
-Make one with the
-[Create latest install link](/openapi/operations/create_latest_install_link)
-operation; the web app has no screen for these links yet. Choose the
-platform, and a branch if only that branch's builds should be offered. Oore
-returns the link only once.
+1. Open the pipeline and its **Setup** tab.
+2. Under **Links to the newest build**, select **New link**.
+3. Choose the **Platform**. In **Branch**, enter a branch if only its builds
+   should be offered, or leave it empty for any branch.
+4. Select **Make link**, then copy the link or save its QR code. Oore shows
+   the link only this once.
 
-Anyone who has the link can install the build, without signing in.
-[List latest install links](/openapi/operations/list_latest_install_links)
-shows how often each link was opened, and
-[Delete latest install link](/openapi/operations/delete_latest_install_link)
-stops a link from working.
+Anyone who has the link can install the build, without signing in. The
+section shows how often each link was opened. To stop a link from working,
+open its menu and select **Delete link**.
+
+For automation, use
+[Create latest install link](/openapi/operations/create_latest_install_link).
 
 ## 5. Collect feedback
 
-A tester's note on a build, with the device, OS version, app version and an
-optional screenshot, is sent with the
-[Create build feedback](/openapi/operations/create_build_feedback)
-operation. The web app has no feedback form yet. For two days, each build
-with new notes is listed in the Inbox for the people who run it. To get notes in
-Slack, Mattermost or email as they arrive, add the **Tester feedback** event
-to a channel in [Set up notifications](/team/notifications).
+Testers write notes on the build itself:
+
+1. Open the build and select **Write a note**.
+2. In **What you saw**, describe the problem. Add a **Screenshot** if it helps.
+3. Check **Phone** and **System**, which Oore fills in from the browser, and
+   select **Send note**.
+
+The notes show under **Tester notes** on the build page. For two days, each
+build with new notes is also listed in the Inbox for the people who run it.
+To get notes in Slack, Mattermost or email as they arrive, add the **Tester
+feedback** event to a channel in [Set up notifications](/team/notifications).
+An app can send notes too, with the
+[Create build feedback](/openapi/operations/create_build_feedback) operation.
 
 Screenshots can be PNG, JPEG or WebP, up to 5 MiB. Each person can send up to
 10 notes in 10 minutes.
@@ -177,16 +192,24 @@ Screenshots can be PNG, JPEG or WebP, up to 5 MiB. Each person can send up to
 For someone who has no Oore account, such as a client checking an Android
 build, a developer can create a link that works without sign-in:
 
-Use the
+1. Open the build and select **Make install link** in its menu.
+2. If the build has several files, choose the **File**.
+3. In **Works for**, choose 1 hour, 1 day or 7 days. Turn on **Works once** to
+   end the link after the first download.
+4. Select **Make link**, then copy the link or show its QR code. Oore shows
+   the link only this once.
+
+The same sheet lists the **Links that still work**. Select **Turn off** to
+stop one early. The menu shows **Make install link** only when the build has a
+file that installs. For other files, use the
 [Create scoped download token](/openapi/operations/create_scoped_download_token)
-operation for the file. Choose how long the link lasts, from 1 hour to 7
-days, and whether it works only once. Oore returns the link only once. The
-web app has no button for it yet.
+operation.
 
 Anyone who has the link can download the file until it expires, so send it
-only to the intended person. The link downloads the file. It does not install
-an iOS build, so use it for APKs and other files. It uses the External Access
-address, so it does not work from another device in Local Only.
+only to the intended person. The link downloads the file. That installs an
+APK on Android, but it does not install an iOS build; for iPhones, use a
+latest-build link or a tester account. It uses the External Access address, so
+it does not work from another device in Local Only.
 
 **Download** next to a file on the build page gives a link that lasts only
 15 minutes, for quick handovers.
