@@ -6,8 +6,8 @@ description: 'Stop a build, start it again, or run one step of it again.'
 
 ```text
 oore build cancel <BUILD_ID> [--json]
-oore build rerun <BUILD_ID> [--json]
-oore build retry-step <BUILD_ID> --step <STEP> [--json]
+oore build rerun <BUILD_ID> [--idempotency-key KEY] [--json]
+oore build retry-step <BUILD_ID> --step <STEP> [--idempotency-key KEY] [--json]
 ```
 
 | Command      | API                                     | Effect                                                                                                  |
@@ -18,6 +18,9 @@ oore build retry-step <BUILD_ID> --step <STEP> [--json]
 
 Each prints the build it changed or queued, or the build as JSON with
 `--json`. Follow a new build with [`oore build watch`](/reference/cli/oore-build-watch).
+
+When a script may send the same `rerun` or `retry-step` twice, give both the
+same `--idempotency-key` and only the first queues a build.
 
 ```bash
 oore build rerun bld_9c1e --json | jq -r .id | xargs oore build watch

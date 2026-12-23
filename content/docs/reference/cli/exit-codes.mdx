@@ -15,7 +15,7 @@ can branch on the result without reading the text.
 | `3`  | The store blocked, rejected or failed the release (`oore build watch --store`).                                    |
 | `4`  | Not signed in, or not allowed: the daemon answered 401 or 403.                                                     |
 | `5`  | Not found: the daemon answered 404, or no app or pipeline has the name given.                                      |
-| `64` | Usage error: an unknown command or flag, a missing value, or a confirmation that needs `--yes`.                    |
+| `64` | Usage error: an unknown command or flag, a missing or unknown value, or a confirmation that needs `--yes`.         |
 
 Clap's own usage error is `2`, which here means "blocked", so `oore` moves
 it to `64`. `oore --help` lists the table too.

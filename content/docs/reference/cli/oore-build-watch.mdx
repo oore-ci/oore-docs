@@ -5,7 +5,7 @@ description: 'Follow a build to its result and, with --store, to the store’s a
 ---
 
 ```text
-oore build watch <BUILD_ID> [--store] [--interval SECONDS]
+oore build watch <BUILD_ID> [--store] [--interval SECONDS] [--timeout SECONDS]
                  [--url <URL>] [--token <TOKEN>] [--json]
 ```
 
@@ -22,6 +22,7 @@ store has the upload, not once the app is live. It needs a signed-in session
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `--store`            | After the build succeeds, keep watching until the store is done: live, rejected, failed, or blocked until someone acts. |
 | `--interval SECONDS` | Seconds between checks, from 2 to 3600. Defaults to 10.                                                                 |
+| `--timeout SECONDS`  | Stop waiting after this many seconds, and exit `1`.                                                                     |
 | `--url`              | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.                                        |
 | `--token`            | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the stored session.                               |
 | `--json`             | Print one JSON object per line for each change, then the settled build. See below.                                      |

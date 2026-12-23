@@ -5,16 +5,18 @@ description: 'Print a build log, one step of it, the last lines, or the lines th
 ---
 
 ```text
-oore build logs <BUILD_ID> [-f] [--step NAME] [--tail N] [--search TEXT] [--json]
+oore build logs <BUILD_ID> [-f] [--step NAME] [--tail N] [--search TEXT]
+                [--after SEQUENCE] [--json]
 ```
 
-| Option          | Effect                                                                                                                                  |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `-f, --follow`  | After the stored lines, print new ones as the build writes them, until it finishes.                                                     |
-| `--step NAME`   | Only the lines of one step, such as `Build Android`. Ignores case.                                                                      |
-| `--tail N`      | Only the last N lines.                                                                                                                  |
-| `--search TEXT` | Only lines that contain the text. Ignores case.                                                                                         |
-| `--json`        | Print `{"build_id", "lines": [{"sequence", "stream", "step", "text"}], "truncated"}`. With `-f`, one line object per JSON line instead. |
+| Option             | Effect                                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `-f, --follow`     | After the stored lines, print new ones as the build writes them, until it finishes.                                                     |
+| `--step NAME`      | Only the lines of one step, such as `Build Android`. Ignores case.                                                                      |
+| `--tail N`         | Only the last N lines.                                                                                                                  |
+| `--search TEXT`    | Only lines that contain the text. Ignores case.                                                                                         |
+| `--after SEQUENCE` | Only lines after this `sequence`, to read on from an earlier answer.                                                                    |
+| `--json`           | Print `{"build_id", "lines": [{"sequence", "stream", "step", "text"}], "truncated"}`. With `-f`, one line object per JSON line instead. |
 
 Step boundaries print as `==> Build Android started` and
 `==> Build Android failed (exit 1)`.

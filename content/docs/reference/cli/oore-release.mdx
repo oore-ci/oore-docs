@@ -5,7 +5,7 @@ description: 'Read store releases and drive rollouts, approvals and release free
 ---
 
 ```text
-oore release list [--project ID] [--build ID] [--state STATE] [--limit N] [--json]
+oore release list [--project <NAME|ID>] [--build ID] [--state STATE] [--limit N] [--json]
 oore release show <RELEASE_ID> [--json]
 oore release pause|halt|resume|complete|approve|release-now|retry <RELEASE_ID> [WRITE OPTIONS]
 oore release raise <RELEASE_ID> --to <PERCENT> [WRITE OPTIONS]
@@ -18,14 +18,13 @@ oore release freeze clear <FREEZE_ID> [WRITE OPTIONS]
 and the actions it allows now. To move a build into another track, see
 [`oore promote`](/reference/cli/oore-promote).
 
-| Write option | Effect                                                                            |
-| ------------ | --------------------------------------------------------------------------------- |
-| `--dry-run`  | Print what would be sent and the actions the release allows now. Nothing changes. |
-| `--yes`      | Do not ask. Required when no terminal is attached.                                |
-| `--reason`   | Why, recorded in the release's history. Required for `freeze set`.                |
-| `--json`     | Print the result as JSON.                                                         |
-
-Every write sends an `Idempotency-Key`, so a retried request does not act twice.
+| Write option            | Effect                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `--dry-run`             | Print what would be sent and the actions the release allows now. Nothing changes.         |
+| `--yes`                 | Do not ask. Required when no terminal is attached.                                        |
+| `--reason`              | Why, recorded in the release's history. Required for `freeze set`.                        |
+| `--idempotency-key KEY` | A key of your choice. A request sent again with the same key acts once. Not for `freeze`. |
+| `--json`                | Print the result as JSON.                                                                 |
 
 ## What a token needs
 
