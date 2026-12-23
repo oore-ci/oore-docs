@@ -130,8 +130,8 @@ them in Oore:
    no token.
 3. The chat app opens Oore in your browser. Sign in if asked. The **Connect
    an app** page names the app, its address and where it sends you back to.
-4. Choose what it can do (reading and building by default; managing store
-   releases stays off unless you turn it on), which apps it reaches, and when the
+4. Choose what it can do (reading and building by default; admin data
+   and managing store releases stay off unless you turn them on), which apps it reaches, and when the
    token expires (90 days by default). Then **Approve**.
 
 The app gets an API token of yours named after it, such as
@@ -146,8 +146,9 @@ The audit log records each approval, refusal and token.
 For the chat app's developers, Oore follows the authorization part of MCP
 revision `2026-07-28`:
 
+- OAuth is offered only over HTTPS, or on the daemon's own computer.
 - `/mcp` answers `401` with `WWW-Authenticate: Bearer resource_metadata=...`
-  when there is no valid token.
+  and the scopes to ask for when there is no valid token.
 - Protected resource metadata is at
   `/.well-known/oauth-protected-resource/mcp` (and at
   `/.well-known/oauth-protected-resource`). The daemon is its own
@@ -161,10 +162,12 @@ revision `2026-07-28`:
 - Public clients only (`token_endpoint_auth_method: none`), authorization
   code with PKCE `S256`, and the `resource` parameter set to `<OORE_URL>/mcp`.
   Redirect URIs must be HTTPS or `http://localhost`, and must match one in the
-  document exactly. The authorization response carries `iss`.
-- Scopes are the token abilities: `read`, `build`, `release_operate`,
+  document. Only the port of a `localhost` address may differ. The
+  authorization response carries `iss`.
+- Scopes are the token abilities: `read`, `read_admin`, `build`, `release_operate`,
   `release_manage` and `manage`. They only suggest what to tick; the person
-  approving decides.
+  approving decides. A call that needs `read_admin` without it answers `403`
+  with `insufficient_scope` and the scopes to sign in again with.
 
 All of this answers `404` while the MCP server is off.
 
@@ -202,12 +205,27 @@ Read tools change nothing:
 | `diagnose_build`               | Why a build failed: step, exit code, cause, fix, log tail, failed tests. |
 | `wait_for_build`               | Waits up to about 50 seconds, then says whether to ask again.            |
 | `list_artifacts`               | Files a build produced.                                                  |
-| `get_install_link`             | A short-lived install link for an artifact.                              |
 | `list_releases`, `get_release` | Store releases and what can be done next.                                |
 | `get_store_readiness`          | Whether a pipeline can publish, and what blocks it.                      |
 | `validate_pipeline_file`       | Checks the text of an `.oore.yaml`.                                      |
 | `list_workflows`               | Workflows a pipeline can run at a branch or commit.                      |
 | `list_tester_groups`           | Tester groups a build can be sent to.                                    |
+
+Two more read tools reach the data that has no tool of its own, such as build
+insights, app sizes, members, runners, tester feedback and store vitals:
+
+| Tool        | What it does                                                           |
+| ----------- | ---------------------------------------------------------------------- |
+| `find_data` | Finds what can be read for a question, with the parameters each needs. |
+| `read_data` | Reads one of them. Large answers are cut and say how to read the rest. |
+
+They only read. Admin data (people, settings, API tokens, names of secrets and
+the audit log) also needs a token with the `read_admin` ability, which is
+never on unless you choose it, and a role that may see it. Values of secrets,
+signing files, install links and sign-in pages cannot be read over MCP at all.
+
+`get_install_link` gives a short-lived install link for a build. It is not
+marked read-only, because anyone with the link can install the build.
 
 Build tools need a role that may run builds and a token with the `build`
 ability. QA viewers do not see them:
@@ -219,23 +237,25 @@ ability. QA viewers do not see them:
 | `rerun_build`              | Builds the same commit and settings again.                         |
 | `retry_step`               | Runs an earlier build again from one step, such as a store upload. |
 | `set_release_notes`        | Saves an app version's release notes.                              |
-| `share_build_with_testers` | Sends a build to a tester group.                                   |
+| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    |
 
 Release tools change what real users get, so they are listed only for an API
 token whose abilities were chosen when it was made and include the one named
 below. A sign-in session or a token made before abilities existed never sees
 them. Each is marked destructive, so clients ask you before calling it, and
-each call sends an `Idempotency-Key` so a retry acts once.
+each takes an `idempotency_key`: a retry with the same key acts once.
 
-| Tool               | Ability           | What it does                                                 |
-| ------------------ | ----------------- | ------------------------------------------------------------ |
-| `pause_release`    | `release_operate` | Pauses a Google Play staged rollout where it is.             |
-| `halt_release`     | `release_operate` | Stops a release for good. Needs a reason.                    |
-| `resume_release`   | `release_manage`  | Resumes a paused rollout.                                    |
-| `update_rollout`   | `release_manage`  | Sets the rollout to a share of users, such as `0.2` for 20%. |
-| `complete_release` | `release_manage`  | Rolls the release out to everyone.                           |
-| `approve_release`  | `release_manage`  | Approves a release that waits for a person.                  |
-| `promote_build`    | `release_manage`  | Promotes a build into an environment, which can publish it.  |
+| Tool               | Ability           | What it does                                                  |
+| ------------------ | ----------------- | ------------------------------------------------------------- |
+| `pause_release`    | `release_operate` | Pauses a Google Play staged rollout where it is.              |
+| `halt_release`     | `release_operate` | Stops a release that is hurting users.                        |
+| `resume_release`   | `release_manage`  | Resumes a paused or halted rollout.                           |
+| `update_rollout`   | `release_manage`  | Raises the rollout to a percent of users, such as `20`.       |
+| `complete_release` | `release_manage`  | Rolls the release out to everyone.                            |
+| `approve_release`  | `release_manage`  | Approves a release that waits for a person.                   |
+| `release_now`      | `release_manage`  | Releases an approved App Store version.                       |
+| `retry_release`    | `release_manage`  | Tries a refused or failed release again.                      |
+| `promote_build`    | `release_manage`  | Promotes a build into a track, by name, which can publish it. |
 
 `release_manage` is off on new tokens. Turn it on only for an agent you trust
 to change a rollout.
@@ -251,7 +271,8 @@ ran.
 Apps and pipelines can be given by name or ID. Results are kept small: builds
 leave out their full configuration, and log tools say when lines were left
 out and how to read more. A failed call answers with the API's error `code`,
-its HTTP `status` and a `hint`.
+its HTTP `status` and a `hint`. Arguments a tool does not know are refused, not
+ignored. Each token may make 240 tool calls a minute.
 
 The server also offers the [`.oore.yaml` version 2
 reference](/reference/config/oore-yaml-v2) as a resource, and a **Diagnose this
@@ -286,7 +307,8 @@ The token is wrong, expired or revoked. Create a new one.
 
 **A chat app says it cannot reach the authorization server**
 
-**Public URL** is not set, or is not the HTTPS address the chat app uses.
+**Public URL** is not set, or is not the HTTPS address the chat app uses. Oore
+does not offer sign-in over plain HTTP.
 Oore names that address as the authorization server and the resource; it must
 match `<OORE_URL>` exactly.
 
@@ -300,7 +322,8 @@ says.
 **`403` and `origin_not_allowed`**
 
 The request came from a web page on another address. Browsers may only call
-`/mcp` from the Oore instance's own address. Desktop agents send no `Origin`
+`/mcp` from the **Public URL**, an allowed frontend origin or the same
+computer. Desktop agents send no `Origin`
 and are not affected.
 
 **A tool answers `404` for an app or build you expect**

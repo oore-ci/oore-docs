@@ -5,7 +5,7 @@ description: "Check what would stop a pipeline's next store upload before you st
 ---
 
 ```text
-oore pipeline readiness <PIPELINE_ID> [--daemon-url <URL>] [--token <TOKEN>] [--json]
+oore pipeline readiness <NAME|ID> [--project <NAME|ID>] [--daemon-url <URL>] [--token <TOKEN>] [--json]
 ```
 
 The command runs the store checks of
@@ -14,11 +14,12 @@ App Store Connect reports now, such as unanswered age rating questions or
 missing App Review details, and refusals Oore remembers from the store's
 last answer. It needs a signed-in session with read access to the project.
 
-| Option         | Effect                                                               |
-| -------------- | -------------------------------------------------------------------- |
-| `--daemon-url` | Backend URL; otherwise uses environment, CLI config, then loopback.  |
-| `--token`      | Session token; otherwise `OORE_SESSION_TOKEN` or the stored session. |
-| `--json`       | Print the response: `items`, `preflight` and `checked_at`.           |
+| Option           | Effect                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `--project NAME` | The app the pipeline belongs to, by name or ID, when the pipeline's name is not unique. |
+| `--daemon-url`   | Backend URL; otherwise uses environment, CLI config, then loopback.                     |
+| `--token`        | Session token; otherwise `OORE_SESSION_TOKEN` or the stored session.                    |
+| `--json`         | Print the response: `items`, `preflight` and `checked_at`.                              |
 
 ```text
 1 thing to fix before the next store upload.
