@@ -130,8 +130,8 @@ them in Oore:
    no token.
 3. The chat app opens Oore in your browser. Sign in if asked. The **Connect
    an app** page names the app, its address and where it sends you back to.
-4. Choose what it can do (reading and building by default; managing store
-   releases stays off unless you turn it on), which apps it reaches, and when the
+4. Choose what it can do (reading and building by default; admin data
+   and managing store releases stay off unless you turn them on), which apps it reaches, and when the
    token expires (90 days by default). Then **Approve**.
 
 The app gets an API token of yours named after it, such as
@@ -164,9 +164,10 @@ revision `2026-07-28`:
   Redirect URIs must be HTTPS or `http://localhost`, and must match one in the
   document. Only the port of a `localhost` address may differ. The
   authorization response carries `iss`.
-- Scopes are the token abilities: `read`, `build`, `release_operate`,
+- Scopes are the token abilities: `read`, `read_admin`, `build`, `release_operate`,
   `release_manage` and `manage`. They only suggest what to tick; the person
-  approving decides.
+  approving decides. A call that needs `read_admin` without it answers `403`
+  with `insufficient_scope` and the scopes to sign in again with.
 
 All of this answers `404` while the MCP server is off.
 
@@ -209,6 +210,19 @@ Read tools change nothing:
 | `validate_pipeline_file`       | Checks the text of an `.oore.yaml`.                                      |
 | `list_workflows`               | Workflows a pipeline can run at a branch or commit.                      |
 | `list_tester_groups`           | Tester groups a build can be sent to.                                    |
+
+Two more read tools reach the data that has no tool of its own, such as build
+insights, app sizes, members, runners, tester feedback and store vitals:
+
+| Tool        | What it does                                                           |
+| ----------- | ---------------------------------------------------------------------- |
+| `find_data` | Finds what can be read for a question, with the parameters each needs. |
+| `read_data` | Reads one of them. Large answers are cut and say how to read the rest. |
+
+They only read. Admin data (people, settings, API tokens, names of secrets and
+the audit log) also needs a token with the `read_admin` ability, which is
+never on unless you choose it, and a role that may see it. Values of secrets,
+signing files, install links and sign-in pages cannot be read over MCP at all.
 
 `get_install_link` gives a short-lived install link for an artifact. It is not
 marked read-only, because anyone with the link can install the build.
