@@ -10,6 +10,7 @@
     "app-store",
     "rehearse",
     "environments",
+    "crashlytics",
     "release-safety"
   ]
 }
