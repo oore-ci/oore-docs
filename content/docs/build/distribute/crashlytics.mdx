@@ -1,0 +1,68 @@
+---
+title: 'See who has a build and how it does'
+status: implemented
+description: 'Connect Firebase so Oore shows the devices, crash-free rate and new crashes of every build, from Crashlytics.'
+---
+
+Connect an app to Firebase, and Oore reads Crashlytics for it twice an hour.
+Every release, every build and the app's **Health** tab then say how many
+devices use that exact build, how its share grows, and which crashes are new
+in it. TestFlight builds need no Firebase: Oore reads their installs, sessions
+and crashes from App Store Connect.
+
+## What you need
+
+- An Android or iOS app that already reports to Firebase Crashlytics.
+- Access to the app's Firebase project, to turn on an API and give a role.
+- App maintainer, instance admin, or instance owner access in Oore.
+
+## 1. Let a service account read Crashlytics
+
+1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/firebasecrashlytics.googleapis.com),
+   select the project of your Firebase app and turn on the **Firebase
+   Crashlytics API**. It can take a few minutes to work.
+2. Open **IAM**, select **Grant access**, and enter the email address of a
+   service account. The one Oore uses for Google Play works too.
+3. Give it the role **Firebase Crashlytics Viewer**. It can only read.
+
+## 2. Connect the app
+
+1. In the [Firebase console](https://console.firebase.google.com/project/_/settings/general),
+   open **Project settings** and copy the **App ID** of your Android app, your
+   iOS app, or both. It looks like `1:1234567890:android:321abc456def7890`.
+2. In Oore, open the app's **Stores** tab. In the **Firebase** row, select
+   **Connect**.
+3. Choose the **Service account**, or add its JSON key file, and paste the app
+   IDs.
+4. Select **Connect**.
+
+Oore reads Crashlytics once before it saves. If Google refuses, the message
+says what to change, such as an API that is off or a role that is missing.
+
+## What the numbers mean
+
+- **Devices** are installations that opened the app in the last 7 days. An app
+  that was reinstalled counts again. Nobody can say how many devices have a
+  build and never open it.
+- **Share** is a build's part of the devices that opened the app that day. Days
+  are in UTC, and today is not over. A device that updated counts in both
+  versions on that day.
+- **Crash-free** is the part of those devices without a crash in 7 days. The
+  version before it is measured over the same days, and Oore says **Better** or
+  **Worse** only when both have at least 100 devices and the difference is
+  more than chance.
+- **New in** a version lists crashes and ANRs Crashlytics first saw in it, and
+  ones that were closed and came back. The 3 newest versions have this list.
+
+Crashes reach Crashlytics within minutes. Counts of the last hour or two are
+still filling. Crashlytics keeps 90 days, and Oore keeps the daily numbers it
+has read for longer.
+
+These numbers never pause or halt a rollout. For that, see
+[Freeze, fix and record releases](/build/distribute/release-safety).
+
+## Use the API
+
+`GET /v1/projects/{project_id}/version-use` returns the same numbers, and
+`PUT /v1/projects/{project_id}/firebase` connects an app. Both are in the
+[API reference](/reference/api).
