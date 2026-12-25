@@ -78,13 +78,16 @@ targets:
         service_account: PLAY_SERVICE_ACCOUNT
 ```
 
-| Field             | Default | Meaning                                                                                                                                                                     |
-| ----------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `track`           |         | `internal`, `closed`, `open`, `production`, or the name of a custom closed track. `closed` is Play's `alpha` and `open` is `beta`.                                          |
-| `rollout`         | `1`     | Share of users the release starts with, above 0 and up to 1. The internal track does not support staged rollouts.                                                           |
-| `draft`           | `false` | Create a draft release instead of rolling out.                                                                                                                              |
-| `service_account` |         | Name of the secret holding the service account JSON key. Left out, the account connected on the app's **Stores** tab is used.                                               |
-| `preflight`       | `auto`  | What a failed `edits.validate` check does before the commit: `auto`, `block`, `warn` or `off`. `auto` blocks once the app has had a release on Play, and warns before that. |
+| Field                    | Default | Meaning                                                                                                                                                                     |
+| ------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `track`                  |         | `internal`, `closed`, `open`, `production`, or the name of a custom closed track. `closed` is Play's `alpha` and `open` is `beta`.                                          |
+| `rollout`                | `1`     | Share of users the release starts with, above 0 and up to 1. The internal track does not support staged rollouts.                                                           |
+| `draft`                  | `false` | Create a draft release instead of rolling out.                                                                                                                              |
+| `service_account`        |         | Name of the secret holding the service account JSON key. Left out, the account connected on the app's **Stores** tab is used.                                               |
+| `in_app_update_priority` |         | How urgent the update is for Google's in-app updates, from 0 to 5.                                                                                                          |
+| `upload_mapping`         | `true`  | Upload R8's `mapping.txt` when the build produced one.                                                                                                                      |
+| `listing_dir`            |         | Send the [store listing](#store-listing-from-the-repository) in this folder with the upload.                                                                                |
+| `preflight`              | `auto`  | What a failed `edits.validate` check does before the commit: `auto`, `block`, `warn` or `off`. `auto` blocks once the app has had a release on Play, and warns before that. |
 
 The upload sends the app version's release notes and uploads `mapping.txt` when
 the build produced it. Oore then raises a rollout below 1 in steps of 1, 5, 20,
@@ -208,10 +211,17 @@ To stop one workflow's uploads without a commit, set `publish_enabled` to
 
 ## Store listing from the repository
 
-A pipeline whose saved Google Play settings name a `listing_dir` keeps sending
-the title and descriptions in that directory with each upload, in the same Play
-edit as the bundle. The directory has fastlane's layout, such as
-`fastlane/metadata/android`:
+Name a folder in `listing_dir`, and each upload sends the title and
+descriptions in it, in the same Play edit as the bundle:
+
+```yaml
+publish:
+  play:
+    track: production
+    listing_dir: fastlane/metadata/android
+```
+
+The folder has fastlane's layout:
 
 ```text
 fastlane/metadata/android/
@@ -223,8 +233,7 @@ fastlane/metadata/android/
 ```
 
 A file you leave out keeps what Play Console has. A file over Play's limit fails
-the upload before anything is sent. A version 2 file has no field for the
-listing, so for other pipelines, edit it in Play Console.
+the upload before anything is sent.
 
 ## Store health on Insights
 
