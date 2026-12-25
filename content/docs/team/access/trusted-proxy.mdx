@@ -1,9 +1,9 @@
 ---
 title: 'Configure External Access (Trusted Proxy)'
-description: 'Initialize Oore behind an authentication proxy with an allowlisted peer, identity header, and shared proof.'
+description: 'Run Oore behind an authentication proxy with an allowlisted peer, identity header, and shared proof.'
 ---
 
-Configure a fresh Oore instance to accept identities from an upstream authentication proxy. Oore creates the real Owner and reaches `ready`; it does not create a placeholder account.
+Configure Oore to accept identities from an upstream authentication proxy. Steps 1 to 4 initialize a fresh instance: Oore creates the real Owner and reaches `ready`; it does not create a placeholder account. For an instance that is already set up, see [Switch a ready instance](#switch-a-ready-instance).
 
 Trusted Proxy is an advanced deployment mode. A forwarded email header is never sufficient by itself: the immediate peer CIDR, configured identity header, and shared proof must all pass.
 
@@ -12,7 +12,7 @@ Tunnel and Access](/operate/access/cloudflare-access). It uses Oore OIDC for
 application identity. Its advanced section limits this mode to disposable
 acceptance until an adapter validates the Access JWT.
 
-This direct host initialization task applies before an instance is ready. It refuses to convert or overwrite a ready Local Only or OIDC instance.
+`oore setup init` applies before an instance is ready. It refuses to convert or overwrite a ready Local Only or OIDC instance.
 
 ## What you need
 
@@ -95,6 +95,23 @@ Sign in through the protected proxy as the Owner, then:
 4. Add the exact browser origin under **Allowed origins**.
 5. Select **Save**.
 
+## Switch a ready instance
+
+The Owner can move a ready Local Only or OIDC instance to Trusted Proxy in the
+web app. The email the proxy sends for the Owner must be the Owner's email in
+Oore, or the Owner cannot sign in afterwards. While the instance is Local Only,
+do this in a browser on the backend Mac.
+
+1. Do steps 1, 2 and 4 above, and set the **Address** row as in step 5.
+2. Under **External access**, open the menu of the **Sign-in** row and select
+   **Edit**.
+3. Set **People sign in with** to **Trusted proxy**.
+4. Enter the **Email header**, the **Proxy addresses** as CIDRs, and the
+   backend proof as the **Shared secret**. Select **Save**.
+   Changing the mode signs everyone out.
+5. If External Access was already on, sign in through the proxy. If it was off,
+   sign in again on the backend Mac and select **Turn on**.
+
 ## Verify the result
 
 1. Open the proxy-protected Oore URL in a private window.
@@ -102,7 +119,7 @@ Sign in through the protected proxy as the Owner, then:
 3. Confirm Oore opens as Owner.
 4. Open **Settings > General** and confirm the **Sign-in** row under **External access** reads **Trusted proxy**.
 5. Confirm the **Address** row shows the intended host, and its **Edit** sheet the HTTPS Public URL and browser origin.
-6. Invite a non-owner email, authenticate through the proxy as that person, and confirm the invitation becomes `active` with its assigned Oore role.
+6. Invite a non-owner email, authenticate through the proxy as that person, and confirm the invitation becomes **Active** with its assigned Oore role.
 
 Also verify that a request fails when any one trust input is wrong: the peer is outside the allowlist, the identity header is missing, or the proof does not match.
 
@@ -114,7 +131,7 @@ Also verify that a request fails when any one trust input is wrong: the peer is 
 
 ### Setup refuses to change a ready instance
 
-Direct initialization cannot replace a completed access mode. Do not use `--force` against a ready instance; plan the access-mode change through the supported settings and recovery workflow.
+Direct initialization cannot replace a completed access mode. `--force` does not change that. [Switch a ready instance](#switch-a-ready-instance) in the web app instead.
 
 ### The proxy-authenticated browser is rejected
 

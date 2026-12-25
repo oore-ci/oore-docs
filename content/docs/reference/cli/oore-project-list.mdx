@@ -28,8 +28,11 @@ can see.
 
 ## Names or IDs
 
-Every `--project` and `--pipeline` option takes a name as well as an ID:
-`oore build run`, `oore build list`, `oore pipeline list`. A name matches
+The commands that find or start builds, the `oore pipeline` commands except
+`validate`, `oore release list` and `oore notes set` take a name as well as an ID.
+`oore pipeline validate`, `oore secret`, `oore signing`, `oore token create
+--app`, `oore release freeze set`, `oore notes show` and `oore notes draft` take
+the ID only. A name matches
 whole and ignores case. An app also matches its repository, such as
 `zerodha/coin` or `coin`.
 

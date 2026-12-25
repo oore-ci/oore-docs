@@ -45,7 +45,8 @@ Choose the provider-specific instructions for the remaining registration:
 
 ## 2. Configure the network
 
-1. In Oore, open **Settings > General**.
+1. In Oore, open **Settings > General**. While the instance is Local Only, use a
+   browser on the backend Mac: Oore refuses these changes from anywhere else.
 2. Under **External access**, open the menu of the **Address** row and select **Edit**.
 3. Set **Public URL** to the browser-reachable backend URL.
 4. Add each exact client origin under **Allowed origins**. An origin contains the scheme, host, and optional port, but no path.
@@ -61,7 +62,8 @@ The hosted client is UI-only. Setting `https://ci.oore.build` as an allowed orig
 4. Enter the **Client secret** when the provider created a confidential web client. Leave it blank only for a public client.
 5. Select **Save**.
 
-Oore runs discovery immediately. After a successful save, the **Sign-in** row reads **OIDC** with the issuer's host.
+Oore runs discovery immediately. After a successful save, the **Sign-in** row reads **OIDC** with the issuer's host. **Check** in the row's menu asks the provider again at
+any time.
 
 ## 4. Enable External Access
 
@@ -69,7 +71,9 @@ Oore runs discovery immediately. After a successful save, the **Sign-in** row re
 2. When no red row is left, select **Turn on**.
 3. Start a new session with **Sign in**.
 
-Turning External Access on revokes existing sessions. This is expected.
+Turning External Access on revokes existing sessions. This is expected. The
+Owner of a Local Only instance signs in as the same Owner when the provider
+returns the Owner's email as verified.
 
 ## Verify the result
 
@@ -80,7 +84,7 @@ Use a private window or a second browser on the intended client origin:
 3. Complete sign-in at the provider.
 4. Confirm the browser returns to `/auth/callback` and then opens the Oore UI as the expected user.
 
-For an invited user, confirm **Settings > Users** changes their status from `invited` to `active`. Their provider email must match the invitation.
+For an invited user, confirm **Settings > Users** changes their status from **Invited** to **Active**. Their provider email must match the invitation.
 
 ## Troubleshooting
 

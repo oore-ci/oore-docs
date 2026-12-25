@@ -43,6 +43,9 @@ than copying generic values.
 
 ## 3. Watch user-visible signals
 
+- Open **Home** and check **Needs attention**: no runner online, a runner low
+  on disk, builds that cannot start, and credentials that stopped working. The
+  bell on every page shows the same list.
 - Open **Settings > Runners** and check runner state.
 - Check queued builds for **Direct runner paused** (`instance_paused`) or
   **Source unavailable** (`repository_unavailable`).
@@ -51,7 +54,8 @@ than copying generic values.
   `ready`.
 
 For a managed one-Mac installation, daemon and web logs are under
-`~/.oore/logs`. Use the process manager for service state and restart history.
+`~/.oore/logs`. For a Linux runner, use `journalctl -u oore-runner.service`. Use
+the process manager for service state and restart history.
 
 ## Verify the result
 

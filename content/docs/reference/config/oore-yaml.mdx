@@ -69,8 +69,9 @@ The schema rejects unknown fields.
 `isolation` chooses where the build steps run:
 
 - `host` runs them directly on the Runner Mac with its installed toolchains.
-- `vm` runs them in a fresh Tart VM cloned from the image for the build's
-  Flutter version, and deletes the VM when the build ends. See
+- `vm` runs them in a new Tart VM cloned from the image for the build's
+  Flutter version, or from the app's
+  [warm image](/reference/config/runner#warm-images). See
   [Run builds in VMs](/operate/runners/vm-isolation).
 
 ## Runner labels
@@ -79,7 +80,7 @@ The schema rejects unknown fields.
 `runs_on: [macos, xcode-16]`. The build fails before its commands run when the
 runner that claimed it lacks any of these labels. The scheduler routes builds by
 the pipeline's own `runs_on`, which Oore copies from the file on the default
-branch. `linux` builds Android only: a file that also builds iOS or macOS, or
+branch. A file without `runs_on` leaves the pipeline's labels as they are. `linux` builds Android only: a file that also builds iOS or macOS, or
 sets `isolation: vm`, is invalid with it. See
 [Route builds with runner labels](/operate/runners/labels).
 
@@ -95,6 +96,22 @@ sets `isolation: vm`, is invalid with it. See
 
 All stages are optional, including `commands.build`. Commands run in order and
 an empty command string is invalid.
+
+When `commands.build` is empty, Oore runs `flutter pub get` before the
+`pre_build` commands, then one command for each platform in `platforms`:
+
+| Platform  | Default command                             |
+| --------- | ------------------------------------------- |
+| `android` | `flutter build apk --release`               |
+| `ios`     | `flutter build ios --release --no-codesign` |
+| `macos`   | `flutter build macos --release`             |
+
+When the pipeline publishes to Google Play and keeps the default Android
+command, Oore also runs `flutter build appbundle --release` with the same
+arguments, except `--split-per-abi`. When `commands.build` has commands, Oore
+adds none of these, `flutter pub get` included.
+[`oore pipeline plan`](/reference/cli/oore-pipeline-plan) prints the commands a
+file runs.
 
 `platform_build_args.android`, `.ios`, and `.macos` are arrays appended to
 Oore's default command for that platform. `platform_commands` accepts one
@@ -119,6 +136,13 @@ Keys must match `[A-Za-z_][A-Za-z0-9_]*` and must be unique. These values are
 repository-owned build inputs; do not put credentials in the file. Reference a
 stored secret instead with `${{ secrets.NAME }}`, in an env value or a command.
 See [Use secrets in a pipeline](/build/pipelines/secrets).
+
+Oore passes the `env` values to each `flutter build` command with
+`--dart-define-from-file`, unless the command already has that option. The app
+can read them as Dart defines. Values that come from a stored secret are left
+out. The runner also sets its own variables, such as `BUILD_NUMBER` and
+`COMMIT_SHA`; see [Build steps](/reference/config/environment#build-steps).
+
 Oore-managed signing credentials are injected only into the signing seam and
 are scrubbed from repository command stages.
 
@@ -207,7 +231,14 @@ minutes.
 
 ## Artifacts
 
-When `artifacts` is omitted, Oore derives default patterns from `platforms`.
+When `artifacts` is omitted, Oore derives default patterns from `platforms`:
+
+| Platform  | Default patterns                                                              |
+| --------- | ----------------------------------------------------------------------------- |
+| `android` | `build/app/outputs/flutter-apk/*.apk` and `build/app/outputs/bundle/**/*.aab` |
+| `ios`     | `build/ios/ipa/*.ipa`                                                         |
+| `macos`   | `build/macos/Build/Products/Release/*.app`                                    |
+
 When it is present, `artifacts.patterns` replaces those defaults.
 
 Patterns:

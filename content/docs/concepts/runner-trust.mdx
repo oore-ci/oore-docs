@@ -5,7 +5,9 @@ description: 'Understand repository trust, runner placement, claim eligibility, 
 
 A Direct macOS runner executes repositories that an owner or admin has chosen
 to trust. It is a compatibility-first build executor, not a sandbox for
-hostile repository code.
+hostile repository code. A [Linux runner](/operate/runners/linux) works the
+same way for Android builds: what this page says about the runner's macOS
+account also holds for its Linux account.
 
 ## Source linking is the trust decision
 
@@ -36,7 +38,8 @@ Embedded and hybrid execution are unavailable.
 
 Before a runner claims queued work, the control plane checks that the instance is
 accepting new builds and the linked source remains available. **Pause builds on this Mac**
-under **Settings > General** pauses or resumes new claims.
+under **Settings > General** pauses or resumes new claims for every runner of
+the instance, not only the one on the control-plane Mac.
 
 Turning it on lets active work drain and leaves queued work waiting. It does
 not cancel active jobs, revoke an app's repository trust, or introduce a
@@ -61,8 +64,15 @@ cleanup to reduce accidental leakage. Those controls do not isolate malicious
 code already trusted to run under the same macOS account.
 
 A dedicated non-admin runner account reduces the host authority available to a
-build. Strong isolation for untrusted contributions requires disposable macOS
-virtual machines and is outside the supported V1 runner model.
+build.
+
+[VM isolation](/operate/runners/vm-isolation) runs a pipeline's steps in a macOS
+VM, so they do not change the tools installed on the host. The checkout, iOS
+signing and store uploads still run on the host, builds share the runner's
+dependency caches, and an app's next build can start from the VM disk of its
+last successful one. It does not make untrusted repositories safe to
+build. Strong isolation for untrusted contributions is outside the supported
+runner model.
 
 ## What this means for you
 

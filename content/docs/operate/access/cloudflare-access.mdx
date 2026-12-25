@@ -102,14 +102,14 @@ Sharing (CORS)** section. Configure Cloudflare to answer preflight requests.
 
 Use these values:
 
-| Setting           | Value                                 |
-| ----------------- | ------------------------------------- |
-| Allowed origins   | `https://ci.oore.build`               |
-| Allow credentials | `true`                                |
-| Allowed methods   | `GET, HEAD, POST, PUT, PATCH, DELETE` |
-| Allowed headers   | `Authorization, Content-Type`         |
-| Maximum age       | `600`                                 |
-| OPTIONS handling  | Cloudflare responds                   |
+| Setting           | Value                                        |
+| ----------------- | -------------------------------------------- |
+| Allowed origins   | `https://ci.oore.build`                      |
+| Allow credentials | `true`                                       |
+| Allowed methods   | `GET, HEAD, POST, PUT, PATCH, DELETE`        |
+| Allowed headers   | `Authorization, Content-Type, Last-Event-ID` |
+| Maximum age       | `600`                                        |
+| OPTIONS handling  | Cloudflare responds                          |
 
 Do not bypass OPTIONS to the origin for this path. Browsers do not attach the
 Access cookie to preflight requests.
@@ -174,8 +174,9 @@ this exact callback:
 https://ci.oore.build/auth/callback
 ```
 
-The provider must return the same email as the existing Oore Owner. A different
-email can lock the Owner out after External Access starts.
+The provider must return the same email as the existing Oore Owner, and mark it
+as verified. A different or unverified email can lock the Owner out after
+External Access starts.
 
 In the installed local Oore UI:
 
@@ -421,7 +422,8 @@ credentials.
 
 ### OIDC returns the user to the callback but Oore rejects them
 
-Confirm that the provider email matches an active or invited Oore user. Confirm
+Confirm that the provider email matches an active or invited Oore user, and
+that the provider reports it as verified. Confirm
 that the provider registered `https://ci.oore.build/auth/callback` exactly.
 
 ### The tunnel does not return after reboot

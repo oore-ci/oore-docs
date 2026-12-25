@@ -97,10 +97,10 @@ under your own process supervisor instead.
 
 ## 5. Send Android builds to it
 
-Open **Settings > Runners**. The runner shows its distribution, such as
-**Ubuntu 24.04 LTS · x86_64**, and its labels: `linux`, `ubuntu`,
-`ubuntu-24` and `x86_64`. **Build tools** on the runner's page lists what is
-still missing for Android.
+Open **Settings > Runners**. The runner shows its CPU and distribution, such as
+**x86_64 · Ubuntu 24.04 LTS**, and its labels: `linux`, `ubuntu`,
+`ubuntu-24` and `x86_64`. **Can build** says **Android** when the tools are
+there. Otherwise **Build tools** on the runner's page lists what is missing.
 
 Pipelines without runner labels still go to macOS runners. To build an
 Android pipeline on Linux, give it the `linux` label:
@@ -129,24 +129,38 @@ sudo systemctl restart oore-runner.service
 
 **Update Oore** in the web UI updates macOS installations only.
 
+## Remove the runner
+
+```bash
+~/.oore/bin/oore runner uninstall-service
+~/.oore/bin/oore uninstall
+```
+
+The first command stops the service and removes its unit, and keeps the
+runner's registration and caches. `oore uninstall` refuses while the service
+still runs this CLI. Then open the runner in **Settings > Runners** and select
+**Remove runner** in its menu.
+
 ## Troubleshooting
 
 ### The runner says the Android SDK or Java is missing
 
 The service did not find the tool. Fix the shell's `PATH`, `ANDROID_HOME` or
 `JAVA_HOME`, then run `oore runner install-service` again. The runner checks
-its tools every 15 minutes and at start.
+its tools every 15 minutes and at start. To run the same checks in a shell, use
+`oore doctor --platform android`.
 
 ### The build stays queued
 
 The pipeline has no `linux` label, so it waits for a Mac. Add the label as in
 step 5.
 
-### The build fails with "builds need a Mac"
+### The build or file is refused because it needs a Mac
 
-The repository's `.oore.yaml` builds iOS or macOS, or sets `isolation: vm`,
-while the pipeline sends it to a Linux runner. Remove `linux` from the
-pipeline's labels, or build only Android in that pipeline.
+The message says that iOS or macOS "builds need a Mac", or that
+"isolation: vm runs Tart VMs on a Mac". The repository's `.oore.yaml` builds
+iOS or macOS, or sets `isolation: vm`, while its labels ask for Linux. Remove
+`linux` from the labels, or build only Android in that pipeline.
 
 ## Next step
 

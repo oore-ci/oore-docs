@@ -4,29 +4,34 @@ description: 'Release a build that waits at the approval step, or reject it.'
 ---
 
 When a pipeline's approval policy covers a build, Oore queues it but no runner
-claims it until an app maintainer decides. See
+claims it until someone who may approve it decides. See
 [Triggers, timeouts and approvals](/build/pipelines/triggers) to set the
 policy.
 
 ## What you need
 
-- App maintainer, instance admin, or instance owner access.
+- App maintainer, instance admin, or instance owner access. A build that
+  publishes to a [track](/build/distribute/environments) with an approval rule
+  is decided by that track's approvers instead.
 - A build that shows **Waiting for approval**.
 
 Notification channels that send **Every event**, or with
 **Build approval needed** ticked, announce each build that starts waiting.
-The build also shows under **Needs you** in the **Inbox**.
+The build also shows under **Needs attention** on **Home**.
 
 ## 1. Open the build
 
-Open the build from the notification, the **Inbox**, **Builds**, or the app's
-build list.
+Open the build from the notification, **Home**, **Builds**, or the app's build
+list.
 
 ## 2. Decide
 
 Select **Approve** to release the build to the runner queue. To cancel it
-instead, select **Reject** in the page's menu and give a **Reason**; it
-appears in the audit log.
+instead, select **Reject**. You can give a **Reason**, which appears in the
+audit log.
+
+Oore cancels a build that nobody decides on in time: after 7 days, unless the
+pipeline's **Cancel when nobody answers in** says otherwise.
 
 The same decisions are available through
 [Approve build](/openapi/operations/approve_build) and
@@ -42,11 +47,12 @@ A rejected build is `canceled`. The audit log records who decided, as
 
 **Approve and Reject are missing**
 
-Only maintainers can decide. Developers can still cancel the build.
+You may not decide this build. Ask an app maintainer, or an approver of the
+track it publishes to. Developers can still cancel the build.
 
 **Oore says the build is not waiting for approval**
 
-Someone else already decided, or the build was canceled.
+Someone else already decided, the build was canceled, or its approval expired.
 
 ## Next step
 

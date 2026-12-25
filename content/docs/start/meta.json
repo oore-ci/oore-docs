@@ -1,4 +1,12 @@
 {
   "title": "Get started",
-  "pages": ["index", "prerequisites", "install", "first-run", "android", "ios"]
+  "pages": [
+    "index",
+    "prerequisites",
+    "install",
+    "first-run",
+    "web-app",
+    "android",
+    "ios"
+  ]
 }

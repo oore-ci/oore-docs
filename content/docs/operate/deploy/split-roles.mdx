@@ -5,7 +5,7 @@ description: 'Use Control plane, Runner, Web node, and CLI only profiles across 
 
 Use split roles when one Mac cannot provide every required service.
 
-The guided v0.1.42 lifecycle supports macOS only. To run the Web node on a Linux host, see [Run a Web node on Linux](/operate/deploy/linux-web-node).
+The guided device profiles support macOS only, except **CLI only**, which also installs on Linux. To run the Web node on a Linux host, see [Run a Web node on Linux](/operate/deploy/linux-web-node). To build Android apps on Linux, see [Add a Linux runner](/operate/runners/linux).
 
 [How Oore is structured](/concepts/architecture) shows which services each
 role runs.
@@ -18,6 +18,7 @@ role runs.
 | Separate browser ingress and build | Control plane, Web node, and one or more Runners |
 | Remote operator CLI                | CLI only with a ready Complete or Control plane  |
 | Extra build capacity               | Complete with one or more remote Runners         |
+| Android builds off the Macs        | Complete or Control plane, and a Linux runner    |
 
 ## What you need
 

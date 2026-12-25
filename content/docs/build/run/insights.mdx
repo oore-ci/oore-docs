@@ -1,0 +1,62 @@
+---
+title: 'See how builds go over time'
+description: 'Read success rates, build times, failing pipelines, flaky tests and slower steps on Insights.'
+---
+
+**Insights** in the sidebar shows how builds went over the last 7, 30 or 90
+days. Owners and admins see every app. Everyone else sees the apps they are a
+member of. Testers do not have the page.
+
+## Check success and speed
+
+Choose the period at the top. The **Builds** tab then shows:
+
+- **Success rate**: succeeded builds out of those that succeeded, failed or
+  timed out. A canceled build does not count.
+- **Finished**: every build that ended.
+- **Median build time**: the run time of succeeded builds, so a crash after a
+  minute does not make builds look fast.
+- **Median wait**: how long builds waited for a runner. When it grows,
+  [run more builds at once](/operate/runners/concurrent-builds) or
+  [add a runner](/operate/runners/direct).
+
+With at least 10 builds in both periods, the first three also say how far they
+moved from the period before.
+
+**Failures by pipeline** lists up to 5 pipelines, and says whether each one is
+still **Failing** or has **Recovered**. Select a row to open its last failed
+build. **Build success** compares the apps, up to the 50 busiest.
+
+## Find flaky tests and slower steps
+
+The **Trends** tab lists:
+
+- **Flaky tests**: tests that failed and then passed on the same commit.
+  Select one to open the build it failed in. Oore knows test names only from
+  builds with [test results](/reference/config/oore-yaml#test-results).
+- **Slower steps**: steps whose median time in the second half of the period
+  is at least 25% and 30 seconds longer than in the first half. The step
+  needs at least 10 succeeded builds, with 3 or more in each half.
+
+**Nothing got flaky or slower** means neither was found in that period.
+
+## Check store health
+
+The **Stores** tab compares crashes and ANRs on Android with hangs and launch
+time on iPhone, for every app. What is over a limit comes first. Google
+Play measures 28 days and the App Store measures each version, so this tab has
+no period. See where the numbers
+come from for
+[Google Play](/build/distribute/google-play#store-health-on-insights) and the
+[App Store](/build/distribute/app-store#store-health-on-insights). For devices
+and crashes of each version, [connect Firebase](/build/distribute/crashlytics).
+
+## Use the API
+
+[Get build insights](/openapi/operations/get_build_insights) and
+[Get build trends](/openapi/operations/get_build_trends) return the same
+numbers.
+
+## Next step
+
+[Find out why a build failed](/build/run/explain-failure).

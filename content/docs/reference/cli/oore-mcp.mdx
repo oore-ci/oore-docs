@@ -15,9 +15,10 @@ to standard output, one per line. Nothing else goes to standard output.
 | Option        | Effect                                                             |
 | ------------- | ------------------------------------------------------------------ |
 | `--read-only` | Offer only tools marked read-only, and refuse calls to any other.  |
+| `--url`       | Backend URL. Defaults to `OORE_URL`, then `oore login`.            |
 | `--token`     | The API token to use. Defaults to `OORE_TOKEN`, then `oore login`. |
 
-MCP is off until an owner turns it on in Settings. While it is off, the bridge
+MCP is off until an owner turns on **MCP server for agents** in **Settings > General**. While it is off, the bridge
 answers each request with an error that says so.
 
 A client configuration:

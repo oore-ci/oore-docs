@@ -27,8 +27,17 @@ Open the app, or one of its pipelines, and select **Run build**.
    pipeline names none.
 
 Oore resolves the branch to its newest commit before it creates the queued
-build. To build one exact commit, only some of the platforms, or with
-release notes of your own, start the build from the terminal:
+build. Select **More options** for the rest:
+
+- **Commit** builds one exact commit instead of the newest on the branch.
+- **Only for** builds only the platforms you tick. It shows when the pipeline
+  builds more than one.
+- **What is new, for testers and stores** sets the release notes of the app
+  version this build makes.
+- **Rehearse, and send nothing to the stores** makes the build a
+  [release rehearsal](/build/distribute/rehearse).
+
+The terminal has the same choices:
 
 ```bash
 oore build run --pipeline "Release Android" --commit 3f2a9c1 --platform android
@@ -51,15 +60,21 @@ result.
 
 ## Follow the build
 
-The build page shows the build's steps with the log of the step that runs.
-A finished build lists what it made under **Files**, with **Download**, or
-**Install** on a phone the file fits, and the stores it was sent to under
-**Released**. A failed build opens on the step that failed, lists its
-**Failed tests** when tests failed, and can say **Why it failed**; see
-[Explain a failed build](/build/run/explain-failure).
+The build page's **Logs** tab shows the build's steps with the log of the step
+that runs. On a finished build:
 
-To run a finished build again, select **Run again**, on the page for a failed
-build and in the page's menu for a succeeded one. To build another branch or
+- **Summary** lists the apps that phones can install under **Ready to
+  install**, and the stores the build was sent to under **Sent to**. On a phone
+  the file fits, select **Install**. Elsewhere, **Show code** shows a code to
+  scan with the phone.
+- **Artifacts** lists every file, each with a download button.
+- **Tests** lists the **Failed tests**, when the build reported tests.
+
+A failed build names the step it failed at and the likely cause. **Open the
+log** goes to the line that says so, and the page can say **Why it failed**;
+see [Explain a failed build](/build/run/explain-failure).
+
+To run a finished build again, select **Re-run**. To build another branch or
 workflow, start a new build with **Run build**.
 
 ## Troubleshooting
@@ -78,7 +93,7 @@ repository identity.
 
 **Oore asks for a branch or commit**
 
-Enter a branch, or set the app's default branch with **Edit app**.
+Enter a branch, or set the **Default branch** on the app's **Settings** tab.
 
 Connected GitHub and GitLab sources can also trigger enabled pipelines from
 verified webhook revisions. The HTTP contract is available in

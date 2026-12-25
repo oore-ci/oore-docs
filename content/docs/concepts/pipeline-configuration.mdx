@@ -8,8 +8,8 @@ build definition with the commit.
 
 ## The selection model
 
-For each build, the Direct macOS runner reads configuration from the pinned
-repository checkout:
+For each build, the runner reads configuration from the pinned repository
+checkout:
 
 1. Oore checks the pipeline's config path. A pipeline with `.oore.yaml` also
    checks the legacy `.oore.yml` when `.oore.yaml` does not exist.
@@ -55,7 +55,7 @@ for the split and the order in which each is resolved.
 ## The repository can add pipelines
 
 Oore also reads the config files on the default branch ahead of any build, to
-offer each unused file as a pipeline and to show each pipeline's health. See
+offer each valid file as a pipeline and to show each pipeline's health. See
 [Add pipelines from the repository](/build/pipelines/from-the-repository).
 
 ## Next step
@@ -63,4 +63,5 @@ offer each unused file as a pipeline and to show each pipeline's health. See
 [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml), then use the
 [`oore pipeline validate` reference](/reference/cli/oore-pipeline-validate)
 for exact command behavior and the
-[`.oore.yaml` reference](/reference/config/oore-yaml) for accepted fields.
+[`.oore.yaml` version 2 reference](/reference/config/oore-yaml-v2) for accepted
+fields.

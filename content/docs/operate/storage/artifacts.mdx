@@ -1,6 +1,6 @@
 ---
 title: 'Configure artifact storage'
-description: 'Keep automatic local artifact storage or configure supported S3-compatible storage.'
+description: 'Keep automatic local artifact storage or configure supported S3-compatible storage, and delete old builds automatically.'
 ---
 
 New instances use backend-local artifact storage automatically. Keep that
@@ -28,6 +28,8 @@ or backup.
    AWS S3, required for the others), **Access key ID**, and **Secret access
    key**.
 5. Select **Save**.
+
+**Off** stores no files, so builds have nothing to download or install.
 
 Cloudflare R2 uses its S3-compatible endpoint and region `auto`. There is no
 separate account-ID field in Oore's storage request.
@@ -57,3 +59,4 @@ object-store uploads.
 
 [Learn how artifact delivery works](/concepts/artifact-delivery) and plan
 artifact backups separately from [Oore state backups](/operate/maintain/backups/create).
+[Delete old builds automatically](/operate/storage/clean-up) before the disk fills up.

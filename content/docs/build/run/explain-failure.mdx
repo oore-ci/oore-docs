@@ -36,11 +36,11 @@ instance owner turns them on and adds a provider.
 4. Enter the **API key**. A local server such as Ollama may not need one.
 5. Select **Save**.
 
-To check the key without waiting for a failed build, select **Test** next to
-**AI explanations** after you save. It makes one short call, then says which
-model answered or shows the provider's error.
+To check the key without waiting for a failed build, select **Test the AI**
+next to **AI explanations** after you save. It makes one short call, then says
+which model answered or shows the provider's error.
 
-Oore stores the key encrypted and never returns it. The settings show only its
+Oore stores the key encrypted and never returns it. The API returns only its
 last four characters. If you change the provider or the address, Oore drops
 the stored key, so a key never goes to an address it was not entered for.
 Enter the key again.
@@ -53,7 +53,7 @@ log records each change.
 
 ## 2. Explain a build
 
-Open a failed or timed-out build and choose **Explain with AI** in its menu.
+Open a failed or timed-out build and select **Explain with AI**.
 The model usually answers within a minute. The explanation has:
 
 - A one-sentence summary of what broke.
@@ -64,8 +64,12 @@ The model usually answers within a minute. The explanation has:
 - How confident the model is: `high`, `medium`, or `low`.
 - Up to five log lines it based the answer on, copied from the log.
 
-The build page shows the summary, the cause and the steps under **Why it
-failed**. The rest is in the API response.
+The build page shows it under **Why it failed**, with the model that wrote it.
+The log lines link to their place in the log. The category is in the API
+response and in the terminal.
+
+To replace an explanation with a new one, select **Explain again**. It shows
+once the explanation is five minutes old.
 
 Oore stores the explanation with the build. Everyone who can read the build
 sees it, and nobody needs to ask again.
@@ -83,6 +87,10 @@ answer instead.
 
 An explanation is written by AI. It can be wrong. Check it against the log
 before you act on it.
+
+To hand the failure to someone else, choose **Copy for a colleague** in the
+build's menu. It copies a short text with the app, the build, what went wrong
+and a link.
 
 ## Explain failures automatically
 
@@ -149,9 +157,10 @@ and [Update AI settings](/openapi/operations/update_ai_settings).
 
 ## Troubleshooting
 
-**Explain with AI is missing from the build's menu**
+**Explain with AI is missing from the build**
 
-AI explanations are off, or you cannot run builds in this app. Ask the owner
+The build already has an explanation, AI explanations are off, or you cannot
+run builds in this app. Ask the owner
 to turn them on, or ask an app maintainer for developer access.
 
 **Oore says AI explanations are off (`ai_not_enabled`)**
@@ -166,6 +175,16 @@ The provider rejected the API key. The owner enters a new key and saves.
 **The explanation failed with `ai_rate_limited` or `ai_timeout`**
 
 The provider was busy or slow. Try again in a minute.
+
+**The explanation failed with `ai_refused`**
+
+The model declined to explain this build. Read the log, or ask the owner to
+choose another model.
+
+**The explanation failed with `ai_provider_error`**
+
+Oore could not reach the provider, or could not read its answer. Ask the owner
+to select **Test the AI**, which shows the provider's error.
 
 **Oore says the daily limit is reached (`ai_limit_reached`)**
 

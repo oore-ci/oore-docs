@@ -4,7 +4,7 @@ description: 'Print the installed Oore release version.'
 ---
 
 ```text
-oore version
+oore version [--json]
 ```
 
 The command prints the release version recorded in the install root's `VERSION` file.
@@ -16,3 +16,5 @@ Oore finds the install root in this order:
 3. `~/.oore`.
 
 Without a `VERSION` file, the command prints the version the CLI was built from.
+
+`--json` prints `version`, the `installed` version from the `VERSION` file or `null`, the version of the running `binary`, and `consistent`, which is `false` when the two differ.

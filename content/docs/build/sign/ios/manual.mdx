@@ -13,7 +13,10 @@ signing path.
 
 ## What you need
 
-- App developer, maintainer, instance admin, or instance owner access.
+- App maintainer, instance admin, or instance owner access, for the app's
+  **Stores** tab. An app developer can pick an identity that is already in the
+  library, or add the first one with **Add signing** in the pipeline's **iOS
+  signing** row.
 - An iOS pipeline that produces an IPA.
 - The [prepared certificate, profiles, Team ID, and bundle
   IDs](/build/sign/ios/certificates).
@@ -22,7 +25,7 @@ signing path.
 
 ## 1. Add the identity to the signing library
 
-Open the app, then its **Settings** tab. Under **Signing and stores**, select
+Open the app, then its **Stores** tab. Under **Signing and stores**, select
 **Add signing**, choose **iOS certificate**, upload the `.p12` with its
 password, and add one `.mobileprovision` per bundle. Ad hoc profiles make an
 ad hoc identity; App Store profiles make one for TestFlight and the App Store.
@@ -30,7 +33,8 @@ The profiles set the Team ID and bundle IDs.
 
 ## 2. Pick it on the pipeline
 
-1. Open the pipeline. In its **iOS signing** row, select **Change**.
+1. Open the pipeline and its **Setup** tab. In the **iOS signing** row, select
+   **Change**.
 2. For **Certificate**, pick the identity.
 3. Select **Save**.
 

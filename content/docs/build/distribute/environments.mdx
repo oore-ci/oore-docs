@@ -23,11 +23,11 @@ publish settings decide where its uploads go.
   tracks and to promote. Developers can ask for a promotion into a
   track that requires approval. Who approves is set per track;
   by default it is any maintainer.
-- Google Play connected on the app's **Settings** tab. See
+- Google Play connected on the app's **Stores** tab. See
   [Publish to Google Play](/build/distribute/google-play). Promotion uses the
   same service account, from the daemon host.
 - A first upload of the build to a Play track, such as internal testing.
-- For the App Store: the App Store connected on the app's **Settings** tab,
+- For the App Store: the App Store connected on the app's **Stores** tab,
   and App Store publishing to TestFlight set up on the pipeline. See
   [Publish to the App Store](/build/distribute/app-store). The build needs a
   TestFlight release that testers already have.
@@ -35,7 +35,8 @@ publish settings decide where its uploads go.
 ## 1. Add tracks
 
 1. Open the app and its **Releases** tab.
-2. Under **Path**, select **Add step**.
+2. Under **Path**, select **Add step**. **Path** shows once the app is
+   connected to a store.
 3. Enter a **Name** and choose the **Store**. The store is fixed once the
    step is saved.
 4. In **Goes to**, choose the store's track. For **TestFlight group**, enter
@@ -63,7 +64,8 @@ The key is fixed once created. The web app makes it from the name, so set your
 own through the API when a file needs another one. A pipeline file uploads straight to a track
 with `publish: { environment: <key> }`; see
 [Publish to a track](/reference/config/oore-yaml-v2#publish-to-a-track).
-Each store destination belongs to at most one track. Google Play runs staged
+Each store destination belongs to at most one track, and an app can have at
+most 12 tracks. Google Play runs staged
 rollouts only on the production and open testing tracks. On internal, closed
 and custom tracks a promotion is always a full release, so Oore refuses a
 staged rollout policy for those tracks when you save them, instead of Play
@@ -122,7 +124,7 @@ a new track.
 ## 2. Promote a build
 
 The app's **Releases** tab lists the newest release of every track, under
-**App Store** and **Google Play**.
+**Google Play** and **App Store**.
 
 1. Open the release that holds the build.
 2. Select **Promote to** with the next track's name. When the release has
@@ -130,10 +132,17 @@ The app's **Releases** tab lists the newest release of every track, under
    in its menu.
 3. In **To**, choose the target track. The list shows only tracks in the
    store the build was released to.
-4. In **Reason**, say why, such as `QA signed off on 2.4.0`. **What the store
+4. In **Reason (optional)**, say why, such as `QA signed off on 2.4.0`. **What the store
    says** lists anything the store would refuse.
 5. Select **Promote**. When the target requires approval, the button reads
    **Ask to promote** and the promotion waits for an approver.
+
+From a terminal, [`oore promote`](/reference/cli/oore-promote) does the same.
+With `--dry-run` it prints what would be sent and changes nothing:
+
+```bash
+oore promote "$BUILD_ID" --to beta --reason "QA signed off on 2.4.0"
+```
 
 On Google Play, the daemon assigns the release's version code to the target
 track in one Play edit, keeping its release name and notes, then records a

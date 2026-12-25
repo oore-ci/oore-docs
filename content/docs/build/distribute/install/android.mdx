@@ -11,14 +11,18 @@ artifact itself expires.
 
 - App access that allows artifact downloads.
 - A completed build with an available APK.
-- An Artifact delivery URL or External Access public URL that the Android
-  device can reach.
+- An address that the Android device can reach: the **Downloads URL**, or the
+  **Public URL** when no Downloads URL is set. Both are under **Settings >
+  General**, in **External access**.
 
 ## 1. Open the build on the device
 
 1. On the Android device, sign in to Oore and open the completed build.
-2. To move from a computer to the device, copy the build page's address, or
-   choose **Copy link** in the build's menu, and open it on the device.
+2. To move from a computer to the device, scan the QR code. For the Tester
+   role, the build page shows it under **Open on your phone**. For everyone
+   else, **Show code** next to the APK under **Ready to install** opens it.
+   You can also send the build page's address, for example with **Copy link**
+   in the build's menu.
 
 The build page still requires Oore sign-in and app access. Oore creates the
 short-lived bearer capability only after an authorized user selects
@@ -26,8 +30,10 @@ short-lived bearer capability only after an authorized user selects
 
 ## 2. Install on Android
 
-1. Under **Files**, select **Install** for the APK. On a computer, the same
-   file shows **Download**.
+1. Select **Install** at the top of the build page, or next to **Android**
+   under **Ready to install**. For the Tester role, **Install** is next to
+   the app in the **Install** section. A build with one APK for each
+   processor lists them all, and **Android, most phones** is the usual choice.
 2. If Android asks, allow the current browser or file manager to install
    unknown apps.
 3. Open the downloaded APK and confirm installation.
@@ -45,14 +51,20 @@ The application appears in the Android launcher and opens on the device.
 Allow unknown-app installation for the browser or file manager that opened
 this download, then retry.
 
-**The file says Expired**
+**The build page has no Install button**
 
-Run a new build. An expired artifact cannot create another install session.
+The build has no APK, or its APK expired. A tester sees **Expired** next to
+an expired app. Other people no longer see the APK under **Ready to
+install**. Run a new build. An `.aab` never installs from Oore.
+
+**The app shows "For iPhones" or "Other phone" instead of Install**
+
+That file is the iOS app. Use the Android row, or a build that made an APK.
 
 **The install link cannot be opened on the device**
 
-Confirm the configured Artifact delivery URL or External Access public URL is
-reachable from that device, then create a fresh install session.
+Open the Downloads URL, or the Public URL when no Downloads URL is set, in the
+device's browser. When it opens, select **Install** again for a new link.
 
 ## Next step
 

@@ -19,21 +19,21 @@ oore doctor --update [--json]
 | `--update`           | Run the backend update preflight only  |
 | `--json`             | Emit a structured report               |
 
-The base report checks Git, Flutter, Tart, and the managed runner service. Platform options add Android SDK or Xcode/signing checks.
+The base report checks Git, Flutter, Tart, and, on macOS, the managed runner service. Flutter and Tart are `ok` even when they are not installed: the detail then says which builds need them. Platform options add Java and Android SDK checks, or Xcode and signing checks.
 
 Each check has one status:
 
-| Status    | Meaning                                              |
-| --------- | ---------------------------------------------------- |
-| `ok`      | The required capability is available                 |
-| `warning` | An optional capability is missing or needs attention |
-| `missing` | A selected required capability is missing            |
-| `skipped` | The corresponding platform was not selected          |
+| Status    | Meaning                                                                   |
+| --------- | ------------------------------------------------------------------------- |
+| `ok`      | The required capability is available                                      |
+| `warning` | An optional capability is missing or needs attention                      |
+| `missing` | A selected required capability is missing                                 |
+| `skipped` | The platform was not selected, or the check does not apply to this system |
 
 The command succeeds when no check is `missing`. Warnings do not make the
 command fail. JSON output includes `checks`, `missing_count`, and
 `warning_count`; each check contains `name`, `status`, and optional `detail`
-and `install_hint` fields.
+and `install_hint` fields, which are `null` when there is nothing to say.
 
 ```bash
 oore doctor --platform android --platform ios
@@ -44,8 +44,8 @@ Run the command on the runner host, not on a separate UI-only Linux host.
 
 ## Backend update preflight
 
-`oore doctor --update` runs the same checks that **Settings → General →
-Runtime** and the update dialog show before a one-click backend update. Run it
+`oore doctor --update` runs the same checks that **Settings > Updates** uses
+before a one-click backend update. Run it
 on the backend Mac as the account that owns the install, without `sudo`.
 
 | Check                        | What it verifies                                                                 |
@@ -64,7 +64,8 @@ an update can still start, but a failed restart then needs recovery from
 Terminal. Setup grants that reload in `/etc/sudoers.d/oore-update-recovery`,
 which allows only the daemon's `launchctl bootout`, `bootstrap`, and
 `kickstart -k` commands, so rerun `oore setup` when the check warns. The
-command fails when any check fails. `--json` prints the same
+command fails when any check fails, and always fails on a host that is not a Mac.
+`--json` prints the same
 `ready`, `checked_at`, and `checks` object as `GET /v1/system/update/preflight`.
 
 ```bash

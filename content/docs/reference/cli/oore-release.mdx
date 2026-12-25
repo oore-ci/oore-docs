@@ -13,31 +13,39 @@ oore release freeze set [--project ID] --reason TEXT [WRITE OPTIONS]
 oore release freeze clear <FREEZE_ID> [WRITE OPTIONS]
 ```
 
+`list` prints the newest releases first, 20 by default. `STATE` is `uploading`,
+`processing`, `blocked`, `in-review`, `approved`, `rejected`, `rolling`,
+`paused`, `halted`, `complete` or `failed`.
+
 `show` prints the release's state, rollout, what the store said, its history,
 and the actions it allows now. To move a build into another track, see
 [`oore promote`](/reference/cli/oore-promote).
 
-| Write option            | Effect                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------- |
-| `--dry-run`             | Print what would be sent and the actions the release allows now. Nothing changes.         |
-| `--yes`                 | Do not ask. Required when no terminal is attached.                                        |
-| `--reason`              | Why, recorded in the release's history. Required for `freeze set`.                        |
-| `--idempotency-key KEY` | A key of your choice. A request sent again with the same key acts once. Not for `freeze`. |
-| `--json`                | Print the result as JSON.                                                                 |
+| Write option            | Effect                                                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--dry-run`             | Print what would be sent and the actions the release allows now. Nothing changes.                                                             |
+| `--wait`                | When the token must [ask a person first](/reference/cli/exit-codes#calls-that-wait-for-approval), wait for their answer instead of exiting 2. |
+| `--yes`                 | Do not ask. Required when no terminal is attached.                                                                                            |
+| `--reason`              | Why, recorded in the release's history. Required for `freeze set`.                                                                            |
+| `--idempotency-key KEY` | A key of your choice. A request sent again with the same key acts once. Not for `freeze`.                                                     |
+| `--json`                | Print the result as JSON.                                                                                                                     |
 
 ## What a token needs
 
-Agents may read, pause and halt releases. Everything else changes what users
-get, so it needs more:
+What changes a release needs more than reading it:
 
-| Commands                                                                                                       | Ability           |
-| -------------------------------------------------------------------------------------------------------------- | ----------------- |
-| `list`, `show`, `freeze list`                                                                                  | `read`            |
-| `pause`, `halt`                                                                                                | `release_operate` |
-| `raise`, `resume`, `complete`, `approve`, `release-now`, `retry`, `freeze set`, `freeze clear`, `oore promote` | `release_manage`  |
+| Commands                                                                                              | Ability           |
+| ----------------------------------------------------------------------------------------------------- | ----------------- |
+| `list`, `show`, `freeze list`                                                                         | `read`            |
+| `pause`, `halt`, `retry`                                                                              | `release_operate` |
+| `raise`, `resume`, `complete`, `approve`, `release-now`, `freeze set`, `freeze clear`, `oore promote` | `release_manage`  |
+
+`oore promote` into a track that requires approval needs `release_operate`
+instead, and then waits for an approver.
 
 When the daemon refuses a write, the command exits 4 and names the ability it
-needs.
+needs. Only an owner or admin can freeze every app at once. `freeze set
+--project` takes the app's ID, not its name.
 
 ```bash
 oore release list --project proj_123 --state rolling

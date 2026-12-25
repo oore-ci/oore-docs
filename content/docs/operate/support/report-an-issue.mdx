@@ -18,7 +18,7 @@ secrets in a public issue.
 
 Record:
 
-- macOS version and hardware architecture;
+- macOS or Linux version and hardware architecture;
 - Oore release channel and setup path;
 - Local Only or the exact External Access subtype;
 - installed, self-hosted, or hosted browser client; and
@@ -28,7 +28,7 @@ Capture command versions and diagnostics:
 
 ```bash
 oore version
-oored version
+~/.oore/bin/oored version # on the backend Mac
 oore status --json
 oore doctor --json
 ```
@@ -56,7 +56,7 @@ neighboring log context to establish order.
 ## 4. File in the right place
 
 - [Open a public Oore issue](https://github.com/oore-ci/oore.build/issues/new/choose)
-  and choose **Alpha Test Report**, **Bug Report**, or **Docs Feedback**.
+  and choose **Bug Report**, **Feature Request**, or **Docs Feedback**.
 - [Open a private security advisory](https://github.com/oore-ci/oore.build/security/advisories/new)
   for a vulnerability.
 

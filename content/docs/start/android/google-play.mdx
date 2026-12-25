@@ -16,7 +16,8 @@ Only. Nothing needs to reach your Mac from the internet.
 - A signed `app-release.aab` from [Sign an Android release](/start/android/release).
 - A Google Play Console developer account.
 - Access to a Google Cloud project, to create a service account.
-- Instance owner or admin access in Oore, to store the service account key.
+- A role that can change the app: instance owner or admin, or maintainer of the
+  app.
 
 ## 1. Upload the first bundle by hand
 
@@ -39,31 +40,30 @@ stays the upload key, which Oore uses for every later bundle.
 
 Google can take a few minutes to accept a newly invited service account.
 
-## 3. Store the key in Oore
+## 3. Connect the app to Google Play
 
-1. In Oore, open **Settings > Secrets and keys**.
-2. Under **Store keys**, select **Add key**.
-3. For **Store**, choose **Google Play**. In **Service account**, choose the
-   JSON key file.
+1. In Oore, open the app's **Stores** tab. In the **Google Play** row, select
+   **Connect**.
+2. For **Service account**, keep **A new .json file**. In
+   **Service account .json**, choose the JSON key file.
+3. In **Package**, enter the application ID, such as `com.example.app`.
 4. Select **Save**.
 
-Oore stores the key as an encrypted instance secret named
+Oore checks the key with Google Play, and the row turns red with Google's
+reason if it is refused.
+
+Oore stores the key as an encrypted secret of the app, named
 `PLAY_SERVICE_ACCOUNT`. Nobody can read it back, and builds see it only as
 `***` in logs.
 
 ## 4. Turn on publishing
 
-1. Open the app's **Settings** tab. In the **Google Play** row, select
-   **Connect**. For **Service account secret**, choose `PLAY_SERVICE_ACCOUNT`.
-   In **Package**, enter the application ID, such as `com.example.app`.
-   Select **Save**. Oore checks the key with Google Play, and the row turns
-   red with Google's reason if it is refused.
-2. Open the `Release Android` pipeline. In its **Google Play** row, select
-   **Change**.
-3. Turn on **Publish**.
-4. In **Track**, enter `internal`, the name the Play API gives internal
+1. Open the `Release Android` pipeline and its **Setup** tab. In the
+   **Google Play** row, select **Change**.
+2. Turn on **Publish**.
+3. In **Track**, enter `internal`, the name the Play API gives internal
    testing.
-5. Leave **Roll out to** at 100%, then select **Save**.
+4. Leave **Roll out to** at 100%, then select **Save**.
 
 The pipeline's **Google Play** row now reads **internal track**.
 

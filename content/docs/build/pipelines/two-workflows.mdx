@@ -19,7 +19,7 @@ one pipeline runs both.
   [Move credentials into the app library](/build/sign/project-library).
 - For Google Play, the service account key stored as a secret, such as
   `PLAY_SERVICE_ACCOUNT`. See [Publish to Google Play](/build/distribute/google-play).
-- For App Store Connect, the pipeline's App Store Connect publishing set up.
+- For App Store Connect, the app's **App Store** connection.
   See [Publish to TestFlight and the App Store](/build/distribute/app-store).
 - The `oore` CLI, signed in with [`oore login`](/reference/cli/oore-login).
 
@@ -100,7 +100,7 @@ pipeline:
   **Google Play** row only when the pipeline's own track and rollout should
   apply.
 - **App Store Connect**: the upload uses the app's **App Store** connection
-  on its **Settings** tab, and the certificate and profiles come from
+  on its **Stores** tab, and the certificate and profiles come from
   `coin-app-store`. It needs no App Store settings on the pipeline, and the
   pipeline's own iOS signing can stay ad hoc for the other workflow. Turn
   publishing on in the pipeline's **App Store** row only when the pipeline's
@@ -114,14 +114,14 @@ Commit the file, then select **Edit** in the pipeline's menu and look at
 - Empty: a pull request starts `adhoc` and a push to `main` starts
   `release`, each matching its own `on`. Use this for the file above.
 - A workflow's name: every push, pull request and tag starts that workflow
-  only, if its `on` matches, and manual builds start it unless they name
-  another.
+  only, if its `on` matches, and manual builds start it unless the CLI or the
+  API names another.
 
 ## 5. Change a workflow without a commit
 
-The pipeline page lists each workflow under **Workflows**, with what it
-builds and where it publishes. Through the API, a workflow can have settings
-that replace the file's for this pipeline:
+While the pipeline's **Workflow** is empty, its page lists each workflow under
+**Workflows**, with what it builds and where it publishes. Through the API, a
+workflow can have settings that replace the file's for this pipeline:
 
 - another Android or iOS signing identity, in place of the file's;
 - publishing turned off, so the workflow uploads nowhere whatever the file
@@ -164,7 +164,7 @@ push.
 
 **The App Store Connect upload fails because App Store Connect is not set up**
 
-Connect the **App Store** on the app's **Settings** tab, and sign the workflow with
+Connect the **App Store** on the app's **Stores** tab, and sign the workflow with
 an identity that holds App Store profiles (`signing.ios`), or set the
 pipeline's iOS signing to App Store.
 

@@ -24,7 +24,9 @@ upload hosts.
 ## 1. Export for the App Store
 
 1. Open the pipeline. In its **iOS signing** row, select **Change**.
-2. Set **Distribution** to **App Store**.
+2. With **From App Store Connect** as the **Certificate**, set
+   **Distribution** to **App Store**. An identity from the app's signing
+   library has no **Distribution** field; its profiles decide.
 3. Select **Save**.
 
 - With **From App Store Connect** as the certificate, saving discards the
@@ -50,7 +52,8 @@ Testers install them through TestFlight.
 4. Select **Save**.
 
 The key and bundle ID come from the app's App Store connection: on the app's
-**Settings** tab, select **Connect** in the **App Store** row. Oore checks
+**Stores** tab, an instance admin or owner selects **Connect** in the
+**App Store** row. Oore checks
 the key with App Store Connect when you save, and the row turns red with
 Apple's reason if it is refused.
 
@@ -118,7 +121,7 @@ the workflow's settings through the
 operation. They replace the groups the file and the pipeline's settings
 name, for uploads to TestFlight only.
 
-Oore warns in the Inbox two weeks before the newest TestFlight build of a group
+Oore warns under **Needs attention** on **Home** two weeks before the newest TestFlight build of a group
 reaches Apple's 90 day limit, and again in its last three days, so testers
 are not left without the app.
 
@@ -134,7 +137,8 @@ are not left without the app.
 4. **App Store:** Oore finds or creates the version, attaches the build, sets
    "What's New" and, if asked, submits it (**in review**). When the version is
    live the release follows the phased release (**rolling** at 1, 2, 5, 10,
-   20, 50 and 100 percent) until it is **complete**.
+   20, 50 and 100 percent) until everyone has it. The web app then shows
+   **Live**; the API state is `complete`.
 
 Pause, resume and complete on the release change Apple's phased release.
 Apple sets the percentages, so raising a step is not available.
@@ -194,9 +198,9 @@ store is waiting on you:
 | **Blocked**     | The store refused a step, or the version is ready but nobody submitted it. The release names the reason and links to App Store Connect. |
 | **In review**   | App Review or TestFlight beta review has the version.                                                                                   |
 | **Approved**    | App Review approved it and it waits for its release time, or for **Release now**.                                                       |
-| **Rejected**    | App Review rejected it. Read why in the Resolution Center, fix it, then **Resubmit for review**.                                        |
+| **Rejected**    | App Review rejected it. Read why in the Resolution Center, fix it, then **Resubmit same build**.                                        |
 | **Rolling out** | Live, with a phased release in progress.                                                                                                |
-| **Complete**    | Live for everyone, or added to the TestFlight groups.                                                                                   |
+| **Live**        | Live for everyone, or added to the TestFlight groups. The API calls it `complete`.                                                      |
 
 A blocked release says what is wrong in one sentence when Oore knows the
 refusal (age rating, "What's New", App Review contact details, export
@@ -210,10 +214,11 @@ names. Reply through its **Store** link, or run a new build to resubmit.
 A store refusal blocks the release at once and notifies once per reason
 (`release_blocked`). A network or server error blocks it only after an hour
 of failures. A blocked release leaves the state on its own once the store
-accepts the next check; **Check again now** checks at once.
+accepts the next check; **Check now** checks at once.
 
 The release menu offers what the store allows next: **Release now**,
-**Resubmit for review**, **Pull from review** and **Check again now**.
+**Submit for review**, **Resubmit same build**, **Pull from review** and
+**Check now**.
 Releases Oore was already following are read again with these states, and the
 release history notes the first change. Failed releases stay failed.
 
@@ -229,8 +234,8 @@ with Oore** in the release's menu attaches a schedule.
 ## Verify the result
 
 - The build shows a succeeded **Upload to App Store Connect** step (`publish-app-store`).
-- The build's **Released** section links the release, which moves through
-  **Processing** to **Complete** for internal TestFlight groups, or to
+- The build's **Sent to** section links the release, which moves through
+  **Processing** to **Live** for internal TestFlight groups, or to
   **In review** for external groups and App Store submissions.
 - App Store Connect shows the build in the TestFlight groups, or attached to
   the App Store version.
@@ -261,8 +266,7 @@ workflows:
   `invalid_signing`.
 - `publish.app_store` sets the destination, groups, `submit_for_review` and
   `phased_release`, in place of the **App Store** row's.
-- The upload uses the app's App Store connection, on the app's **Settings**
-  tab.
+- The upload uses the app's App Store connection, on the app's **Stores** tab.
   With a workflow identity that holds App Store profiles, it needs no App
   Store settings on the pipeline, and the pipeline's own iOS signing can stay
   ad hoc for other workflows. When App Store Connect publishing is on as in

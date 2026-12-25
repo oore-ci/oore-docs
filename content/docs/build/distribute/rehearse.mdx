@@ -44,8 +44,9 @@ reports a version code that is already used, a package name that does not
 match, missing listing details, and a service account without access.
 
 For the **App Store**, the runner checks the signed IPA, the app icon, the
-release notes and the listing, then runs Apple's own validation
-(`altool --validate-app`) with the pipeline's App Store Connect key. Apple
+release notes and the listing, checks the build number against App Store
+Connect, then runs Apple's own validation (`altool --validate-app`) with the
+same App Store Connect key as the upload. Apple
 reports problems such as a build number that is already used, a missing
 entitlement or an invalid icon.
 
@@ -71,12 +72,13 @@ oore api get_build_rehearsal -p build_id=<BUILD_ID>
 - **Every store would take it**: release the exact signed files the
   rehearsal checked with
   `oore build retry-step <build> --step publish-play` (or
-  `publish-app-store`). Nothing is built again. If the rehearsal's files
+  `publish-app-store`). The web app has no button for this yet. Nothing is
+  built again. If the rehearsal's files
   were already removed, run a new release with the same pipeline, workflow
   and commit.
 - **A store refused something**: each finding says what the store refused,
   with a link to the page in Play Console or App Store Connect that fixes it.
-  Fix them, then select **Run again** on the build to rehearse again.
+  Fix them, then select **Re-run** on the build to rehearse again.
 - **The rehearsal did not finish**: the build or a store check failed before
   the stores answered. The build log shows why.
 

@@ -26,15 +26,15 @@ For what External Access changes and how the two identity modes compare, read
   this unless an access proxy already checks identity in your deployment. You
   can turn it on for a ready Local Only instance.
 - **Trusted Proxy** when an existing authentication proxy verifies people
-  before traffic reaches Oore. It is set when the instance is first
-  initialized and cannot convert a ready instance.
+  before traffic reaches Oore. Set it up when you first initialize the
+  instance, or switch a ready instance to it in **Settings > General**.
 
 ## 2. Follow the guide for that mode
 
 - [Configure External Access (OIDC)](/team/access/oidc): set the network,
   connect the provider, pass the technical checks, and turn it on.
 - [Configure External Access (Trusted Proxy)](/team/access/trusted-proxy):
-  initialize the backend behind the proxy.
+  initialize the backend behind the proxy, or switch a ready instance to it.
 
 For the hosted UI behind Cloudflare, follow
 [Connect Cloudflare Tunnel and Access](/operate/access/cloudflare-access),
@@ -50,7 +50,7 @@ which uses OIDC.
 
 ## Troubleshooting
 
-### **Turn on** stays unavailable
+### **Turn on** is refused
 
 A setup step or technical check has not passed. Each one shows as a red row
 under **External access**: fix each. The **Public URL** must be a non-loopback HTTPS

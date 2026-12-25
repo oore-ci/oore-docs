@@ -53,10 +53,11 @@ those repositories is available.
 
 ## Build results on pull requests
 
-For a build started by a pull request, Oore adds a commit check and one
-comment on the pull request. The comment says whether the build passed, and
-links to the build, so reviewers can install the change on a phone. Later builds of the same pull request update that comment instead of
-adding new ones.
+For a build started by a pull request, Oore adds commit checks and one
+comment per pipeline on the pull request. The comment says whether the build
+passed, links to it, and has an install link for each file that a phone can
+install. Later builds of the same pipeline and pull request update that comment
+instead of adding new ones.
 
 The comment needs the **Pull requests: Read and write** permission. A GitHub
 App created before this feature asks the organization owner to accept the new
@@ -77,7 +78,8 @@ reused after it expires or completes.
 **A repository is missing**
 
 Use **Manage on GitHub** in the source's menu to add the repository to the
-app installation, then return to the source and select **Sync repositories**.
+app installation. The menu says **Install on GitHub** while the app has no
+installation yet. Then return to the source and select **Sync repositories**.
 
 **A webhook arrives but no build starts**
 

@@ -43,8 +43,12 @@ can still change. Version 1 files keep working unchanged.
 
 ## 1. Generate the file
 
-For a pipeline added from a starter, ask Oore for a file with the pipeline's
-settings. The pipeline's ID is the last part of its page's address:
+For a pipeline that builds from settings in Oore, open the pipeline and select
+**Copy as a file** in its menu. Oore copies a version 2 file with the build
+and trigger settings. Paste it into `.oore.yaml` in the repository root.
+
+To write the file from a terminal instead, use the API. The pipeline's ID is
+the last part of its page's address:
 
 ```bash
 oore api get_pipeline -p pipeline_id=<PIPELINE_ID> \
@@ -55,7 +59,7 @@ oore api get_pipeline -p pipeline_id=<PIPELINE_ID> \
 
 Oore generates a version 2 file from the current settings. Before it returns
 the file, it plans it and checks that it runs the same steps as the settings.
-The answer's `notes` say which settings it could not express and that keep
+The API answer's `notes` say which settings it could not express and that keep
 applying from the pipeline, such as trigger settings that have no exact `on`
 equivalent.
 
@@ -106,9 +110,9 @@ show which workflow each build ran, and the pipeline page lists the file's
 workflows under **Workflows**.
 
 **Workflows** shows the workflows in the file on the app's default branch.
-When the file is missing, invalid, or no longer defines the pipeline's
-workflow on that branch, the pipeline says so in red. Builds still read the
-file at the commit they build.
+When the file is invalid on that branch, or no longer defines the pipeline's
+workflow, the pipeline says so in red. Builds still read the file at the
+commit they build.
 
 ## Run two workflows with different publishing
 
@@ -123,8 +127,8 @@ create the pipeline from it. Oore looks for `.oore.yaml`, `.oore.yml`, files
 named `.oore.<name>.yaml` in the repository root, such as
 `.oore.release.yaml`, and files in the `.oore/` directory.
 
-1. Open the app and select **Add pipeline**. With other pipelines in the
-   app, the action is in the app's menu.
+1. Open the app and select **Add pipeline**. When the app already has a
+   pipeline, the action is on the app's **Pipelines** tab.
 2. In **Builds**, pick the file. If Oore found several files, each is
    listed.
 3. If the file defines several workflows, pick one under **Workflow**, or
@@ -139,15 +143,16 @@ To have new files become pipelines on their own, see
 
 ## Check the result
 
-Run a build. Its log contains a line like this:
+Run a build. Its steps carry the names from the file, such as `Get packages`
+and `Build Android`. The runner's own log, not the build's, also names the
+source:
 
 ```text
 Using pipeline config source: file:/.../.oore.yaml
 ```
 
-The build's steps carry the names from the file, such as `Get packages` and
-`Build Android`. A build that still uses the form settings logs
-`ui_fallback` instead.
+For a build that still uses the settings in Oore, that line ends in
+`ui_fallback`.
 
 ## Troubleshooting
 
@@ -163,12 +168,11 @@ Fix the file at the commit the build used, validate it, and push again. Oore
 never falls back to the pipeline's own settings when the file exists but is
 invalid.
 
-**The build still logs `ui_fallback`**
+**The build still uses the settings in Oore**
 
 The file is not at the commit Oore built, or the pipeline reads another path.
-Check the branch, and the pipeline's **File** row. To read a file outside
-the repository root, select **Edit** in the pipeline's menu and enter its
-path in **File**.
+Check the branch, and **File** under **Edit** in the pipeline's menu. To
+read a file outside the repository root, enter its path there.
 
 **A Google Play pipeline stops uploading after the move**
 

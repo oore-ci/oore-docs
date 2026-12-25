@@ -34,22 +34,28 @@ The test message says whether mentions work for the email you signed in with, so
 
 ## Events
 
-| Event                   | Sent when                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Build approval needed   | A build waits for a maintainer's approval                                                                  |
-| Build succeeded         | A build succeeds                                                                                           |
-| Build failed            | A build fails. The message links to the build logs                                                         |
-| Build canceled          | A build is canceled                                                                                        |
-| Build timed out         | A build exceeds its timeout                                                                                |
-| Release uploaded        | A release is uploaded to a store track                                                                     |
-| Release approval needed | A release waits for approval                                                                               |
-| Rollout increased       | A staged rollout moves to a higher percentage                                                              |
-| Rollout halted          | A staged rollout is halted                                                                                 |
-| Rollout complete        | A rollout reaches 100%                                                                                     |
-| Release failed          | A release fails                                                                                            |
-| Tester feedback         | A tester sends feedback from the QA portal                                                                 |
-| Signing expiring        | An iOS distribution certificate or provisioning profile is 30 days or 7 days from expiring, or has expired |
-| Runner offline          | A runner stops reporting (channels for every app)                                                          |
+| Event                      | Sent when                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Build approval needed      | A build waits for a maintainer's approval                                                                  |
+| Build succeeded            | A build succeeds                                                                                           |
+| Build failed               | A build fails. The message links to the build logs                                                         |
+| Build canceled             | A build is canceled                                                                                        |
+| Build timed out            | A build exceeds its timeout                                                                                |
+| Release uploaded           | A release is uploaded to a store track                                                                     |
+| Release blocked            | The store refuses a release until someone acts                                                             |
+| Submitted for review       | A release is submitted for store review                                                                    |
+| Approved in review         | The store approves a release                                                                               |
+| Rejected in review         | The store rejects a release                                                                                |
+| Release live               | A release is live in the store                                                                             |
+| Release approval needed    | A release waits for approval                                                                               |
+| Rollout increased          | A staged rollout moves to a higher percentage                                                              |
+| Rollout halted             | A staged rollout is halted                                                                                 |
+| Rollout complete           | A rollout reaches 100%                                                                                     |
+| Release failed             | A release fails                                                                                            |
+| Tester feedback            | A tester sends feedback from the QA portal                                                                 |
+| Signing expiring           | An iOS distribution certificate or provisioning profile is 30 days or 7 days from expiring, or has expired |
+| Agent waiting for approval | An [API token that asks first](/team/api-tokens#ask-a-person-first) makes a call that waits for a person   |
+| Runner offline             | A runner stops reporting (channels for every app)                                                          |
 
 **Every event** also sends events added in later releases.
 
@@ -76,6 +82,23 @@ Mentions go in the thread replies, so the person who acted is still notified. Bu
 A tester opens a build and selects **Write a note**. The note carries what they saw, their phone, its system version and the app version, plus an optional screenshot. It posts to the app's channels with a **View feedback** button. Feedback messages do not mention anyone; they name the tester instead, by display name, or by email when the tester has no display name. Webhook payloads always include the tester's email.
 
 Anyone who can install the build can send feedback. Each person can send 10 notes per 10 minutes. Screenshots must be PNG, JPEG or WebP images of 5 MiB or less and need artifact storage.
+
+## Mattermost, webhook and email channels
+
+**Kind** also offers three other channels. They send the same events, without
+Slack mentions and release threads.
+
+- **Mattermost**: enter the **URL** of an incoming webhook.
+- **Webhook**: enter the **URL** that receives JSON and, to let it check that a
+  request came from Oore, a **Signing secret**. See
+  [Outbound webhooks](/reference/webhooks).
+- **Email**: enter the **SMTP host**, **Port** (587 by default), **Security**
+  (**STARTTLS**, **TLS** or **None**), **Username** and **Password** if the
+  server wants them, the **From** address, and the **To** addresses, separated
+  by commas. The first email channel that is on also sends each person's
+  [own notifications](/team/your-notifications).
+
+To stop a channel without losing its settings, select **Turn off** in its menu.
 
 ## Mentions
 

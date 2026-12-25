@@ -70,8 +70,10 @@ secrets until they expire.
 - Run the Direct macOS runner under a dedicated non-admin account where
   practical.
 - Treat browser sessions and generated artifact links as credentials.
-- Use disposable macOS virtual machines, outside the V1 runner contract, when
-  untrusted contributions require strong isolation.
+- Do not build untrusted contributions with Oore. Strong isolation for them is
+  outside the supported runner model, and
+  [VM isolation](/concepts/runner-trust#defense-in-depth-has-a-limit) does not
+  provide it.
 
 ## Next step
 

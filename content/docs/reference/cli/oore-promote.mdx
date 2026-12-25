@@ -5,7 +5,7 @@ description: "Promote a build's release into another track, such as from interna
 
 ```text
 oore promote <BUILD_ID> --to <TRACK> [--reason TEXT]
-             [--idempotency-key KEY] [--dry-run] [--yes] [--json]
+             [--idempotency-key KEY] [--dry-run] [--yes] [--wait] [--json]
 ```
 
 `TRACK` is the track's name, key or ID in the app, such as `production`. The
@@ -15,7 +15,10 @@ whether the track needs an approval, and changes nothing. Without a terminal,
 once.
 
 When the track needs an approval, the promotion waits for a person and the
-command exits 2. Promoting needs the `release_manage` ability, see
+command exits 2. `--wait` does not wait for that. It waits when the token itself
+must [ask a person first](/reference/cli/exit-codes#calls-that-wait-for-approval).
+Promoting needs the `release_manage` ability, or `release_operate` when the
+track requires approval, see
 [`oore release`](/reference/cli/oore-release#what-a-token-needs).
 
 ```text

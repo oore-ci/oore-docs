@@ -17,13 +17,15 @@ explains what happens if you add a `.oore.yaml` later.
 
 ## 1. Open Add pipeline
 
-Open the app and select **Add pipeline**. While the app has pipelines, the
-action is in the app's menu.
+Open the app and select **Add pipeline**. When the app already has a
+pipeline, the action is on the app's **Pipelines** tab.
 
 **Builds** lists what the pipeline can build from. If Oore finds a valid
 `.oore.yaml` or `.oore.yml` on the default branch, the file is listed first.
 Pick a starter only when the pipeline should not build from the repository
-file.
+file. **Another file**, the last choice, takes the path of a file Oore did not
+find. If Oore found neither a file nor a platform for a starter, there is no
+**Builds** list, only the **File** to type.
 
 ## 2. Pick a starter
 
@@ -42,7 +44,10 @@ Change **Name** if the pipeline should be called something else.
 
 Select **Add and run build**. Oore adds the pipeline, starts its first build,
 and opens the build page. A starter that needs signing first is added with
-**Add pipeline** instead, and Oore opens the pipeline.
+**Add pipeline** instead, and Oore opens the pipeline's **Setup** tab.
+
+With an app connected to GitHub or GitLab, the new pipeline builds every push,
+pull request and tag. To narrow that, change **Starts on** in the next step.
 
 ## 4. Change what it builds
 
@@ -52,8 +57,11 @@ pipeline's **Setup** tab to change them:
 - **Builds** > **Change** for the build command of each platform and the
   **Files** each build keeps, as patterns separated by commas.
 - **iOS signing** and **Android signing** > **Change** for the certificate
-  or keystore, from the app's signing library.
-- **App Store** and **Google Play** > **Change** for store uploads.
+  or keystore, from the app's signing library. While the library has none,
+  the button is **Add signing**.
+- **App Store** and **Google Play** > **Change** for store uploads. While
+  Oore has no Google Play service account for the app, **Change** opens the
+  app's **Stores** tab to connect one.
 - **Rules** > **Change** for what starts it, including schedules, who approves
   its builds, how many run at once, and how large its files may get.
 - **Edit** in the pipeline's menu for its name and the minutes after which a
