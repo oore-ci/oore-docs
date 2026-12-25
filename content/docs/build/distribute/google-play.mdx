@@ -125,12 +125,10 @@ account that is not invited for the app. After fixing the cause, select
 
 From the API, use the
 [Test Google Play connection](/openapi/operations/test_project_google_play_connection)
-operation for the app, or
-[Test Google Play credentials](/openapi/operations/test_pipeline_google_play_credentials)
-for one pipeline:
+operation for the app:
 
 ```bash
-curl -X POST "$OORE_URL/v1/pipelines/$PIPELINE_ID/publish/google-play/test-credentials" \
+curl -X POST "$OORE_URL/v1/projects/$PROJECT_ID/stores/google-play/test" \
   -H "Authorization: Bearer $OORE_TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"service_account_secret": "PLAY_SERVICE_ACCOUNT", "package_name": "com.example.app"}'
@@ -139,9 +137,10 @@ curl -X POST "$OORE_URL/v1/pipelines/$PIPELINE_ID/publish/google-play/test-crede
 The response has `ok`, a `message` with what passed or the exact failure, and
 the key's `service_account_email`.
 
-Oore keeps the latest check. It is returned as `last_credentials_check` with
-the Google Play publish settings until the key behind its secret name changes. Rotating the
-secret, deleting it, or adding a narrower secret with the same name clears it.
+When the key and package match the app's saved connection, Oore keeps the
+check. It is returned as `last_check` with the
+[store connections](/openapi/operations/get_project_stores) until the key
+behind its secret name changes.
 
 ## 4. Run a build
 
