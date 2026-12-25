@@ -13,7 +13,6 @@ export const getStaticPaths = (() =>
 
 export const GET: APIRoute = ({ params }) => {
   const slug = params.slug === 'index' ? [] : (params.slug ?? '').split('/')
-  const page = source.getPage(slug)
-  if (!page) return new Response('Not found', { status: 404 })
+  const page = source.getPage(slug)!
   return new Response(pageMarkdown(page), { headers: markdownHeaders })
 }

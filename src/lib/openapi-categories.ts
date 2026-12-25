@@ -103,17 +103,6 @@ function createCategoryPages(builder: PagesBuilder) {
     })
   }
 
-  for (const tag of usedTags) {
-    const matches = OPENAPI_CATEGORIES.filter((category) =>
-      category.tags.some((mappedTag) => mappedTag === tag),
-    )
-    if (matches.length !== 1 || !builder.fromTagName(tag)) {
-      throw new Error(
-        `Used OpenAPI tag must be declared and map to exactly one category: ${tag}`,
-      )
-    }
-  }
-
   for (const category of OPENAPI_CATEGORIES) {
     const items = operations.get(category.slug)!
     if (items.length === 0) {

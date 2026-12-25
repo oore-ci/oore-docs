@@ -2,8 +2,8 @@
 // per category. Pure functions over the OpenAPI document so `bun test` can
 // cover them.
 
-import { docsOrigin, markdownUrl } from './markdown-convert'
-import { isRecord, shellVariable, singleQuote } from './shared'
+import { markdownUrl } from './markdown-convert'
+import { isRecord, shellVariable, singleQuote, siteUrl } from './shared'
 
 type Json = Record<string, unknown>
 
@@ -243,7 +243,7 @@ export function operationMarkdown(
   const description = text(ref.operation.description)
   const out = [`# ${operationTitle(ref)}`, '']
   out.push(
-    `Source: ${docsOrigin}${operationPageUrl(operationId)}`,
+    `Source: ${siteUrl}${operationPageUrl(operationId)}`,
     '',
     `- Operation ID: \`${operationId}\``,
     `- Request: \`${ref.method.toUpperCase()} ${ref.path}\``,
@@ -340,7 +340,7 @@ export function categoryMarkdown(
   const out = [
     `# ${category.title} API`,
     '',
-    `Source: ${docsOrigin}/reference/api/categories/${category.slug}`,
+    `Source: ${siteUrl}/reference/api/categories/${category.slug}`,
     '',
   ]
   if (description) out.push(description, '')

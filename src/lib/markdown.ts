@@ -1,7 +1,8 @@
 import type { Node, Root } from 'fumadocs-core/page-tree'
 import { readFileSync } from 'node:fs'
 
-import { docsOrigin, markdownUrl, mdxToMarkdown } from '@/lib/markdown-convert'
+import { markdownUrl, mdxToMarkdown } from '@/lib/markdown-convert'
+import { siteUrl } from '@/lib/shared'
 import { OPENAPI_CATEGORIES } from '@/lib/openapi-categories'
 import {
   categoryMarkdown,
@@ -144,7 +145,7 @@ function preamble() {
     '',
     `> ${siteSummary}`,
     '',
-    `Every page on ${docsOrigin} is also plain Markdown: add \`.md\` to its URL (\`${docsOrigin}/index.md\` for the home page), or request it with \`Accept: text/markdown\`. The whole site in one file is ${docsOrigin}/llms-full.txt. The HTTP API contract is ${docsOrigin}/openapi.json, and the \`.oore.yaml\` schema is ${docsOrigin}/schema/oore-yaml-v2.json.`,
+    `Every page on ${siteUrl} is also plain Markdown: add \`.md\` to its URL (\`${siteUrl}/index.md\` for the home page), or request it with \`Accept: text/markdown\`. The whole site in one file is ${siteUrl}/llms-full.txt. The HTTP API contract is ${siteUrl}/openapi.json, and the \`.oore.yaml\` schema is ${siteUrl}/schema/oore-yaml-v2.json.`,
     '',
     'Oore is self-hosted, so there is no shared API host. Point tools at your own instance with `OORE_URL` (for example `https://ci.example.com`) and sign in with an API token in `OORE_TOKEN`.',
     '',
@@ -169,8 +170,8 @@ export function llmsTxt() {
     '',
     '## Optional',
     '',
-    `- [Full documentation](${docsOrigin}/llms-full.txt): every authored page in one Markdown file, with an index of all API operations.`,
-    `- [OpenAPI contract](${docsOrigin}/openapi.json): every HTTP operation, parameter and schema.`,
+    `- [Full documentation](${siteUrl}/llms-full.txt): every authored page in one Markdown file, with an index of all API operations.`,
+    `- [OpenAPI contract](${siteUrl}/openapi.json): every HTTP operation, parameter and schema.`,
     '',
   )
   return out.join('\n')
@@ -188,7 +189,7 @@ export function llmsFullTxt() {
     '',
     '# API operations',
     '',
-    `Each line links to the operation's Markdown page, with parameters, body fields, a curl example and responses. The contract is ${docsOrigin}/openapi.json.`,
+    `Each line links to the operation's Markdown page, with parameters, body fields, a curl example and responses. The contract is ${siteUrl}/openapi.json.`,
     '',
     ...listOperations(openAPIDocument).map(operationIndexLine),
     '',

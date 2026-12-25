@@ -7,9 +7,6 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    status: z
-      .enum(['implemented', 'placeholder', 'preview', 'removed'])
-      .optional(),
   }),
 })
 
@@ -19,7 +16,6 @@ const meta = defineCollection({
     title: z.string().optional(),
     description: z.string().optional(),
     pages: z.array(z.string()).optional(),
-    pagesIndex: z.string().optional(),
     root: z.boolean().optional(),
   }),
 })

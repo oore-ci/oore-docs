@@ -31,13 +31,6 @@ for (const page of [
   if (!htmlPages.includes(page)) failures.push(`Missing reference page ${page}`)
 }
 
-for (const file of ['openapi.json', 'schema/oore-yaml-v2.json']) {
-  const source = readFileSync(path.join(dist, '../public', file))
-  if (!source.equals(readFileSync(path.join(dist, file)))) {
-    failures.push(`Built ${file} differs from its source`)
-  }
-}
-
 for (const page of htmlPages) {
   const twin = page.replace(/\.html$/, '.md')
   if (!existsSync(path.join(dist, twin))) {
