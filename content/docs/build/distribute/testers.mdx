@@ -40,7 +40,7 @@ within minutes, including Android debug builds and iOS ad hoc builds.
 
 ## 1. Invite each tester
 
-1. Open **Settings > Users** and select **Invite user**.
+1. Open **Settings > Users** and select **Invite**.
 2. In **Emails**, enter the tester's email exactly as your identity provider
    sends it. Separate several testers with commas.
 3. For **Role**, choose **Tester** (`qa_viewer` in the API).
@@ -54,7 +54,7 @@ to, and nothing else. See [Invite a team member](/team/invite) for details.
 ## 2. Add testers to the app
 
 1. Open the app and its **Settings** tab.
-2. In the **Access** section, select **Add person**.
+2. In the **Access** section, select **Add**.
 3. Under **People**, tick the testers.
 4. For **As**, choose **Viewer**. The Tester role is always limited to Viewer.
 5. Select **Add**.
@@ -88,7 +88,7 @@ profile. Keep the TestFlight pipeline as it is and add a second one for testers:
        artifacts: [build/ios/ipa/*.ipa]
    ```
 
-4. On the app's **Pipelines** tab, select **Add pipeline** and pick the file in
+4. On the app's **Pipelines** tab, select **Add** and pick the file in
    **Builds**. In **Name**, enter `iOS ad hoc`.
 5. Run a build of the `iOS ad hoc` pipeline.
 
@@ -132,7 +132,7 @@ Group the people who test your apps once, then send any successful build to
 the whole group from its page:
 
 1. An instance owner or admin opens **Settings > Tester groups**, selects
-   **New group**, names it, chooses its **Members** and selects **Save**.
+   **New**, names it, chooses its **Members** and selects **Save**.
 2. Open a successful build. In its **Testers** section, select **Send**.
 3. Choose the **Tester group**, say **What to test**, and select **Send to**
    with the number of people.
@@ -169,7 +169,7 @@ of sending a new link for each build.
 
 1. Open the pipeline and its **Setup** tab. Making links needs developer
    access or higher to the app.
-2. Under **Links to the newest build**, select **New link**.
+2. Under **Links to the newest build**, select **New**.
 3. Choose the **Platform**. In **Branch**, enter a branch if only its builds
    should be offered, or leave it empty for any branch.
 4. Select **Make link**, then copy the link or save its QR code. Oore shows
