@@ -18,8 +18,8 @@ You need the Owner, Admin or Developer role. Testers cannot create tokens.
 1. Open **Settings > API tokens** and select **Create**.
 2. Enter a **Name** that says where the token runs, such as `release-bot` or
    `claude-code on Dana's laptop`.
-3. Choose a **Role**. Pick the lowest role that can do the job. You cannot
-   give a token a higher role than your own.
+3. Keep your own **Role** or choose a lower one. An Owner's or Admin's token
+   needs the **Owner** or **Admin** role to open apps they were not added to.
 4. Choose when it **Expires**. 90 days is suggested. No expiry has to be
    chosen on purpose, and a token that never expires is easy to forget.
 5. Under **Can**, tick [what the token may do](#what-a-token-may-do), and
@@ -28,10 +28,10 @@ You need the Owner, Admin or Developer role. Testers cannot create tokens.
    once and keeps only a hash, so a lost token cannot be shown again: create
    a new one.
 
-From a terminal, `oore token create --name release-bot --role developer`
-does the same and prints the token once. An Owner or Admin creates tokens with
-`--role admin`, or makes a service account: their own `developer` token opens
-no apps, because app roles are for people added to an app.
+From a terminal, `oore token create --name release-bot` does the same and
+prints the token once. An Owner or Admin keeps their role, or makes a service
+account: their own `developer` token opens no apps, because app roles are for
+people added to an app.
 
 ## Sign in from another device
 

@@ -260,19 +260,18 @@ kept in the release's history.
 | ------------------ | ----------------- | ---------------------------------------------------------------------------- |
 | `pause_release`    | `release_operate` | Pauses a Google Play staged rollout where it is.                             |
 | `halt_release`     | `release_operate` | Stops a release that is hurting users.                                       |
+| `retry_release`    | `release_operate` | Tries a refused or failed release again.                                     |
 | `resume_release`   | `release_manage`  | Resumes a paused or halted rollout.                                          |
 | `update_rollout`   | `release_manage`  | Raises the rollout to `percent` of users, such as `20`.                      |
 | `complete_release` | `release_manage`  | Rolls the release out to everyone.                                           |
 | `approve_release`  | `release_manage`  | Approves a release that waits for a person.                                  |
 | `release_now`      | `release_manage`  | Releases an approved App Store version.                                      |
-| `retry_release`    | `release_manage`  | Tries a refused or failed release again.                                     |
 | `promote_build`    | `release_manage`  | Promotes the build `build_id` into a `track`, by name, which can publish it. |
 
 The `release_manage` tools also need a token with the **Admin** or **Owner**
-role. Two of them work for a Developer token as well: `retry_release`, and
-`promote_build` into a track that requires approval, where it waits for an
-approver. For any role, these two calls also need the token to have
-`release_operate`.
+role. `promote_build` also works for a Developer token when the track requires
+approval, where it waits for an approver. That call also needs the token to
+have `release_operate`.
 
 `release_manage` is off on new tokens. Turn it on only for an agent you trust
 to change a rollout.
