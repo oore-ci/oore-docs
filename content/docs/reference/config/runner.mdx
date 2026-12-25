@@ -217,8 +217,8 @@ next build starts from the plain image again and replaces the warm image. This
 keeps old caches from piling up. If a warm image fails to start, the runner
 deletes it and starts the build from the plain image.
 
-A warm image holds the app's caches and build outputs, the same data the
-runner's cache directory holds for host builds. Only builds of the same app
+A warm image holds the app's caches and build outputs, and anything else its
+builds installed in the VM. Only builds of the same app
 start from it.
 
 ### Image cleanup

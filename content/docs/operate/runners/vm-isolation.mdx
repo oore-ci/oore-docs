@@ -1,13 +1,19 @@
 ---
 title: 'Run builds in VMs'
-description: 'Give every build of a pipeline a clean macOS VM with Tart, picked by the Flutter version.'
+description: 'Give every build of a pipeline its own macOS VM with Tart, picked by the Flutter version.'
 ---
 
 Run each build of a pipeline in a new [Tart](https://github.com/openai/tart)
 VM. The runner clones the VM from an image for the build's Flutter version,
-runs every step inside it, and deletes it when the build ends. Nothing a build
-installs survives into the next one, and apps pinned to different Flutter
-versions can share one Runner Mac.
+runs every step inside it, and does not install anything on the host. Apps
+pinned to different Flutter versions can share one Runner Mac.
+
+After a successful build, the runner keeps the VM as the app's
+[warm image](/reference/config/runner#warm-images), and the app's next build
+starts from it. To start every build from the plain image instead, set
+`OORE_TART_WARM_IMAGE_MAX_AGE_DAYS` to `0` with
+[`oore runner config set`](/reference/cli/oore-runner#oore-runner-config) and
+restart the runner.
 
 Image names, base images, environment variables, `oore.image.yaml` fields,
 and the full build sequence are in

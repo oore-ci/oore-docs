@@ -84,6 +84,12 @@ the data and reinstall the same profile from the target stream. This procedure
 covers macOS release installations only. For a source-built installation, use
 its own deployment procedure.
 
+An older release cannot open a database that a newer release has already
+changed. In that case, also [restore a backup](/operate/maintain/backups/restore)
+that the older release created, such as the `pre-update-<version>` archive that
+`oore update` writes to `backups` in the install root before it updates. Changes
+made after that backup are lost.
+
 1. For a Complete or Control plane installation, create a
    [verified backup](/operate/maintain/backups/create).
 
@@ -93,8 +99,8 @@ its own deployment procedure.
    oore update --check --channel beta
    ```
 
-   It prints the channel's latest version, then stops without changes, because
-   the channel differs from the installed one.
+   It prints the channel's latest version and changes nothing. When that channel
+   is not the installed one, it then stops with an error, which is expected here.
 
 3. Remove the current components. Do not add `--purge`. A normal uninstall
    keeps the database, configuration, logs, and runner registration.

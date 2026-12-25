@@ -77,14 +77,14 @@ Admin token. So does promoting a build, unless its track requires approval.
 A list of apps and a set of abilities narrow a token further. The API names are
 on the left, the names under **Can** in the middle:
 
-| Ability           | Under **Can**               | Allows                                                                            |
-| ----------------- | --------------------------- | --------------------------------------------------------------------------------- |
-| `read`            | **Read**                    | Reading anything the token can see. Always included                               |
-| `read_admin`      | **Read admin data**         | Read people, settings, API tokens, names of secrets and the audit log over MCP    |
-| `build`           | **Build**                   | Start, cancel, re-run and retry builds, set release notes, send builds to testers |
-| `release_operate` | **Pause and halt releases** | Pause and halt a store rollout                                                    |
-| `release_manage`  | **Manage releases**         | Raise, resume, complete, approve and promote releases, and approve waiting builds |
-| `manage`          | **Manage settings**         | Change pipelines, secrets, signing, members, settings and API tokens              |
+| Ability           | Under **Can**               | Allows                                                                                                         |
+| ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `read`            | **Read**                    | Reading anything the token can see. Always included                                                            |
+| `read_admin`      | **Read admin data**         | Read people, settings, API tokens, names of secrets and the audit log over MCP                                 |
+| `build`           | **Build**                   | Start, cancel, re-run and retry builds, set release notes, send builds to testers                              |
+| `release_operate` | **Pause and halt releases** | Pause and halt a store rollout, retry a failed release, and ask to promote into a track that requires approval |
+| `release_manage`  | **Manage releases**         | Raise, resume, complete, approve and promote releases, and approve waiting builds                              |
+| `manage`          | **Manage settings**         | Change pipelines, secrets, signing, members, settings and API tokens                                           |
 
 A token created without a choice gets `read` and `build`. Tick the release
 abilities only for a tool you trust to ship to users. With an app list, the

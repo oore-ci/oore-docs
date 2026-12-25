@@ -141,7 +141,8 @@ release. If the check fails, it puts the previous release back on its own.
 
 **To go back to an older release** after an update that worked but behaves
 badly, follow [Move to an older release](/operate/maintain/upgrade#preserve-data).
-It keeps the database. Restore a backup only if data was damaged: see
+It keeps the database. Restore a backup only if data was damaged, or if the
+older release cannot open the database because the newer one changed it: see
 [Restore a backup](/operate/maintain/backups/restore).
 
 **If the web UI is down after an update**, run `oore doctor --update` on the

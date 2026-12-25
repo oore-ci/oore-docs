@@ -271,7 +271,8 @@ kept in the release's history.
 The `release_manage` tools also need a token with the **Admin** or **Owner**
 role. Two of them work for a Developer token as well: `retry_release`, and
 `promote_build` into a track that requires approval, where it waits for an
-approver.
+approver. For any role, these two calls also need the token to have
+`release_operate`.
 
 `release_manage` is off on new tokens. Turn it on only for an agent you trust
 to change a rollout.

@@ -17,7 +17,8 @@ once.
 When the track needs an approval, the promotion waits for a person and the
 command exits 2. `--wait` does not wait for that. It waits when the token itself
 must [ask a person first](/reference/cli/exit-codes#calls-that-wait-for-approval).
-Promoting needs the `release_manage` ability, see
+Promoting needs the `release_manage` ability, or `release_operate` when the
+track requires approval, see
 [`oore release`](/reference/cli/oore-release#what-a-token-needs).
 
 ```text

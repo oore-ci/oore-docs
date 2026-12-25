@@ -20,8 +20,8 @@ Choose the period at the top. The **Builds** tab then shows:
   [run more builds at once](/operate/runners/concurrent-builds) or
   [add a runner](/operate/runners/direct).
 
-With at least 10 builds in both periods, a number also says how far it moved
-from the period before.
+With at least 10 builds in both periods, the first three also say how far they
+moved from the period before.
 
 **Failures by pipeline** lists up to 5 pipelines, and says whether each one is
 still **Failing** or has **Recovered**. Select a row to open its last failed
@@ -36,7 +36,7 @@ The **Trends** tab lists:
   builds with [test results](/reference/config/oore-yaml#test-results).
 - **Slower steps**: steps whose median time in the second half of the period
   is at least 25% and 30 seconds longer than in the first half. The step
-  needs at least 10 succeeded builds.
+  needs at least 10 succeeded builds, with 3 or more in each half.
 
 **Nothing got flaky or slower** means neither was found in that period.
 

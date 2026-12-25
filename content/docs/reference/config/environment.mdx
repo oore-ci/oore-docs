@@ -97,7 +97,7 @@ The runner sets these variables for every command of a build:
 | `CI`                                                         | `true`, unless the pipeline sets its own                                                   |
 | `PROJECT_ID`, `PIPELINE_ID`, `BUILD_ID`                      | The IDs of the app, the pipeline, and the build                                            |
 | `BUILD_NUMBER`, `PROJECT_BUILD_NUMBER`                       | Oore's build number, such as `42` for #42                                                  |
-| `BRANCH`                                                     | The branch or tag being built, when the build has one                                      |
+| `BRANCH`                                                     | The branch being built. A build that a tag push starts does not have it                    |
 | `COMMIT_SHA`                                                 | The commit being built, when the build names one                                           |
 | `OORE_VERSION_CODE`                                          | Build number plus [`build_number_offset`](/reference/config/oore-yaml#version-codes)       |
 | `OORE_VERSION_NAME`                                          | The name part of `version` in `pubspec.yaml`, when it has one                              |

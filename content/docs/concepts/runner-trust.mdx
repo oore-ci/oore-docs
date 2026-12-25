@@ -67,9 +67,10 @@ A dedicated non-admin runner account reduces the host authority available to a
 build.
 
 [VM isolation](/operate/runners/vm-isolation) runs a pipeline's steps in a macOS
-VM of their own, so builds do not change the host's tools or each other's. The
-checkout, iOS signing and store uploads still run on the host, and builds share
-the runner's dependency caches. It does not make untrusted repositories safe to
+VM, so they do not change the tools installed on the host. The checkout, iOS
+signing and store uploads still run on the host, builds share the runner's
+dependency caches, and an app's next build can start from the VM disk of its
+last successful one. It does not make untrusted repositories safe to
 build. Strong isolation for untrusted contributions is outside the supported
 runner model.
 

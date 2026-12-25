@@ -27,7 +27,8 @@ it remains useful as a reachability and setup-readiness check.
 Human output names the access result as **this device**, **identity provider**,
 or **trusted access proxy**. When you are not signed in, it suggests
 [`oore login`](/reference/cli/oore-login). On a Ready Complete installation it
-also prints the web UI address.
+also prints the web UI address, unless people sign in through a trusted access
+proxy.
 
 An invalid `--token` or `OORE_TOKEN` makes the command fail with exit code `4`. If only the stored token
 is invalid or expired, Oore prints a warning and continues with public status.
