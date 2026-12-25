@@ -97,14 +97,14 @@ runner from taking builds.
 The runner keeps one directory per tool and points build steps at it with an
 environment variable:
 
-| Cache                            | Directory         | Variable                 |
-| -------------------------------- | ----------------- | ------------------------ |
-| pub                              | `pub`             | `PUB_CACHE`              |
-| Gradle                           | `gradle`          | `GRADLE_USER_HOME`       |
-| CocoaPods downloads              | `cocoapods`       | `CP_CACHE_DIR`           |
-| CocoaPods spec repos             | `cocoapods-specs` | `CP_HOME_DIR`            |
-| Xcode DerivedData (VM builds)    | `derived-data`    | None                     |
-| Android SDK packages (VM builds) | `android-sdk`     | None                     |
+| Cache                            | Directory         | Variable           |
+| -------------------------------- | ----------------- | ------------------ |
+| pub                              | `pub`             | `PUB_CACHE`        |
+| Gradle                           | `gradle`          | `GRADLE_USER_HOME` |
+| CocoaPods downloads              | `cocoapods`       | `CP_CACHE_DIR`     |
+| CocoaPods spec repos             | `cocoapods-specs` | `CP_HOME_DIR`      |
+| Xcode DerivedData (VM builds)    | `derived-data`    | None               |
+| Android SDK packages (VM builds) | `android-sdk`     | None               |
 
 - The directories live under
   `~/Library/Caches/build.oore/runner-caches/<runner>/` on macOS and
