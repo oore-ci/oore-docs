@@ -39,7 +39,7 @@ daemon or database is open.
 oore backup restore --input /Volumes/oore-backups/oore-state.tar.gz
 ```
 
-The command does not ask for confirmation. Without a terminal, such as in a
+The command asks before it replaces anything. Without a terminal, such as in a
 script, it needs `--yes`. It verifies the archive again, replaces the database and key with
 rollback protection, and restores the previous files if replacement fails. It
 updates a matching managed runner config in the same protected operation.

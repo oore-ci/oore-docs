@@ -69,14 +69,8 @@ only `read_api` and `read_repository`, then enter **Application ID** and
 **Secret**. Select **Connect**, then **Authorize GitLab** on the saved
 source's page.
 
-The repository menu offers **New webhook secret** only for a source that signs
-in with an access token. For an OAuth source, create the secret from the
-command line. Take the repository's `id` from the first command:
-
-```bash
-oore api GET /v1/integration-repositories
-oore api POST /v1/integration-repositories/<repository-id>/gitlab-webhook-secret
-```
+Then [add the repository webhook](#4-add-a-repository-webhook) as for an access
+token.
 
 The answer holds `webhook_secret`, shown once. The webhook URL is your Oore
 address followed by `/v1/webhooks/gitlab`.

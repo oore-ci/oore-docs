@@ -69,13 +69,12 @@ returns the same list:
 oore api get_build_rehearsal -p build_id=<BUILD_ID>
 ```
 
-- **Every store would take it**: release the exact signed files the
-  rehearsal checked with
+- **Every store would take it**: select **Release** on the build and confirm.
+  It sends the exact signed files the rehearsal checked, and nothing is built
+  again. The build's menu can release to one store alone. From a terminal, run
   `oore build retry-step <build> --step publish-play` (or
-  `publish-app-store`). The web app has no button for this yet. Nothing is
-  built again. If the rehearsal's files
-  were already removed, run a new release with the same pipeline, workflow
-  and commit.
+  `publish-app-store`). If the rehearsal's files were already removed, run a
+  new release with the same pipeline, workflow and commit.
 - **A store refused something**: each finding says what the store refused,
   with a link to the page in Play Console or App Store Connect that fixes it.
   Fix them, then select **Re-run** on the build to rehearse again.
@@ -84,7 +83,7 @@ oore api get_build_rehearsal -p build_id=<BUILD_ID>
 
 A rehearsal checks both stores before it fails, so one run lists every fix.
 When one store passes and the other does not, you can still release to the
-store that passed, then rehearse the other again after the fix. Only stores
+store that passed from the build's menu, then rehearse the other again after the fix. Only stores
 whose rehearsal check passed are accepted.
 
 ## Good to know
