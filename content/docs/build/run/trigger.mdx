@@ -29,7 +29,8 @@ Open the app, or one of its pipelines, and select **Run build**.
 Oore resolves the branch to its newest commit before it creates the queued
 build. Select **More options** for the rest:
 
-- **Commit** builds one exact commit instead of the newest on the branch.
+- **Commit** builds one exact commit instead of the newest on the branch. Enter
+  its full hash, which `git rev-parse` prints.
 - **Only for** builds only the platforms you tick. It shows when the pipeline
   builds more than one.
 - **What is new, for testers and stores** sets the release notes of the app
@@ -40,7 +41,7 @@ build. Select **More options** for the rest:
 The terminal has the same choices:
 
 ```bash
-oore build run --pipeline "Release Android" --commit 3f2a9c1 --platform android
+oore build run --pipeline "Release Android" --commit "$(git rev-parse HEAD)" --platform android
 ```
 
 See [`oore build run`](/reference/cli/oore-build-run). A build that uploads
