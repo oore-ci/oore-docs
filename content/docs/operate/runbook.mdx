@@ -80,7 +80,7 @@ shows the same list.
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | No runner is online                   | Check the Mac is on and awake, then restart the runner (see [the server](#the-server))                                     |
 | A runner is low on disk space         | **Purge caches** on the runner in **Settings > Runners**, or lower how long build files are kept in **Settings > Storage** |
-| A certificate or profile expires soon | **Replace files** under **Signing files** on the app's **Credentials** tab before release builds fail                      |
+| A certificate or profile expires soon | **Edit** it under **Signing files** on the app's **Credentials** tab before release builds fail                            |
 | A TestFlight build expires soon       | Release a newer build to testers                                                                                           |
 | A build stays **Queued**              | No online runner has the labels the pipeline asks for. Start that runner, or change the pipeline's labels                  |
 | Mac builds are paused                 | Turn off **Pause builds on this Mac** in **Settings > General**                                                            |
@@ -106,15 +106,15 @@ expiring**. See [Notifications](/team/notifications).
    - **Retry Google Play upload** or **Retry App Store upload** when only the store upload failed, so nothing is built again.
      See [Retry a store upload](/build/run/retry-step).
 
-| Cause in the log                    | Fix                                                                                   |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| No space left on device             | Free space on the runner, or purge its caches                                         |
-| Keychain locked, or no certificate  | Check the iOS identity on the app's **Credentials** tab. **Replace files** updates it |
-| Provisioning profile does not fit   | Upload a profile for this bundle ID and certificate                                   |
-| Keystore was tampered with          | Use **Replace files** on the keystore on the app's **Credentials** tab                |
-| Version solving failed, pod install | Run `flutter pub get` or `pod install --repo-update` locally to see the full error    |
-| A package needs a newer Dart SDK    | Pin a newer Flutter for the pipeline                                                  |
-| Could not resolve host, timed out   | Re-run; check the runner's network if it keeps happening                              |
+| Cause in the log                    | Fix                                                                                      |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| No space left on device             | Free space on the runner, or purge its caches                                            |
+| Keychain locked, or no certificate  | Check the iOS identity on the app's **Credentials** tab. **Edit** in its menu updates it |
+| Provisioning profile does not fit   | Upload a profile for this bundle ID and certificate                                      |
+| Keystore was tampered with          | Use **Edit** on the keystore on the app's **Credentials** tab                            |
+| Version solving failed, pod install | Run `flutter pub get` or `pod install --repo-update` locally to see the full error       |
+| A package needs a newer Dart SDK    | Pin a newer Flutter for the pipeline                                                     |
+| Could not resolve host, timed out   | Re-run; check the runner's network if it keeps happening                                 |
 
 See [Troubleshoot Oore](/operate/troubleshoot) for more.
 
@@ -161,6 +161,10 @@ features. See [Choose a release channel](/operate/releases).
 | Android keystore                          | **Signing files** on the app's **Credentials** tab                                               | Never replace an upload key you released with, unless Play Console has reset it                             |
 | Git access (GitHub app, GitLab token)     | **Settings > Sources**                                                                           | Reconnect, or paste a new token. GitLab warns before a token expires                                        |
 | Build secrets                             | **Settings > Secrets and credentials**, the app's **Credentials** tab, or the pipeline's secrets | Edit the value. The next build uses it                                                                      |
+
+An owner or admin finds every stored key, of every app, under
+**Settings > Secrets and credentials**. See
+[Manage stored keys](/build/pipelines/stored-keys).
 
 Oore never shows a stored key again. Keep the originals in the team's
 password manager.

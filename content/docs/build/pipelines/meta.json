@@ -8,6 +8,7 @@
     "from-the-repository",
     "ui-tests-on-devices",
     "secrets",
+    "stored-keys",
     "triggers"
   ]
 }

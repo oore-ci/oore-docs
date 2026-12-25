@@ -39,8 +39,9 @@ or all App Store, from one Apple team, with one profile per bundle ID. Add
 one identity for ad hoc builds and another for App Store builds.
 
 The library shows each identity's details and certificate expiry. Key
-material is never shown again. To replace a certificate or keystore under the
-same name, select **Replace files** in the identity's menu.
+material is never shown again. To rename an identity, replace its certificate or
+keystore, or add and remove single profiles, select **Edit** in its menu. What
+you leave alone stays as it is.
 
 For automation, use `POST /v1/projects/{project_id}/signing-identities` with
 `name`, `kind` (`android_keystore` or `ios_distribution`) and the matching
@@ -107,7 +108,8 @@ or publish nowhere in the file, and to version 1 files, but it can no longer be
 changed there:
 
 - Keystores and certificates are in the library, named after the pipeline. Use
-  **Replace files** in an identity's menu to change them.
+  **Edit** in an identity's menu to change them. One that Oore could not move is
+  listed too, as kept by its pipeline: it can be removed and deleted, not edited.
 - To sign with another identity, or to upload somewhere else, name it in the
   file.
 
@@ -125,14 +127,13 @@ The message names the workflow and field. Add the identity on the app's
 right kind. An App Store Connect upload needs an identity with App Store
 profiles.
 
-**Deleting an identity says pipelines cannot sign**
+**An identity is in use and cannot be deleted**
 
 Those pipelines sign with it, in their workflow settings or in the signing they
-saved earlier. Use **Replace files** to keep them signing, or select **Delete
-anyway** and name another identity in their file. The API returns
-`409 identity_in_use` unless you add `?force=true`. An identity that only files
-name is deleted without this question, and their builds are refused until the file
-names another.
+saved earlier. Use **Edit** to give them new files, or remove the identity from
+them first and then delete it. The API returns `409 identity_in_use`. Files that
+name an identity do not stop you from deleting it. Oore lists those it found, and
+their builds are refused until the file names another.
 
 ## Next step
 
