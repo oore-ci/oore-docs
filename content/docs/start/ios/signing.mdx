@@ -47,7 +47,7 @@ Keep the `.p8` file in a secure place outside Oore as well.
 ## 3. Store the key in Oore
 
 1. In Oore, open **Settings > Secrets and credentials**.
-2. Under **Store accounts**, select **Add account**. Keep **Store** on
+2. Under **Store accounts**, select **Add**. Keep **Store** on
    **App Store Connect**.
 3. Enter a **Name**, the **Key ID**, and the **Issuer ID**, and choose the
    `.p8` file for **Private key .p8**.
@@ -69,7 +69,7 @@ Every app on this instance can now use the key without another upload.
    **App Store** provisioning profile for each bundle ID, as in
    [Export iOS certificates and profiles](/build/sign/ios/certificates).
 2. On the app's **Credentials** tab, under **Signing files**, select
-   **Add signing**. For **Kind**, choose **iOS certificate**.
+   **Add**. For **Kind**, choose **iOS certificate**.
 3. Choose the `.p12` for **Certificate**, enter the **Certificate password**, and
    add the **Profiles**.
 4. In **Name**, enter `app-store`, then select **Save**.
@@ -91,7 +91,7 @@ Every app on this instance can now use the key without another upload.
    ```
 
 2. Commit the file to the app's default branch.
-3. On the app's **Pipelines** tab, select **Add pipeline**. In **Builds**, pick
+3. On the app's **Pipelines** tab, select **Add**. In **Builds**, pick
    the file. If it is not listed, pick **Another file** and enter
    `.oore/release-ios.yaml`.
 4. In **Name**, enter `Release iOS`, then add the pipeline.
