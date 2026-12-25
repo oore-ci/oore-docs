@@ -74,6 +74,26 @@ Builds use the runner's own Gradle home. Before each build, the runner copies
 `systemProp.https.proxyHost`, and JVM settings, in `~/.gradle/gradle.properties`
 on the runner's machine, not in the copy.
 
+## Reuse compiled Android code
+
+The runner turns on Gradle's build cache for every build with Gradle files. A
+build then takes the compiled code of plugins and modules that did not change
+from an earlier build. The build log says so after the cache lines.
+
+A setting of your own wins. To compile everything in each build, set this in
+the `gradle.properties` file of your app's `android` folder:
+
+```properties title="android/gradle.properties"
+org.gradle.caching=false
+```
+
+You can also set it for every app on a runner, in `~/.gradle/gradle.properties`
+on the runner machine.
+
+A new build number makes Gradle shrink a release app's code again, because the
+number is part of the app. Debug builds and builds with the same number skip
+that step.
+
 ## Purge the caches
 
 Purge the caches when a build fails on a corrupt download or a stale
