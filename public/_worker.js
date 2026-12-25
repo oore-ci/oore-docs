@@ -106,7 +106,8 @@ function withDocsHeaders(response, url) {
   } else if (path === '/api/search') {
     headers.set('content-type', 'application/json; charset=utf-8')
   }
-  if (path.endsWith('.md')) {
+  // A missing page is an HTML page, whatever was asked for.
+  if (path.endsWith('.md') && response.status !== 404) {
     headers.set('content-type', 'text/markdown; charset=utf-8')
   } else if (path === '/llms.txt' || path === '/llms-full.txt') {
     headers.set('content-type', 'text/plain; charset=utf-8')
@@ -141,6 +142,15 @@ export default {
       const asset = await env.ASSETS.fetch(
         new Request(new URL(markdown, url), request),
       )
+      // The Markdown the reader already has is still the newest.
+      if (asset.status === 304) {
+        const headers = new Headers(asset.headers)
+        appendVary(headers, 'Accept')
+        return withDocsHeaders(
+          new Response(null, { status: 304, headers }),
+          url,
+        )
+      }
       if (asset.ok) {
         const body = request.method === 'HEAD' ? '' : await asset.text()
         const headers = new Headers(asset.headers)

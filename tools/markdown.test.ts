@@ -21,6 +21,9 @@ const env = {
   ASSETS: {
     fetch(request: Request) {
       const pathname = new URL(request.url).pathname
+      if (request.headers.get('if-none-match') === '"same"') {
+        return Promise.resolve(new Response(null, { status: 304 }))
+      }
       if (pathname === '/index.md' || pathname === '/build/run/trigger.md') {
         return Promise.resolve(new Response(`# ${pathname}\n`))
       }
@@ -69,6 +72,26 @@ describe('docs worker', () => {
       env,
     )
     expect(response.headers.get('content-type')).toContain('text/html')
+  })
+
+  test('says nothing changed when the Markdown is still the same', async () => {
+    const response = await worker.fetch(
+      new Request('https://docs.oore.build/build/run/trigger', {
+        headers: { accept: 'text/markdown', 'if-none-match': '"same"' },
+      }),
+      env,
+    )
+    expect(response.status).toBe(304)
+    expect(response.headers.get('vary')).toContain('Accept')
+  })
+
+  test('a missing .md page is not called Markdown', async () => {
+    const response = await worker.fetch(
+      new Request('https://docs.oore.build/missing.md'),
+      env,
+    )
+    expect(response.status).toBe(404)
+    expect(response.headers.get('content-type') ?? '').not.toContain('markdown')
   })
 
   test('keeps HTML, security and cache headers for browsers', async () => {

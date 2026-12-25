@@ -9,13 +9,14 @@ import {
   type DocsPageProps,
 } from 'fumadocs-ui/layouts/docs/page'
 
-import { OpenAPIPage } from '@/components/api-page'
+import { OpenAPIPage, PublicOpenAPIPage } from '@/components/api-page'
 import { DocsShell } from '@/components/docs'
 
 export type OpenAPIDocument = {
   description?: string
   operation?: {
     method: string
+    needsToken: boolean
     operationId: string
     path: string
   }
@@ -66,7 +67,11 @@ export function OpenAPIDocs({
               ) : null}
             </div>
           ) : null}
-          <OpenAPIPage {...openapi.props} />
+          {openapi.operation?.needsToken === false ? (
+            <PublicOpenAPIPage {...openapi.props} />
+          ) : (
+            <OpenAPIPage {...openapi.props} />
+          )}
         </DocsBody>
       </DocsPage>
     </DocsShell>
