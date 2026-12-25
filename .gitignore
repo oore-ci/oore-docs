@@ -2,12 +2,9 @@ node_modules
 .DS_Store
 dist
 *.local
-count.txt
 .env
 .astro
 .wrangler
-playwright-report
-test-results
 
 # Materialized from the core contract at setup time
 /public/openapi.json

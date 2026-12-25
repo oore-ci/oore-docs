@@ -2,7 +2,7 @@
 // other tools can read without running the site. Kept free of Astro imports so
 // it can be tested with `bun test`.
 
-export const docsOrigin = 'https://docs.oore.build'
+import { siteUrl } from './shared'
 
 const calloutLabels: Record<string, string> = {
   error: 'Danger',
@@ -26,12 +26,12 @@ function collapse(text: string) {
 
 export function markdownUrl(pathname: string) {
   const clean = pathname.replace(/\/+$/, '')
-  return `${docsOrigin}${clean === '' ? '/index' : clean}.md`
+  return `${siteUrl}${clean === '' ? '/index' : clean}.md`
 }
 
 function absoluteLink(target: string) {
   if (!target.startsWith('/') || target.startsWith('//')) return target
-  return `${docsOrigin}${target}`
+  return `${siteUrl}${target}`
 }
 
 /** Replace site-relative link and image targets with absolute URLs. */
@@ -100,6 +100,6 @@ export function mdxToMarkdown(input: {
 
   const header = [`# ${input.title}`, '']
   if (input.description) header.push(`> ${collapse(input.description)}`, '')
-  header.push(`Source: ${docsOrigin}${input.url === '/' ? '/' : input.url}`, '')
+  header.push(`Source: ${siteUrl}${input.url}`, '')
   return `${header.join('\n')}\n${converted}\n`
 }

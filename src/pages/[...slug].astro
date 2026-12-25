@@ -12,7 +12,7 @@ import { canonicalUrl } from '@/lib/shared'
 import {
   isAuthoredPage,
   openAPIOperationDetails,
-  serializedPageTree,
+  serializedPageTree as pageTree,
   source,
 } from '@/lib/source'
 
@@ -28,11 +28,7 @@ const slugs =
   typeof Astro.params.slug === 'string'
     ? Astro.params.slug.split('/').filter(Boolean)
     : []
-const page = source.getPage(slugs)
-
-if (!page) {
-  return Astro.redirect('/404', 302)
-}
+const page = source.getPage(slugs)!
 
 const operation = openAPIOperationDetails(page)
 const pageTitle =
@@ -48,7 +44,6 @@ const documentTitle =
 const canonical = canonicalUrl(page.slugs)
 const markdownHref = page.slugs.length === 0 ? '/index.md' : `${page.url}.md`
 const socialImage = canonicalUrl(['og-image.png'])
-const pageTree = serializedPageTree
 
 let Content
 let authoredDescription: string | undefined

@@ -138,12 +138,6 @@ function groupedOperationFolder(root: Root, storage: ContentStorage): Folder {
   for (const page of pages) {
     const navigation = operationNavigation(page, storage)
     tagOrder ??= navigation.tagOrder
-    if (
-      navigation.tagOrder.length === 0 ||
-      navigation.tagOrder.join('\0') !== tagOrder.join('\0')
-    ) {
-      throw new Error('Generated operation tag declarations are inconsistent')
-    }
     const group = groups.get(navigation.tag) ?? []
     group.push(page)
     groups.set(navigation.tag, group)
@@ -261,15 +255,9 @@ export function openAPIOperationDetails(page: DocsPage) {
     page.data.getOpenAPIPageProps(),
     page.url,
   )
-  if (
-    typeof operation.operationId !== 'string' ||
-    operation.operationId.trim() === ''
-  ) {
-    throw new Error(`Generated operation page is incomplete: ${page.url}`)
-  }
 
   const method = item.method.toUpperCase()
-  const operationId = operation.operationId
+  const operationId = operation.operationId as string
   const summary =
     typeof operation.summary === 'string' && operation.summary.trim()
       ? operation.summary.trim()

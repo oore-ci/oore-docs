@@ -32,9 +32,9 @@ export function OpenAPIDocs({
   pathname,
   tree,
 }: {
-  markdownHref?: string
+  markdownHref: string
   openapi: OpenAPIDocument
-  page?: DocsPageProps
+  page: DocsPageProps
   params: AstroProviderProps['params']
   pathname: string
   tree: SerializedPageTree
@@ -47,26 +47,22 @@ export function OpenAPIDocs({
           <DocsDescription>{openapi.description}</DocsDescription>
         ) : null}
         <DocsBody>
-          {openapi.operation || markdownHref ? (
-            <div className="not-prose mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b pb-4 text-sm">
-              {openapi.operation ? (
-                <>
-                  <span className="text-fd-muted-foreground">Operation ID</span>
-                  <code className="font-mono">
-                    {openapi.operation.operationId}
-                  </code>
-                </>
-              ) : null}
-              {markdownHref ? (
-                <a
-                  className="ms-auto text-fd-muted-foreground underline-offset-4 hover:text-fd-foreground hover:underline"
-                  href={markdownHref}
-                >
-                  View as Markdown
-                </a>
-              ) : null}
-            </div>
-          ) : null}
+          <div className="not-prose mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b pb-4 text-sm">
+            {openapi.operation ? (
+              <>
+                <span className="text-fd-muted-foreground">Operation ID</span>
+                <code className="font-mono">
+                  {openapi.operation.operationId}
+                </code>
+              </>
+            ) : null}
+            <a
+              className="ms-auto text-fd-muted-foreground underline-offset-4 hover:text-fd-foreground hover:underline"
+              href={markdownHref}
+            >
+              View as Markdown
+            </a>
+          </div>
           {openapi.operation?.needsToken === false ? (
             <PublicOpenAPIPage {...openapi.props} />
           ) : (

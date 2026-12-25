@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro'
 
+import { canonicalUrl } from '@/lib/shared'
 import { source } from '@/lib/source'
-
-const origin = 'https://docs.oore.build'
 
 function escapeXml(value: string) {
   return value
@@ -18,7 +17,7 @@ export const prerender = true
 export const GET: APIRoute = () => {
   const urls = source
     .getPages()
-    .map((page) => (page.url === '/' ? `${origin}/` : `${origin}${page.url}`))
+    .map((page) => canonicalUrl(page.slugs))
     .sort()
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',

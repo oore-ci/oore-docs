@@ -138,7 +138,9 @@ describe('docs worker', () => {
         .split('\n')
         .map((line) => line.trim())
         .filter((line) => line && !line.startsWith('#'))
-        .map((line) => line.split(/\s+/).slice(0, 2)),
+        .map((line) => line.split(/\s+/).slice(0, 2))
+        // The worker strips trailing slashes before it looks a path up.
+        .filter(([from]) => !from.endsWith('/')),
     )
     expect(REDIRECTS).toEqual(fromFile)
   })
