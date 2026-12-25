@@ -26,8 +26,8 @@ Only. Nothing needs to reach your Mac from the internet.
 
 ## 2. Turn on uploads
 
-1. In Oore, open the `iOS` pipeline. In its **App Store** row, select
-   **Change**.
+1. In Oore, open the `iOS` pipeline and its **Setup** tab. In the
+   **App Store** row, select **Change**.
 2. Turn on **Publish**.
 3. For **Send to**, choose **TestFlight**.
 4. In **TestFlight groups**, enter `Internal QA`.
@@ -55,8 +55,8 @@ and adds the build to `Internal QA`.
 ## Check the result
 
 - The build ends as **Succeeded**, with a succeeded **Upload to App Store Connect** step.
-- On the build page, **Released** lists the release, first as
-  **Processing**. When Apple finishes, it shows **Complete**, because
+- On the build's **Summary** tab, **Sent to** lists the release, first as
+  **Processing**. When Apple finishes, it shows **Live**, because
   internal groups need no review.
 - App Store Connect lists the build under **TestFlight** in `Internal QA`.
 - Testers see the new build in the TestFlight app and can install it.
@@ -76,12 +76,13 @@ Then choose one way:
   tab and promote the TestFlight build into the App Store, with an approval
   if you want one. Nothing is rebuilt. See
   [Promote builds between tracks](/build/distribute/environments).
-- **Upload straight to the App Store.** In the pipeline's **App Store** row,
-  change **Send to** to **App Store** and turn on **Send for review**. The
+- **Upload straight to the App Store.** In the **App Store** row on the
+  pipeline's **Setup** tab, change **Send to** to **App Store** and turn on
+  **Send for review**. The
   next build is attached to the App Store version and submitted.
 
 The release shows **In review** while Apple reviews it. Once the version is
-live, a phased release shows **Rolling out** until it is **Complete**.
+live, a phased release shows **Rolling out** until it is **Live**.
 
 ## Troubleshooting
 

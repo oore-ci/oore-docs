@@ -48,14 +48,20 @@ tail -n 200 "$HOME/.oore/logs/oored.log"
 Open the build. Its state says why it waits, and **Settings > Runners** shows
 the runners and how many builds wait.
 
-- **Direct runner paused** (`instance_paused`): builds are paused. Select
-  **Resume** next to **Mac builds are paused** in the Inbox, or turn off **Pause
-  builds on this Mac** in **Settings > General**.
-- **Source unavailable** (`repository_unavailable`): reconnect or relink the
-  repository in the app's **Settings** tab. Pausing does not revoke source
-  trust.
+- **Direct runner paused** (`instance_paused`): builds are paused on every
+  runner. Turn off **Pause builds on this Mac** in **Settings > General**.
+- **Source unavailable** (`repository_unavailable`): the build's repository is
+  no longer connected, or the app now uses another one. Open the source in
+  **Settings > Sources** and select **Sync repositories**, or connect it again.
+  To link the app to another repository, use the
+  [Update project](/openapi/operations/update_project) operation, then start a
+  new build.
+- **Home** says that a source's credential expired or was rejected: Oore holds
+  that source's builds until the credential works. Open the source in
+  **Settings > Sources** and select **Replace token** or **Authorize GitLab**.
 - **No runner is online**: inspect `~/.oore/logs/oore-runner.log` on the
-  Runner Mac and follow [Add a Direct macOS runner](/operate/runners/direct).
+  Runner Mac, or `journalctl -u oore-runner.service` on a Linux runner, and
+  follow [Add a Direct macOS runner](/operate/runners/direct).
 - Builds wait while runners are online: compare the pipeline's labels with
   the runners'. See
   [Route builds with runner labels](/operate/runners/labels#the-build-stays-queued).
@@ -69,6 +75,8 @@ platform checks on the Runner Mac:
 oore doctor --all
 ```
 
+On a Linux runner, use `oore doctor --platform android`.
+
 ## A build failed
 
 A failed build's page opens its log at the step that failed, with the line
@@ -80,7 +88,8 @@ prints the cause with what usually fixes it.
 
 When a test fails and then passes on the same commit, it is flaky rather
 than broken. **Insights** lists those tests under **Trends**, with the steps
-whose middle time grew by a quarter or more over the period.
+whose middle time grew by a quarter or more, and by at least 30 seconds, over
+the period.
 
 ## A push does not start a build
 
@@ -90,7 +99,7 @@ the pipeline's [triggers](/build/pipelines/triggers#a-push-or-pull-request-does-
 
 ## A runner is low on disk space
 
-**Settings > Runners** marks a runner with less than 20 GiB free,
+**Settings > Runners** shows **Disk is low** on a runner with less than 20 GiB free,
 and Oore opens an operator incident. Purge the runner's
 [dependency caches](/operate/runners/caches#purge-the-caches), and on a VM
 runner delete old Tart images.

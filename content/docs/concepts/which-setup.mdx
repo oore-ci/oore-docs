@@ -82,13 +82,14 @@ tutorial assumes it.
 
 Change it only for a reason you can name:
 
-| Need                                      | What to add                                                                                    |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| More build capacity                       | A [Direct macOS runner](/operate/runners/direct) on another Mac                                |
-| A clean machine for every build           | [VM isolation](/operate/runners/vm-isolation) with Tart                                        |
-| Apps pinned to different Flutter versions | [VM isolation](/operate/runners/vm-isolation), one image per version                           |
-| Artifacts in object storage               | [S3 or R2 storage](/operate/storage/artifacts)                                                 |
-| Web UI on another machine                 | A [Web node](/operate/deploy/split-roles), on macOS or [Linux](/operate/deploy/linux-web-node) |
+| Need                                       | What to add                                                                                    |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| More build capacity                        | A [Direct macOS runner](/operate/runners/direct) on another Mac                                |
+| Android builds that wait behind iOS builds | A [Linux runner](/operate/runners/linux)                                                       |
+| A clean machine for every build            | [VM isolation](/operate/runners/vm-isolation) with Tart                                        |
+| Apps pinned to different Flutter versions  | [VM isolation](/operate/runners/vm-isolation), one image per version                           |
+| Artifacts in object storage                | [S3 or R2 storage](/operate/storage/artifacts)                                                 |
+| Web UI on another machine                  | A [Web node](/operate/deploy/split-roles), on macOS or [Linux](/operate/deploy/linux-web-node) |
 
 The control plane always runs on macOS. Oore does not support a Linux control
 plane, or running repository commands inside the control plane itself.
@@ -101,7 +102,8 @@ plane, or running repository commands inside the control plane itself.
    [External Access](/team/access) with OIDC, then connect
    [GitHub](/build/sources/github) or [GitLab](/build/sources/gitlab).
 3. When builds queue for too long, add a
-   [Direct macOS runner](/operate/runners/direct).
+   [Direct macOS runner](/operate/runners/direct), or a
+   [Linux runner](/operate/runners/linux) for Android builds.
 
 Verify each change before you make the next one.
 

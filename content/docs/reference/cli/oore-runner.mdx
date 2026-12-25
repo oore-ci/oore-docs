@@ -1,12 +1,12 @@
 ---
 title: '`oore runner`'
-description: 'Low-level Direct macOS runner commands for registration, service management, and token rotation.'
+description: 'Low-level runner commands for registration, service management, settings and token rotation.'
 ---
 
 Profile installations manage their runner through `oore install` and `oore setup`. Use these commands only where this page says so.
 
 ```text
-oore runner register --token <TOKEN> [--daemon-url <URL>] [--name <NAME>] [--label <LABEL>]...
+oore runner register --token <TOKEN> [--daemon-url <URL>] [--name <NAME>] [--label <LABEL>]... [--json]
 oore runner start [--daemon-url <URL>] [--config <PATH>]
 oore runner install-service [--config <PATH> | --managed-local [--daemon-url <URL>] [--state-file <PATH>] [--name <NAME>]]
 oore runner rotate-token
@@ -32,7 +32,7 @@ run_123   office-mac-1  online  macos,arm64,xcode-26 2026-11-16 20:44 UTC
 
 ## `oore runner register`
 
-Registers this Mac as a build runner and writes its config.
+Registers this machine as a build runner and writes its config.
 
 | Option         | Purpose                                                                               |
 | -------------- | ------------------------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ A profile installation refuses this command. Run `oore setup` to repair its runn
 
 ## `oore runner rotate-token`
 
-Issues a new credential for the managed runner of a Ready Complete installation and installs it in the runner service.
+macOS only. Issues a new credential for the managed runner of a Ready Complete installation and installs it in the runner service.
 
 Other installations refuse it. If the runner service or its config does not match the installation, run `oore setup` to repair it first.
 
@@ -98,9 +98,12 @@ refused.
 
 The file belongs to the account that owns `runner.json` and only that account
 can read it. The runner reads it when it starts, and a variable already in
-its environment wins. Restart the runner after a change:
+its environment wins. Restart the runner after a change. The command prints how.
+On macOS:
 
 ```bash
 oore runner config set OORE_TART_IMAGE_MAX_AGE_DAYS 14
 sudo launchctl kickstart -k system/build.oore.oore-runner
 ```
+
+On Linux, restart it with `sudo systemctl restart oore-runner.service`.

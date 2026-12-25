@@ -34,14 +34,14 @@ well.
 When several apps belong to the same Apple team, store the key once instead
 of uploading it to every pipeline. This needs instance admin or owner access.
 
-1. Open **Settings > Secrets and keys**.
+1. Open **Settings > Secrets and credentials**.
 2. Under **Store keys**, select **Add key**. Keep **Store** on
    **App Store Connect**.
 3. Enter a **Name**, the **Key ID** and the **Issuer ID**, and choose the
    `.p8` file for **Private key**.
 4. Select **Save**.
 
-Then connect the app to it: open the app's **Settings** tab, select
+Then connect the app to it: open the app's **Stores** tab, select
 **Connect** in the **App Store** row, choose the **Key**, enter the
 **Bundle ID**, and select **Save**.
 
@@ -56,7 +56,8 @@ a few distribution certificates per team.
 
 ## 3. Turn on signing from App Store Connect
 
-1. Open the pipeline. In its **iOS signing** row, select **Change**.
+1. Open the pipeline and its **Setup** tab. In the **iOS signing** row, select
+   **Change**.
 2. For **Certificate**, choose **From App Store Connect**. The choice is
    offered once the app is connected to the App Store, or the pipeline holds
    a key of its own.
@@ -80,8 +81,8 @@ again, for example after registering a device, open **Change** and select
 
 ## Verify the result
 
-The sheet closes and Oore shows **Saved**. The pipeline's **iOS signing** row
-reads **Managed with the Apple key**, with the kind of distribution.
+The sheet closes and Oore shows **iOS signing saved**. The pipeline's
+**iOS signing** row reads **Managed with the Apple key**, with the kind of distribution.
 
 ## Troubleshooting
 

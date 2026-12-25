@@ -1,6 +1,6 @@
 ---
 title: 'Share builds with testers through Oore'
-description: 'Give testers a QA viewer account so they install the latest Android or iOS build from Oore.'
+description: 'Give testers an account with the Tester role so they install the latest Android or iOS build from Oore.'
 ---
 
 Testers sign in to Oore on their phone, see the latest build of each app they
@@ -25,7 +25,9 @@ within minutes, including Android debug builds and iOS ad hoc builds.
 - [External Access](/team/access) with OIDC or Trusted Proxy, so testers can
   sign in from their phones. For iOS installs, the address must use HTTPS.
   [How External Access works](/concepts/external-access) explains the change
-  from Local Only.
+  from Local Only. When a **Downloads URL** is set under **Settings >
+  General**, files, install links and iPhone registration use it instead of
+  the Public URL, so phones must reach it too.
 - Instance owner or admin access, to invite testers, and app maintainer
   access to add them to the app.
 - A pipeline that produces an installable file:
@@ -36,17 +38,17 @@ within minutes, including Android debug builds and iOS ad hoc builds.
     from the TestFlight path cannot be installed from Oore. Step 3 sets this
     up.
 
-## 1. Invite each tester as a QA viewer
+## 1. Invite each tester
 
 1. Open **Settings > Users** and select **Invite user**.
 2. In **Emails**, enter the tester's email exactly as your identity provider
    sends it. Separate several testers with commas.
-3. For **Role**, choose **QA viewer**.
+3. For **Role**, choose **Tester** (`qa_viewer` in the API).
 4. Tick the **Apps** they test. You can then skip step 2.
-5. Select **Invite**, then send the tester the External Access address
-   of Oore.
+5. Select **Invite**, then copy the link under **Send them this link** and
+   send it to the tester. Oore does not email invitations.
 
-A QA viewer can see builds and install their files in the apps you add them
+A tester can see builds, install their files and write notes in the apps you add them
 to, and nothing else. See [Invite a team member](/team/invite) for details.
 
 ## 2. Add testers to the app
@@ -54,7 +56,7 @@ to, and nothing else. See [Invite a team member](/team/invite) for details.
 1. Open the app and its **Settings** tab.
 2. In the **Access** section, select **Add person**.
 3. Under **People**, tick the testers.
-4. Leave **As** at **Viewer**. A QA viewer is always limited to Viewer.
+4. For **As**, choose **Viewer**. The Tester role is always limited to Viewer.
 5. Select **Add**.
 
 To add a tester to several apps at once, see
@@ -68,24 +70,23 @@ An iOS build installs only on iPhones whose UDID is in its provisioning
 profile. Keep the TestFlight pipeline as it is and add a second pipeline for
 testers:
 
-1. In the app's menu, select **Add pipeline**. In **Builds**, pick **iOS
-   test app**. In **Name**, enter `iOS ad hoc`, and select **Add pipeline**.
-2. In the pipeline's **iOS signing** row, select **Change**. For
+1. On the app's **Pipelines** tab, select **Add pipeline**. In **Builds**,
+   pick **iOS test app**. In **Name**, enter `iOS ad hoc`, and select **Add
+   pipeline**. The pipeline's **Setup** tab opens.
+2. In the **iOS signing** row, select **Change**. For
    **Certificate**, choose **From App Store Connect**. Enter the same **Team
    ID** and **Bundle IDs** as your TestFlight pipeline, set **Distribution**
-   to **Ad hoc**, and select **Save**.
+   to **Ad hoc**, and select **Save**. If the row shows **Add signing**, or
+   the certificate is not offered, connect the App Store on the app's
+   **Stores** tab first.
 3. In the **Builds** row, select **Change**. Set the **iOS command** to
    `flutter build ipa --release` and **Files** to `build/ios/ipa/*.ipa`,
    and select **Save**.
-4. Register the testers' iPhones. Each tester can do it themselves: on an
-   iPhone, they open a build of the pipeline, select **Register** next to
-   **This iPhone**, then **Get the profile**, and install it from
-   **Settings > Profile Downloaded**. The profile sends the iPhone's UDID to
-   Oore, which registers it with Apple and syncs the profiles. The page says
-   when the iPhone is on the team. This needs the HTTPS External Access
-   address and the app's App Store connection.
-   If you have the UDID, you can add the device yourself under **Test
-   devices** on the pipeline's **Setup** tab, as in
+4. Register the testers' iPhones. If you have the UDID, add the device under
+   **Test devices** on the pipeline's **Setup** tab. Testers can also register
+   their own iPhone: they open a build that has an IPA, select **Register**
+   next to **This iPhone**, then **Get the profile**, and install it from
+   **Settings > Profile Downloaded**. Both ways are in
    [Register an iOS test device](/build/distribute/ios-devices).
 5. Run a build of the `iOS ad hoc` pipeline.
 
@@ -95,21 +96,26 @@ are covered in [Register an iOS test device](/build/distribute/ios-devices).
 
 ## 4. Testers install the latest build
 
-The tester opens the Oore address on their phone and signs in. Instead of the
-operator's Inbox, a QA viewer sees the builds they can install:
+The tester opens the Oore address on their phone and signs in. Instead of
+Home, a tester sees the **Install** page:
 
-1. **Newest** lists the newest successful build of each app with a file that
-   installs, with **Install** when a file fits the phone in hand.
-2. Selecting the build opens its page, with what is new and every file under
-   **Install**.
+1. **Newest** lists the newest successful build of each app, with **Install**
+   when a file fits the phone in hand. **Other phone** opens a QR code for the
+   phone it does fit. **Earlier** lists older builds to go back to.
+2. Selecting the build opens its page, with **What is new** and the Android
+   and iOS apps under **Install**.
 3. On Android, the tester selects **Install**, allows the browser to install
    unknown apps if asked, and opens the APK. On an iPhone, the tester selects
    **Install** and confirms the iOS prompt.
 
 Installing works in Safari, Chrome and other full browsers. Browsers inside
 other apps, such as Gmail, can drop the iOS install link; open the page in a
-full browser instead. On a computer, the build's page shows a QR code that
-opens it on a phone.
+full browser instead. On a computer, the build's page shows a QR code under
+**Open on your phone**.
+
+To hear about new builds, the tester chooses **Tell me about new builds** in
+the menu of the **Install** page. The item shows only in browsers that can
+receive notifications.
 
 You can also send a tester to one build directly: copy the build page's
 address, or choose **Copy link** in its menu. The tester still signs in, and
@@ -137,12 +143,18 @@ oore api send_build_to_group -p build_id="$BUILD_ID" \
   -f group_id="$GROUP_ID" -f message="Check the new checkout"
 ```
 
-Each member gets an email with their own install link, through the instance
-email channel. A member who cannot open the app is reported with no access
-and gets nothing. Sending needs the same access as making a share link.
+From a terminal, use [`oore build share`](/reference/cli/oore-build-share), and
+[`oore tester group`](/reference/cli/oore-tester) to manage the groups.
 
-The build's **Testers** section lists each send and counts every install of
-the build, from build pages, share links and latest-build links. For who
+Each member gets an email through the instance email channel, with the
+version's release notes and an **Open and install** button that opens the build
+page. They sign in there as usual. Members who turned on notifications in
+their browser get one too. A member who cannot open the app gets nothing, and
+the build says how many people cannot open it. Sending needs developer access
+or higher to the app.
+
+The build's **Testers** section lists each send and counts the installs that
+started from build pages, share links and links to the newest build. For who
 installed, and when, use
 [List build shares](/openapi/operations/list_build_shares) and
 [List build installs](/openapi/operations/list_build_installs).
@@ -153,14 +165,18 @@ A latest-build link always installs the newest successful build of a
 pipeline, so testers can bookmark it, or you can print its QR code, instead
 of sending a new link for each build.
 
-1. Open the pipeline and its **Setup** tab.
+1. Open the pipeline and its **Setup** tab. Making links needs developer
+   access or higher to the app.
 2. Under **Links to the newest build**, select **New link**.
 3. Choose the **Platform**. In **Branch**, enter a branch if only its builds
    should be offered, or leave it empty for any branch.
 4. Select **Make link**, then copy the link or save its QR code. Oore shows
    the link only this once.
 
-Anyone who has the link can install the build, without signing in. The
+Anyone who has the link can install the build, without signing in. The link
+opens a page with **Download the APK** or **Install on this iPhone**. For iOS,
+use a pipeline that signs for ad hoc: the link takes the newest IPA, and an
+App Store IPA cannot be installed. The
 section shows how often each link was opened. To stop a link from working,
 open its menu and select **Delete link**.
 
@@ -171,13 +187,15 @@ For automation, use
 
 Testers write notes on the build itself:
 
-1. Open the build and select **Write a note**.
+1. Open the build and select **Write a note**. For the Tester role it is a
+   button; for everyone else it is in the build's menu.
 2. In **What you saw**, describe the problem. Add a **Screenshot** if it helps.
 3. Check **Phone** and **System**, which Oore fills in from the browser, and
    select **Send note**.
 
 The notes show under **Tester notes** on the build page. For two days, each
-build with new notes is also listed in the Inbox for the people who run it.
+build with new notes is also listed under **Needs attention** on Home for the
+people who run it.
 To get notes in Slack, Mattermost or email as they arrive, add the **Tester
 feedback** event to a channel in [Set up notifications](/team/notifications).
 An app can send notes too, with the
@@ -205,18 +223,22 @@ file that installs. For other files, use the
 operation.
 
 Anyone who has the link can download the file until it expires, so send it
-only to the intended person. It uses the External Access address, so it does
-not work from another device in Local Only.
+only to the intended person. It uses the **Downloads URL**, or the **Public
+URL** when no Downloads URL is set, so it does not work from another device in
+Local Only.
 
 - **Android**: the link downloads the APK, which the tester then opens.
 - **iPhone**: the link to an ad hoc build opens a page with **Install**. The
   iPhone must be registered, and the address must use HTTPS. Use Safari,
   Chrome or another full browser. A link that works once is used up when that
-  page opens, so install before you close it.
+  page opens, so install before you close it. A browser inside another app
+  does not use it up; it asks to open the link in Safari or Chrome.
 - **Computer**: the link downloads the file.
 
-**Download** next to a file on the build page gives a link that lasts only
-15 minutes, for quick handovers.
+From a terminal, `oore build install-link "$BUILD_ID"` prints an install link
+for each APK and IPA of the build. These links last up to one hour. An iOS
+link starts with `itms-services://`, so open it on the iPhone in a full
+browser.
 
 ## Verify the result
 
@@ -228,11 +250,16 @@ not work from another device in Local Only.
 
 **The tester sees "No builds to test yet"**
 
-Their account is not a member of any app, or no app they can open has a
-successful build with an APK or an install-ready IPA. Add them in the app's
+Their account is not a member of any app, or no app they can open has a recent
+successful build. Add them in the app's
 **Access** section, and check that the email they sign in with matches the
-invitation. A `.aab` or an App Store IPA does not count: run a build of a
-pipeline that produces an installable file.
+invitation.
+
+**A build is listed without Install**
+
+The build has no file that installs on a phone. A `.aab` or an App Store IPA
+does not count: run a build of a pipeline that produces an APK or an ad hoc
+IPA.
 
 **iOS says the app cannot be installed**
 
@@ -242,7 +269,8 @@ device, then run a new build.
 **The install page cannot be opened on the phone**
 
 The phone cannot reach the Oore address, or it uses HTTP for an iOS install.
-Check the External Access address from the phone's browser.
+Check the Public URL, and the Downloads URL if one is set, from the phone's
+browser.
 
 **The share link does not open on another device**
 

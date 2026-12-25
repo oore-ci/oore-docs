@@ -5,7 +5,7 @@ description: 'Instance roles, app roles, effective permissions, and authorizatio
 
 Oore combines one instance role with an optional role on each app.
 Instance Owners and Admins have implicit full app access. Developers and
-QA Viewers need explicit app membership.
+Testers need explicit app membership.
 
 ## Instance roles
 
@@ -17,21 +17,27 @@ QA Viewers need explicit app membership.
 | `qa_viewer` | Read assigned app, pipeline, build, artifact, and integration data                        |
 
 Developers can manage their API tokens. Owners and Admins can manage users,
-settings, integrations, runners, and audit surfaces. QA Viewers do not receive
+settings, integrations, runners, and audit surfaces. Testers do not receive
 operator write permissions.
 
 ## App roles
 
-| App role     | Effective permissions                                                                        |
-| ------------ | -------------------------------------------------------------------------------------------- |
-| `maintainer` | All app permissions, including settings, deletion, members, pipelines, builds, and artifacts |
-| `developer`  | Read; manage pipelines; trigger or cancel builds; read and write artifacts                   |
-| `viewer`     | Read the app and artifacts                                                                   |
+| App role     | Effective permissions                                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `maintainer` | All app permissions, including settings, deletion, members, pipelines, builds, artifacts, build approvals, and store releases |
+| `developer`  | Read; manage pipelines; trigger or cancel builds; read and write artifacts; pause, halt, or retry a store release             |
+| `viewer`     | Read the app and artifacts                                                                                                    |
 
 Owners and Admins resolve to Maintainer on every app without a membership
-row. A Developer's explicit membership is capped at Developer. A QA Viewer's
-membership is always capped at Viewer, including if older data contains a
-higher app role.
+row. A Developer can hold any app role, Maintainer included. An API token with
+the Developer role acts as Developer at most, even on an app where its owner is
+Maintainer. A Tester's membership is always capped at Viewer, including if
+older data contains a higher app role.
+
+Only a Maintainer can approve or reject a held build, change a pipeline's
+approval policy, or create, raise, resume, complete, or approve a store
+release. A [track](/build/distribute/environments) can name other approvers for
+its own releases.
 
 ## Effective access
 
@@ -43,6 +49,8 @@ App permission checks use both layers:
 3. Cap the app role at the maximum allowed by the instance role or API
    token.
 4. Check the action-specific app permission.
+5. For an API token, check that it also holds the ability the action needs and
+   that it is not limited to other apps. See [API tokens](/team/api-tokens).
 
 A caller with no app access receives `404 not_found`, which avoids leaking
 the app's existence. A caller who can discover the app but lacks the

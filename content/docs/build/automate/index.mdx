@@ -17,8 +17,8 @@ plain Markdown: add `.md` to its address, or send `Accept: text/markdown`.
 
 Scripts sign in with an API token, not with your browser session. Open
 **Settings > API tokens**, select **Create token**, give it a name that says
-where it runs, such as `release-bot` or `claude-code on my laptop`, pick the
-**Developer** role, and keep the suggested 90 day expiry. Copy the token: Oore
+where it runs, such as `release-bot` or `claude-code on my laptop`, and keep the
+**Developer** role, the 90 day expiry, and **Read** and **Build**. Copy the token: Oore
 shows it once.
 
 [API tokens](/team/api-tokens) explains roles, expiry, revoking, and how to
@@ -107,8 +107,8 @@ done
 echo "$status"
 ```
 
-A newer daemon also answers `GET /v1/builds/{build_id}?wait=60` only when the
-build changes or the minute is up, so a loop needs no `sleep`.
+`GET /v1/builds/{build_id}?wait=60` answers only when the build changes or the
+minute is up, so a loop that uses it needs no `sleep`.
 
 With `@oore/client`:
 
@@ -157,18 +157,16 @@ When the owner has turned on [AI explanations](/build/run/explain-failure),
 add `--explain` to also ask a language model for the cause and the steps to
 fix it.
 
-With `curl`, the likely cause and the log are separate calls:
+With `curl`, ask for the diagnosis, or for the log:
 
 ```bash
-curl -fsS "$OORE_URL/v1/builds/$build_id/failure-hint" \
+curl -fsS "$OORE_URL/v1/builds/$build_id/diagnosis" \
   -H "Authorization: Bearer $OORE_TOKEN"
 curl -fsS "$OORE_URL/v1/builds/$build_id/logs" \
   -H "Authorization: Bearer $OORE_TOKEN"
 ```
 
-A newer daemon puts them together at `GET /v1/builds/{build_id}/diagnosis`,
-and the logs take `step`, `tail` and `search` so you fetch only the part you
-need.
+The logs take `step`, `tail` and `search`, so you fetch only the part you need.
 
 ## 6. Get the install link
 

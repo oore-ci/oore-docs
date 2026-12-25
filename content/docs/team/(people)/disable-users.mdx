@@ -21,7 +21,7 @@ You cannot disable yourself or the Owner.
 3. Select **Disable**.
 4. Review the confirmation, then select **Disable**.
 
-The user's status changes to `disabled`. Existing sessions stop working, and non-revoked API tokens owned by the user are revoked.
+The user's status changes to **Disabled**. Existing sessions stop working, and non-revoked API tokens owned by the user are revoked.
 
 Disabling is different from removing app access:
 
@@ -31,17 +31,17 @@ Disabling is different from removing app access:
 
 ## 2. Restore the user
 
-1. In **Settings > Users**, find the user marked as disabled.
+1. In **Settings > Users**, find the user marked **Disabled**.
 2. Open the menu at the end of the row.
 3. Select **Enable**.
 
-The status changes to `active`. The user must sign in again, and they must create replacement API tokens if needed.
+The status changes to **Active**, or to **Invited** for someone who never signed in. The user must sign in again, and they must create replacement API tokens if needed.
 
 ## Verify the result
 
-- After disabling, Oore shows `<email> has been disabled`, and the user's row shows `disabled`.
+- After disabling, Oore shows `<name> is disabled`, and the user's row shows **Disabled**.
 - A request using one of the user's old sessions or API tokens no longer succeeds.
-- After restoring, Oore shows `<email> has been re-enabled`, and the row shows `active`.
+- After restoring, Oore shows `<name> is enabled`, and the row shows **Active**.
 - The user can complete a fresh sign-in through the configured authentication path.
 
 ## Troubleshooting

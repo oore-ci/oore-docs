@@ -18,9 +18,10 @@ and public CLI contract. These are the maintained public boundaries for Oore
 ## Platform and execution
 
 - Guided bootstrap, install, setup, and service management support macOS on
-  `arm64` and `x86_64` in v0.1.42.
+  `arm64` and `x86_64`.
 - On Linux, the bootstrap and `oore install` install the CLI only (the
-  `cli-only` profile). A Linux Web node runs the
+  `cli-only` profile). The CLI runs a [Linux runner](/operate/runners/linux),
+  which builds Android only. A Linux Web node runs the
   published web archive under a systemd unit that you install once; see
   [Run a Web node on Linux](/operate/deploy/linux-web-node).
 - The five guided profiles are Complete, Control plane, Runner, Web node, and
@@ -33,7 +34,8 @@ and public CLI contract. These are the maintained public boundaries for Oore
 
 - The download script installs only the verified Oore CLI. Run `oore install`
   to select and install a device profile.
-- Direct `oore update` supports Ready Complete and Control plane installations.
+- `oore update` supports Ready Complete, Control plane, and CLI only
+  installations. A Runner installation needs `oore uninstall` and a new install.
   Use `oore-web update` on a separate Web node.
 - `oore install` does not replace live profile components across releases.
   Run normal `oore uninstall` first. It preserves Oore data.

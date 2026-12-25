@@ -28,11 +28,16 @@ If `oore setup` asked which folder your app is in, Oore opened **Add app**
 with the path filled in: skip to the last step of this list.
 
 1. In the Oore web UI, open **Apps** and select **Add app**.
-2. In **Path**, enter the absolute path to the app's Git repository, such as
-   `/Users/you/code/my_app`. **Name** follows the folder's name.
-3. Leave **Default branch** empty unless Oore should build a branch other than
-   the repository's default.
+2. In **Folder on this Mac**, enter the absolute path to the app's Git
+   repository, such as `/Users/you/code/my_app`. **Name** follows the
+   folder's name.
+3. To build a branch other than the repository's default, select
+   **More options** and set **Default branch**.
 4. Select **Add app**.
+
+To try Oore before you use your own code, select **Try a sample app** on the
+empty **Apps** page, or **Add a sample app** in its menu. Oore runs
+`flutter create` on this Mac and adds the result as an app named `Sample app`.
 
 <Callout type="warning" title="Repository trust">
 
@@ -42,12 +47,14 @@ a repository you would run on this Mac yourself.
 
 </Callout>
 
-Oore opens the app. It has no pipelines yet.
+Oore opens the app and asks for its first pipeline.
 
 ## 2. Start the first build
 
-Select **Add pipeline**. Oore reads the repository, and **Builds** lists what
-it found. What it lists depends on whether the repository has an Oore file.
+The **Add a pipeline** sheet is already open. If you closed it, open the app's
+**Pipelines** tab and select **Add pipeline**. Oore reads the repository, and
+**Builds** lists what it found. What it lists depends on whether the
+repository has an Oore file.
 
 ### Without an `.oore.yaml`
 
@@ -61,32 +68,35 @@ in the repository, commit `.oore.yaml`, and open **Add pipeline** again:
 
 ### With an `.oore.yaml`
 
-**Builds** lists the file first, since it already says how to build. Each
-build reads the file from the commit it builds, so later changes ride with
-the code. When there are several files, such as a `.oore.release.yaml` too,
-each is listed.
+Oore adds a pipeline for each valid file by itself when you add the app. Select
+**Cancel** in the sheet, then open the app's **Pipelines** tab, where the
+pipeline is listed. If it is missing, select **Add pipeline** and pick the file
+in **Builds**.
 
-To use the starter instead, pick **Android test app** from the same list.
+Each build reads the file from the commit it builds, so later changes ride with
+the code. The starters' own settings apply only while the repository has no
+`.oore.yaml`.
 
 ### Then
 
-Select **Add and run build**. Oore adds the pipeline, starts a build of the
-default branch and opens the build page. Follow the steps and the log as the
-runner fetches packages and builds the APK. A first build can take several
-minutes while Gradle downloads its dependencies.
+For the starter, select **Add and run build**. Oore adds the pipeline, starts
+a build of the default branch and opens the build page. Open **Logs** to
+follow the steps and the log as the runner fetches packages and builds the APK.
+A first build can take several minutes while Gradle downloads its dependencies.
 
-A pipeline added from a file is added with **Add pipeline** instead. Open the
-app and select **Run build** to start its first build.
+For a file, open the pipeline. Select **Run build**, check the **Branch**, and
+select **Run build** again.
 
 ## Check the result
 
-The build ends as **Succeeded**. Under **Files**, select **Download** next
-to the `.apk` file. The downloaded file is a non-empty `.apk`.
+The build ends as **Succeeded**. Open the **Artifacts** tab and select
+the download button next to the `.apk` file. The downloaded file is a
+non-empty `.apk`.
 
 To try it, drag the APK onto a running Android emulator, or install it on a
 phone connected with USB with `adb install <file>.apk`.
 
-![Oore builds list with a running build open, showing its steps, log and time left](/demo-builds.png)
+![Oore builds list showing the state, app, pipeline and branch of each build](/demo-builds.png)
 
 ## Troubleshooting
 
@@ -107,13 +117,14 @@ the installed version as in
 **Oore could not read the repository**
 
 Check that the path is still a Git repository and has a default branch, then
-open **Add pipeline** again.
+open **Add pipeline** again. When Oore cannot read it, the sheet asks only for
+a **File**.
 
 **Oore found no Flutter app**
 
 The repository has no `pubspec.yaml` that depends on Flutter at its root, so
-**Builds** offers no starter. Commit an `.oore.yaml` that says how to build,
-as in [Use an Oore file from the repository](/build/pipelines/from-the-repository).
+Oore offers no starter and asks for a **File**. Commit an `.oore.yaml` that says
+how to build, as in [Use an Oore file from the repository](/build/pipelines/from-the-repository).
 
 **The app form rejects the path**
 

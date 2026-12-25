@@ -4,7 +4,7 @@ description: "List the workflows a build of a pipeline can run, read from the pi
 ---
 
 ```text
-oore pipeline workflows <NAME|ID> [--project <NAME|ID>] [--ref REF] [--daemon-url <URL>] [--token <TOKEN>] [--json]
+oore pipeline workflows <NAME|ID> [--project <NAME|ID>] [--ref REF] [--url <URL>] [--token <TOKEN>] [--json]
 ```
 
 The command reads the pipeline's file from its repository with
@@ -12,13 +12,13 @@ The command reads the pipeline's file from its repository with
 platforms it builds and the events that start it. It needs a signed-in
 session with read access to the project.
 
-| Option           | Effect                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| `--ref REF`      | Branch, tag or commit to read the file at. Defaults to the default branch.              |
-| `--project NAME` | The app the pipeline belongs to, by name or ID, when the pipeline's name is not unique. |
-| `--daemon-url`   | Backend URL; otherwise uses environment, CLI config, then loopback.                     |
-| `--token`        | Session token; otherwise `OORE_SESSION_TOKEN` or the stored session.                    |
-| `--json`         | Print the response: `state`, `path`, `default_workflow` and `workflows`.                |
+| Option           | Effect                                                                                    |
+| ---------------- | ----------------------------------------------------------------------------------------- |
+| `--ref REF`      | Branch, tag or commit to read the file at. Defaults to the default branch.                |
+| `--project NAME` | The app the pipeline belongs to, by name or ID, when the pipeline's name is not unique.   |
+| `--url`          | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.          |
+| `--token`        | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the stored session. |
+| `--json`         | Print the response: `state`, `path`, `default_workflow` and `workflows`.                  |
 
 ```bash
 oore pipeline workflows pipe_123

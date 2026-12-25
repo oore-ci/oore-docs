@@ -16,12 +16,26 @@ profiles.
 
 ## Register from the iPhone
 
-The person who holds the iPhone opens a build of the pipeline in Oore on
-that iPhone, selects **Register** next to **This iPhone**, then **Get the
-profile**, and installs it from **Settings > Profile Downloaded**. The
-profile sends the UDID to Oore, which registers the device and syncs the
-profiles. The row says when the iPhone is on the team. This needs the HTTPS
-External Access address.
+A person with the Tester role can register the iPhone or iPad they hold. The
+row is on the tester's build page only. For everyone else,
+[register by UDID](#register-by-udid).
+
+1. On the iPhone, sign in to Oore and open a build of the pipeline that has an
+   IPA.
+2. In the **Install** section, select **Register** next to **This iPhone**. On
+   an iPad, the row says **This iPad**.
+3. Select **Get the profile** and allow the download.
+4. Open **Settings > Profile Downloaded** and install the profile within 30
+   minutes.
+5. Go back to the build page. The row says when the device is on the team.
+
+The profile sends the UDID to Oore, which registers the device with Apple and
+syncs the profiles. Nothing stays active on the device. You can delete the
+leftover profile in **Settings > General > VPN & Device Management**.
+
+This needs an HTTPS **Downloads URL** or **Public URL** under **Settings >
+General**, and an App Store Connect key in the pipeline's iOS signing. Builds
+made after the registration install on the device.
 
 ## Register by UDID
 
@@ -68,10 +82,19 @@ the warnings in full, use the
 **Test devices** lists the device with its name and a shortened UDID. A device
 that Apple disabled shows **Turned off by Apple**.
 [List registered iOS devices](/openapi/operations/list_pipeline_ios_devices)
-returns the whole UDID and the Apple status. The pipeline's signing has an updated profile for each bundle identifier that
-the device must install.
+returns the whole UDID and the Apple status. The pipeline's signing has an
+updated profile for each bundle identifier that the device must install.
 
 ## Troubleshooting
+
+**This iPhone does not show on the build page**
+
+The row shows only for the Tester role, on an iPhone or iPad, and only when the
+build has an IPA. Otherwise, register by UDID.
+
+**The row says "That profile expired"**
+
+The profile was not installed within 30 minutes. Select **Register** again.
 
 **The UDID is rejected**
 

@@ -27,6 +27,10 @@ stages run. The supported boundary is what repository child processes receive,
 not a promise that the parent waits until every repository command has
 finished before retrieving material.
 
+Signing files belong to an app, in its signing library. Each pipeline, or each
+workflow of a version 2 file, picks the named identity it signs with. See
+[Move credentials into the app library](/build/sign/project-library).
+
 ## Android signs in Gradle
 
 An Android signing profile contains a keystore, alias, and passwords. For each

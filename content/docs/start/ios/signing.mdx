@@ -47,7 +47,7 @@ Keep the `.p8` file in a secure place outside Oore as well.
 
 ## 3. Store the key in Oore
 
-1. In Oore, open **Settings > Secrets and keys**.
+1. In Oore, open **Settings > Secrets and credentials**.
 2. Under **Store keys**, select **Add key**. Keep **Store** on
    **App Store Connect**.
 3. Enter a **Name**, the **Key ID**, and the **Issuer ID**, and choose the
@@ -58,7 +58,7 @@ Every app on this instance can now use the key without another upload.
 
 ## 4. Connect the app to the App Store
 
-1. Open the app's **Settings** tab. In the **App Store** row, select
+1. Open the app's **Stores** tab. In the **App Store** row, select
    **Connect**.
 2. For **Key**, choose the key you added. In **Bundle ID**, enter the app's
    bundle ID.
@@ -66,7 +66,8 @@ Every app on this instance can now use the key without another upload.
 
 ## 5. Turn on iOS signing
 
-1. Open the `iOS` pipeline. In its **iOS signing** row, select **Change**.
+1. Open the `iOS` pipeline and its **Setup** tab. In the **iOS signing** row,
+   select **Change**.
 2. For **Certificate**, choose **From App Store Connect**.
 3. Enter your **Team ID**. **Bundle IDs** starts with the app's bundle ID.
    Add each app extension after it, separated by commas.
@@ -99,7 +100,7 @@ certificate, or profiles.
 
 ## Check the result
 
-The build ends as **Succeeded**, and **Files** lists an `.ipa` file.
+The build ends as **Succeeded**, and its **Artifacts** tab lists an `.ipa` file.
 Download it and check its signature:
 
 ```bash

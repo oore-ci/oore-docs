@@ -5,7 +5,7 @@ description: 'Create an Oore invitation, choose an instance role, and share the 
 
 Create an invited Oore account and share the instance URL with the person. Oore does not send an invitation email.
 
-The invitation sets an instance role. It does not grant access to individual apps.
+The invitation sets an instance role and, for a Developer or a Tester, the first apps they can open.
 
 ## What you need
 
@@ -21,22 +21,21 @@ The invitation sets an instance role. It does not grant access to individual app
 4. Choose a **Role**:
    - **Admin** can manage instance settings, users, and apps. Only the Owner can choose it.
    - **Developer** can work in apps where they have explicit membership.
-   - **QA viewer** can view builds and artifacts in assigned apps.
-5. For a Developer or a QA viewer, tick the **Apps** they need.
+   - **Tester** can view and install builds in assigned apps. The API and the CLI call this role `qa_viewer`.
+5. For a Developer or a Tester, tick the **Apps** they need. A Developer joins them as Developer, a Tester as Viewer.
 6. Select **Invite**.
 
 ## 2. Share the instance URL
 
-Oore copies the current browser origin after creating the invitation. Before
-sharing it, confirm it is the team-reachable External Access frontend origin.
-If you created the invitation from a local client and the copied URL uses
-`localhost` or `127.0.0.1`, replace it with the intended External Access client
-URL.
+After you select **Invite**, Oore shows the sign-in link under **Send them this
+link**. Copy it and send it through your normal team channel. For an invited
+person, **Copy sign-in link** in the row's menu gives the same link later.
 
-Send the confirmed URL through your normal team channel. If clipboard access is
-unavailable, copy the correct client URL directly.
+If Oore shows **Others cannot open localhost**, you are on a local address.
+Open Oore at its External Access address, or send that address followed by
+`/login`.
 
-The user appears with the `invited` status. When they sign in through the instance's configured OIDC or Trusted Proxy path with the same email, Oore changes the status to `active`.
+The user appears with the **Invited** status. When they sign in through the instance's configured OIDC or Trusted Proxy path with the same email, Oore changes the status to **Active**.
 
 ## Verify the result
 
@@ -44,9 +43,9 @@ In **Settings > Users**, confirm that:
 
 - the email is correct;
 - the intended instance role is shown; and
-- the status is `invited` before first sign-in and `active` after a matching sign-in.
+- the status is **Invited** before first sign-in and **Active** after a matching sign-in.
 
-The new user can sign in to Oore, but a Developer or QA Viewer sees only the apps you ticked. You can
+The new user can sign in to Oore, but a Developer or Tester sees only the apps you ticked. You can
 [grant access to more apps](/team/roles) later.
 
 ## Troubleshooting
@@ -62,6 +61,10 @@ The identity provider or proxy probably supplied a different email. Compare the 
 ### The user can sign in but cannot see an app
 
 An instance role does not create app membership. Open the user in **Settings > Users** and select **Add to apps**.
+
+### You invited the wrong person
+
+Open the menu of the row and select **Cancel invitation**. The person cannot sign in.
 
 ## Next step
 

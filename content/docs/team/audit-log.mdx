@@ -1,0 +1,49 @@
+---
+title: 'See who did what'
+description: 'Search the audit log for sign-ins, setting changes, builds and releases, by person and by day.'
+---
+
+Oore records sign-ins, changes to settings and access, and what people and API
+tokens do with builds and releases. Use the log to find out who changed
+something, or to check what a token was used for.
+
+## What you need
+
+An Owner or Admin account.
+
+## Find an event
+
+1. Open **Settings > Audit log**. The newest events come first, grouped by day.
+2. Choose a tab: **All**, **Builds**, **Settings** or **Access**. **Access**
+   has sign-ins, users, app membership and API tokens.
+3. To narrow the list, choose a period, a person, or both. The person **Oore**
+   stands for what happened without a person, such as cleanup.
+4. In **Search the audit log**, type part of a name, an app, a pipeline or an
+   action, such as `role changed`.
+
+The address of the page keeps the filters, so you can send it to another
+admin.
+
+An event made with an API token shows the token's name. An event that failed or
+was blocked has a red label. The same event many times in a row is one row
+with a count. Selecting an event about a build opens the build.
+
+To see what one person did, open them in **Settings > Users**. Their page
+lists their latest events, and **Audit log** opens the rest.
+
+## Use the API
+
+[List audit logs](/openapi/operations/list_audit_logs) returns the events, at
+most 200 at a time. It can filter by person, token, action, category and time:
+
+```bash
+oore api list_audit_logs -q category=access -q limit=50
+```
+
+A token that is limited to chosen apps cannot read the log, because the log
+covers the whole instance.
+
+## Next step
+
+[Disable a user](/team/disable-users) or
+[revoke an API token](/team/api-tokens) that should no longer have access.

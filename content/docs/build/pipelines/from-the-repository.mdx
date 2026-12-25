@@ -19,7 +19,7 @@ On the app's default branch, Oore reads these files:
   `.oore/ios/beta.yaml`
 
 Oore reads at most 16 files of up to 128 KB each. When a repository has more,
-the list says so.
+the API marks the list as `truncated`.
 
 Oore keeps what it found for the commit it read. A push to the default branch
 that changes one of these paths reads the branch again, in the background, so
@@ -28,15 +28,16 @@ an app is created and when its source or default branch changes.
 
 ## Add a pipeline for a file
 
-1. Open the app and select **Add pipeline**.
+1. Open the app and select **Add pipeline**. When the app already has a
+   pipeline, the action is on the app's **Pipelines** tab.
 2. In **Builds**, pick the file. The list holds the valid files Oore found.
 3. When the file defines more than one workflow, **Workflow** picks the one
    this pipeline builds. **Any** leaves the choice to each build.
 4. Select **Add pipeline**.
 
-The new pipeline builds from that file and is named after it:
-`.oore.release.yaml` becomes **Release**, and `.oore/ios/beta.yaml` becomes
-**Ios beta**. To rename it, select **Edit** in the pipeline's menu.
+The new pipeline builds from that file and is named after it, unless you
+change **Name**: `.oore.yaml` becomes **Default**, `.oore.release.yaml`
+becomes **Release**, and `.oore/ios/beta.yaml` becomes **Ios beta**. To rename it, select **Edit** in the pipeline's menu.
 
 A file that does not parse is not listed until it is fixed. To add a pipeline
 for a file Oore has not read yet, pick **Another file** and enter its path in
@@ -44,23 +45,26 @@ for a file Oore has not read yet, pick **Another file** and enter its path in
 
 ## Add pipelines automatically
 
-Select **Edit app** in the app's menu and turn on
-**Add pipelines found in the repository**. Each time Oore reads the default
-branch, a valid file that was not there the last time, and that no pipeline
-uses, becomes a pipeline.
+Open the app's **Settings** tab, which app maintainers, instance admins and the
+instance owner see. Under **General**, turn on
+**Add pipelines found in the repository** and save. Each time Oore reads the
+default branch, a valid file that was not there the last time, and that no
+pipeline uses, becomes a pipeline.
 
 - New apps have it on. Apps created before this setting have it off.
 - A file Oore had already seen is not added again, so a pipeline you delete
   stays deleted. Add it from **Add pipeline** if you want it back.
 - A pipeline added this way has default settings. The file's `on` decides
-  which pushes, pull requests, and tags start it; without `on` it starts only
-  when you run it, on a schedule, or from the API.
+  which pushes, pull requests, and tags start it. Without `on`, every push,
+  pull request and tag starts it until you change **Starts on** in the
+  pipeline's [rules](/build/pipelines/triggers).
 
 ## Pipeline health
 
-The pipeline page shows its file in the **File** row. When the file needs
-attention, the pipeline says so in red, on its page and in the app's list of
-pipelines.
+The pipeline's **Setup** tab shows its file in the **File** row, or what it
+builds in the **Builds** row while the file is not on the default branch. When
+the file needs attention, the pipeline says so in red on its page, and the
+app's **Pipelines** tab marks it **Needs a fix**.
 
 | The pipeline says                        | Meaning                                                                                  |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |

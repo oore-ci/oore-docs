@@ -7,10 +7,10 @@ After the bootstrap script installs the CLI, use `oore install`.
 
 The guided command supports macOS on `arm64` and `x86_64` with every profile.
 
-On Linux (`arm64` and `x86_64`), Oore ships the CLI only. `oore install` accepts only the `cli-only` profile there, and uses it when `--profile` is left out. Any other profile stops with a message that it needs macOS. Linux web archives do not provide a guided Web node lifecycle; see [Run a Web node on Linux](/operate/deploy/linux-web-node).
+On Linux (`arm64` and `x86_64`), Oore ships the CLI only. `oore install` accepts only the `cli-only` profile there, and uses it when `--profile` is left out. Any other profile stops with a message that names what to do instead. To build Android apps on a Linux machine, keep the CLI and [add a Linux runner](/operate/runners/linux). Linux web archives do not provide a guided Web node lifecycle; see [Run a Web node on Linux](/operate/deploy/linux-web-node).
 
 ```text
-oore install [--profile <PROFILE>] [--plan]
+oore install [--profile <PROFILE>] [--plan] [--json]
 ```
 
 ## Profiles
@@ -25,15 +25,16 @@ oore install [--profile <PROFILE>] [--plan]
 
 Without `--profile`, an interactive terminal opens a guided role selector. Complete is the default choice.
 
-Without an interactive terminal, `--profile` is required.
+On macOS without an interactive terminal, `--profile` is required.
 
 ## Options
 
-| Option                | Purpose                                               |
-| --------------------- | ----------------------------------------------------- |
-| `--profile <PROFILE>` | Select this device role.                              |
-| `--plan`              | Print the component plan without changing the device. |
-| `--help`              | Print command help.                                   |
+| Option                | Purpose                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| `--profile <PROFILE>` | Select this device role.                                   |
+| `--plan`              | Print the component plan without changing the device.      |
+| `--json`              | Print the result as JSON. Progress goes to standard error. |
+| `--help`              | Print command help.                                        |
 
 ## Examples
 
@@ -77,7 +78,7 @@ Component installation does not request administrator access. Service setup can 
 
 ## Change an existing profile
 
-In v0.1.42, `oore install` never replaces live role components.
+`oore install` never replaces live role components.
 
 For the same profile and exact release, it verifies existing components. It then resumes setup without replacing payload files.
 

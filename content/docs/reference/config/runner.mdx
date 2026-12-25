@@ -3,7 +3,8 @@ title: 'Runner settings'
 description: 'Runner labels, dependency cache directories and limits, Tart environment variables, VM images, and oore.image.yaml fields.'
 ---
 
-These values belong to the Direct macOS runner on each Runner Mac. Environment
+These values belong to the Direct runner on each Runner Mac or Linux machine.
+VM settings apply to Macs only. Environment
 variables on this page go in the runner's environment, not in a pipeline. To
 use them, see [Route builds with runner labels](/operate/runners/labels),
 [Manage dependency caches](/operate/runners/caches), and
@@ -57,11 +58,24 @@ list). Changing custom labels keeps the detected labels.
 The scheduler reads only the pipeline's value. See
 [Runner labels in `.oore.yaml`](/reference/config/oore-yaml#runner-labels).
 
+## Builds at once
+
+| Property  | Value                   |
+| --------- | ----------------------- |
+| UI label  | **Builds at once**      |
+| API field | `max_concurrent_builds` |
+| Range     | 1 to 8                  |
+| Default   | 1                       |
+
+The runner reads a new limit from its next heartbeat, without a restart. See
+[Run several builds at once](/operate/runners/concurrent-builds).
+
 ## Utilisation and disk space
 
 Every heartbeat carries CPU load, memory use, free disk space on the volume
 that holds build workspaces, and the total size of the runner's dependency
-caches. **Settings > Runners** shows them with the number of builds waiting.
+caches. **Settings > Runners** shows CPU, memory, and disk for each runner with
+the number of builds waiting. The runner's page adds **Caches**.
 
 | Free disk space   | Result                                     |
 | ----------------- | ------------------------------------------ |
@@ -70,6 +84,13 @@ caches. **Settings > Runners** shows them with the number of builds waiting.
 | Back above 20 GiB | The incident resolves on its own           |
 
 Owners and Admins are notified when an incident opens.
+
+## Build tools
+
+The runner checks Git, Flutter, Java, and the Android SDK, and on a Mac also
+Xcode and CocoaPods. **Build tools** on the runner's page lists each one that is
+missing or needs attention, with how to fix it. A missing tool does not stop the
+runner from taking builds.
 
 ## Dependency caches
 
@@ -101,11 +122,11 @@ environment variable:
 
 After checkout, the build log lists each cache with the hash of its lockfiles:
 
-| Cache     | Lockfiles                             |
-| --------- | ------------------------------------- |
-| pub       | `pubspec.lock`                        |
-| Gradle    | The Gradle wrapper and settings files |
-| CocoaPods | `Podfile.lock`                        |
+| Cache     | Lockfiles                                                                                      |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| pub       | `pubspec.lock`                                                                                 |
+| Gradle    | `gradle-wrapper.properties`, `libs.versions.toml`, `settings.gradle` and `settings.gradle.kts` |
+| CocoaPods | `Podfile.lock`                                                                                 |
 
 - **hit**: a successful build with the same lockfiles has run on this runner.
 - **miss**: the lockfiles are new to this runner. The runner records the hash

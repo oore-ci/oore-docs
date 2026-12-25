@@ -36,8 +36,8 @@ Use a public client only when you do not want Auth0 to issue a usable client sec
 1. Open the application's **Credentials** settings.
 2. Set **Token Endpoint Authentication Method** to **None**.
 3. Save the Auth0 application.
-4. Leave **Client secret** blank in Oore.
-5. Turn on **Public client, no secret** in Oore.
+4. Leave **Client secret** blank in Oore. If Oore already stores a secret, turn
+   on **Public client, no secret** instead.
 
 Oore uses the Authorization Code flow with PKCE for both paths. The public path sends no client secret during token exchange.
 
@@ -45,12 +45,14 @@ Oore uses the Authorization Code flow with PKCE for both paths. The public path 
 
 In Oore's setup, under **Identity provider**, choose **Auth0** for **Provider**, then enter:
 
-| Oore field                   | Confidential client             | Public client                  |
-| ---------------------------- | ------------------------------- | ------------------------------ |
-| **Issuer**                   | `https://<your-auth0-domain>/`  | `https://<your-auth0-domain>/` |
-| **Client ID**                | The application's client ID     | The application's client ID    |
-| **Client secret**            | The application's client secret | Leave blank                    |
-| **Public client, no secret** | Leave off                       | Turn on                        |
+| Oore field        | Confidential client             | Public client                  |
+| ----------------- | ------------------------------- | ------------------------------ |
+| **Issuer**        | `https://<your-auth0-domain>/`  | `https://<your-auth0-domain>/` |
+| **Client ID**     | The application's client ID     | The application's client ID    |
+| **Client secret** | The application's client secret | Leave blank                    |
+
+Oore shows **Public client, no secret** only when it already stores a client
+secret. Turn it on to change to a public client.
 
 Keep the trailing slash in the Auth0 issuer and select **Continue**.
 

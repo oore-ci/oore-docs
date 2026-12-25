@@ -15,11 +15,11 @@ curl -fsSL https://oore.build/install | bash
 
 The default install root is `~/.oore`. The default release is the latest stable version.
 
-The script supports macOS on `arm64` and `x86_64`.
+The script supports macOS and Linux on `arm64` and `x86_64`. On Linux, Oore installs the CLI only. The CLI also runs a [Linux runner](/operate/runners/linux).
 
-The Mac must provide `ssh-keygen` with OpenSSH signature support.
+The machine must provide `ssh-keygen` with OpenSSH signature support. Linux also needs `stat`, `flock`, and `sha256sum`.
 
-The script calls the macOS system tools `/usr/bin/stat`, `/usr/bin/lockf`, and `/usr/bin/shasum` by absolute path. GNU coreutils from Homebrew can stay first in `PATH`.
+On macOS, the script calls the macOS system tools `/usr/bin/stat`, `/usr/bin/lockf`, and `/usr/bin/shasum` by absolute path. GNU coreutils from Homebrew can stay first in `PATH`.
 
 On macOS 14 and earlier, `lockf` cannot lock an open descriptor. The script then holds the installation lock with a helper process until it exits.
 
@@ -39,7 +39,7 @@ curl -fsSL https://oore.build/install | \
 | `--install-root <PATH>`           | Select an absolute installation root.         |
 | `--modify-path`                   | Add the Oore bin directory to the shell path. |
 | `--no-modify-path`                | Leave shell files unchanged.                  |
-| `--help`                          | Print script help.                            |
+| `-h`, `--help`                    | Print script help.                            |
 
 An exact version overrides channel discovery. The script records the channel that matches the version suffix.
 
@@ -152,6 +152,8 @@ The bootstrap does not store the release origin. Pass it again to `oore install`
 Do not use this flag with a public or shared server.
 
 ## Continue to device installation
+
+On Linux, skip this section. Run `oore login`, or [add a Linux runner](/operate/runners/linux). On a Mac, run:
 
 ```bash
 oore install

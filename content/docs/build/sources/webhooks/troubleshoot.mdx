@@ -51,10 +51,15 @@ the same source connection.
 A verified delivery queues a build only when:
 
 1. The event matches the pipeline's enabled trigger events.
-2. The branch matches its branch patterns.
+2. The branch or tag matches its patterns, and the changed files match its path
+   filters.
 3. The pipeline is enabled.
 4. A pull or merge request identifies an immutable revision that belongs to
    the linked repository.
+
+When the commit has a version 2 `.oore.yaml` with `on`, that decides instead of
+the pipeline's own settings. For a pull request, `on` matches the target
+branch. The pipeline's own settings match the source branch.
 
 Oore ignores external forks, ambiguous repository identities, and events that
 do not prove a new revision. That is expected source-trust behavior, not a
@@ -70,7 +75,8 @@ the delivered commit.
 
 **A successful delivery creates no build**
 
-Compare the event and branch with the pipeline's **Starts on** row. Then
+Compare the event and branch with the **Starts on** row on the pipeline's
+**Setup** tab. Then
 confirm the app still links to the repository in the delivery.
 
 **A retry appears more than once in the provider**

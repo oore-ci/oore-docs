@@ -10,35 +10,43 @@ version installed on your host.
 oore <COMMAND>
 ```
 
-| Command       | Purpose                                                     |
-| ------------- | ----------------------------------------------------------- |
-| `install`     | Choose and install the role for this device                 |
-| `uninstall`   | Remove this Oore installation                               |
-| `setup`       | Configure a new backend or mint a browser setup token       |
-| `frontend`    | Create a short-lived frontend pairing invitation            |
-| `login`       | Create a Local Only session or import an existing session   |
-| `recovery`    | Mint a single-use browser recovery link on the backend host |
-| `status`      | Show public setup status and authenticated runtime details  |
-| `runner`      | Register, start, install, or remove a Direct macOS runner   |
-| `config`      | Read or write persistent CLI defaults                       |
-| `doctor`      | Check the host and selected build-platform toolchains       |
-| `init`        | Write a starter `.oore.yaml` for a Flutter app              |
-| `pipeline`    | Check pipeline files, list pipelines and their workflows    |
-| `build`       | List, start, follow, explain, cancel and re-run builds      |
-| `project`     | List apps                                                   |
-| `artifact`    | Download a build file                                       |
-| `notes`       | Read and write the release notes of an app version          |
-| `api`         | Call any Oore API operation                                 |
-| `commands`    | Print every command and flag, as JSON for agents            |
-| `completions` | Print a shell completion script                             |
-| `version`     | Print the installed CLI version                             |
-| `update`      | Check for or install a release from an Oore channel         |
-| `backup`      | Create, verify, or restore an encrypted-state backup        |
+| Command       | Purpose                                                            |
+| ------------- | ------------------------------------------------------------------ |
+| `install`     | Choose and install the role for this device                        |
+| `uninstall`   | Remove this Oore installation                                      |
+| `setup`       | Configure a new backend or mint a browser setup token              |
+| `frontend`    | Create a short-lived frontend pairing invitation                   |
+| `login`       | Sign in on this device or from another, or import a token          |
+| `recovery`    | Mint a single-use browser recovery link on the backend host        |
+| `status`      | Show public setup status and authenticated runtime details         |
+| `runner`      | Register, start, install, configure, list or remove a build runner |
+| `config`      | Read or write persistent CLI defaults                              |
+| `doctor`      | Check the host and selected build-platform toolchains              |
+| `init`        | Write a starter `.oore.yaml`, or instructions for coding agents    |
+| `pipeline`    | Check pipeline files, list pipelines and their workflows           |
+| `build`       | List, start, follow, explain, cancel, re-run and share builds      |
+| `project`     | List apps                                                          |
+| `artifact`    | Download a build file                                              |
+| `notes`       | Read and write the release notes of an app version                 |
+| `release`     | Read and drive store releases and release freezes                  |
+| `promote`     | Promote a build's release into another track                       |
+| `tester`      | Manage tester groups                                               |
+| `token`       | Create, list and revoke API tokens                                 |
+| `secret`      | Set, list and delete secrets                                       |
+| `signing`     | List, add and remove an app's signing identities                   |
+| `api`         | Call any Oore API operation                                        |
+| `mcp`         | Connect an agent's MCP client to the daemon                        |
+| `commands`    | Print every command and flag, as JSON for agents                   |
+| `completions` | Print a shell completion script                                    |
+| `version`     | Print the installed CLI version                                    |
+| `update`      | Check for or install a release from an Oore channel                |
+| `backup`      | Create, verify, or restore an encrypted-state backup               |
 
 ## For scripts and agents
 
-Every command takes `--json`, never prompts when standard input is not a
-terminal, and exits with the codes in [Exit codes](/reference/cli/exit-codes).
+Every command except `oore runner start`, `oore completions` and `oore mcp`
+takes `--json`. No command prompts when standard input is not a
+terminal, and every command exits with the codes in [Exit codes](/reference/cli/exit-codes).
 Commands that talk to the backend read the same connection settings:
 
 | Flag       | Environment         | Meaning                                                                                                                      |
@@ -48,7 +56,8 @@ Commands that talk to the backend read the same connection settings:
 | `--header` | `OORE_HTTP_HEADERS` | Extra request headers, such as an access proxy's service token. One `Name: value` per line in the variable; repeat the flag. |
 
 The flag wins over the new variable, which wins over the old one, which wins
-over the login `oore login` saved. [All commands](/reference/cli/commands)
+over the login `oore login` saved. `--color auto|always|never` sets the color of
+text output on every command. [All commands](/reference/cli/commands)
 lists every flag, generated from the CLI, and `oore commands --json` prints the
 same tree.
 
@@ -60,7 +69,6 @@ and retires once `oore` has Linux builds; use `oore` where you can.
 
 - [All commands](/reference/cli/commands)
 - [Exit codes and JSON errors](/reference/cli/exit-codes)
-
 - [`oore install`](/reference/cli/oore-install)
 - [`oore setup`](/reference/cli/oore-setup)
 - [`oore uninstall`](/reference/cli/oore-uninstall)
@@ -88,6 +96,14 @@ and retires once `oore` has Linux builds; use `oore` where you can.
 - [`oore build cancel`, `rerun` and `retry-step`](/reference/cli/oore-build-control)
 - [`oore build artifacts`, `install-link` and `artifact download`](/reference/cli/oore-build-artifacts)
 - [`oore notes`](/reference/cli/oore-notes)
+- [`oore build share`](/reference/cli/oore-build-share)
+- [`oore release`](/reference/cli/oore-release)
+- [`oore promote`](/reference/cli/oore-promote)
+- [`oore secret`](/reference/cli/oore-secret)
+- [`oore signing`](/reference/cli/oore-signing)
+- [`oore tester`](/reference/cli/oore-tester)
+- [`oore token`](/reference/cli/oore-token)
+- [`oore mcp`](/reference/cli/oore-mcp)
 - [`oore api`](/reference/cli/oore-api)
 - [`oore commands` and `oore completions`](/reference/cli/oore-commands)
 - [`oore version`](/reference/cli/oore-version)

@@ -10,7 +10,7 @@ oore build share <BUILD_ID> --group <GROUP> [--message TEXT]
 
 Every member of the [tester group](/reference/cli/oore-tester) gets an email
 with the build's install link. `GROUP` is the group's name or ID. `--message`
-adds a note for the testers. People who cannot open the app get the email
+adds a note for the testers. Only a build that succeeded can be sent. People who cannot open the app get the email
 without the link, and the command names them. Give a retry the same
 `--idempotency-key`, so testers get one email.
 

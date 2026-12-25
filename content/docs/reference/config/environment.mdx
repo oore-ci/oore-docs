@@ -6,25 +6,25 @@ description: 'Public environment-variable inputs for the daemon, CLI, observabil
 Environment variables are process configuration. Repository build inputs
 belong in [`.oore.yaml`](/reference/config/oore-yaml), and installer-only inputs
 are listed under [Installer configuration](/reference/config/installer). Variables that the
-Direct macOS runner reads, such as its cache limit and Tart image, are listed
+Direct runner reads, such as its cache limit and Tart image, are listed
 under [Runner settings](/reference/config/runner#environment-variables).
 
 ## Daemon
 
-| Variable                     | Default or role                                                 |
-| ---------------------------- | --------------------------------------------------------------- |
-| `OORED_LISTEN_ADDR`          | `127.0.0.1:8787`; daemon listen address                         |
-| `OORED_DATA_DIR`             | Highest-priority daemon data root override                      |
-| `OORE_DATA_DIR`              | Shared fallback data root override                              |
-| `OORE_SETUP_STATE_FILE`      | Exact SQLite database path override                             |
-| `OORED_RUNNER_MODE`          | Omit or set `external`; other modes are rejected                |
-| `OORE_PUBLIC_URL`            | Browser-visible External Access origin fallback                 |
-| `OORE_ARTIFACT_DELIVERY_URL` | Optional separate HTTPS artifact-delivery origin fallback       |
-| `OORE_CORS_ORIGINS`          | Comma-separated browser origins fallback                        |
-| `OORE_CORS_ORIGIN`           | Legacy single-origin fallback                                   |
-| `OORE_WARPGATE_TICKET`       | Optional Warpgate ticket fallback for iOS installation delivery |
-| `OORE_COOKIE_SECURE`         | Optional secure-cookie override for GitHub callback cookies     |
-| `RUST_LOG`                   | Tracing filter; defaults to `info`                              |
+| Variable                     | Default or role                                                       |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `OORED_LISTEN_ADDR`          | `127.0.0.1:8787`; daemon listen address                               |
+| `OORED_DATA_DIR`             | Highest-priority daemon data root override                            |
+| `OORE_DATA_DIR`              | Shared fallback data root override                                    |
+| `OORE_SETUP_STATE_FILE`      | Exact SQLite database path override                                   |
+| `OORED_RUNNER_MODE`          | Omit or set `external`; other modes are rejected                      |
+| `OORE_PUBLIC_URL`            | Browser-visible External Access origin fallback                       |
+| `OORE_ARTIFACT_DELIVERY_URL` | Optional separate HTTPS artifact-delivery origin fallback             |
+| `OORE_CORS_ORIGINS`          | Comma-separated browser origins fallback                              |
+| `OORE_CORS_ORIGIN`           | Legacy single-origin fallback                                         |
+| `OORE_WARPGATE_TICKET`       | Optional Warpgate ticket fallback for iOS installation delivery       |
+| `OORE_COOKIE_SECURE`         | `true` or `false`; secure-cookie override for GitHub callback cookies |
+| `RUST_LOG`                   | Tracing filter; defaults to `info`                                    |
 
 Saved External Access settings take precedence where the daemon exposes a UI
 setting. `OORE_CORS_ORIGINS` augments the always-present loopback development
@@ -56,21 +56,28 @@ commit credential values to repository YAML.
 
 ## Operator CLI
 
-| Variable                                | Role                                                                                                     |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `OORE_URL`                              | Backend URL for commands that contact `oored`                                                            |
-| `OORE_DAEMON_URL`                       | Older name for `OORE_URL`; `OORE_URL` wins when both are set                                             |
-| `OORE_TOKEN`                            | API or session token for authenticated commands                                                          |
-| `OORE_SESSION_TOKEN`                    | Older name for `OORE_TOKEN`; `OORE_TOKEN` wins when both are set                                         |
-| `OORE_HTTP_HEADERS`                     | Extra headers for every API request, one `Name: value` per line, such as an access proxy's service token |
-| `OORE_CONFIG_FILE`                      | CLI config path override                                                                                 |
-| `OORE_SETUP_STATE_FILE`                 | Local database path for setup, recovery, and service seams                                               |
-| `OORE_WEB_URL`                          | Browser base URL for `oore recovery`                                                                     |
-| `OORE_TRUSTED_PROXY_SHARED_SECRET`      | Trusted Proxy proof for direct setup                                                                     |
-| `OORE_TRUSTED_PROXY_SHARED_SECRET_FILE` | File containing that proof                                                                               |
-| `OORE_INSTALL_ROOT`                     | Installed Oore root used by config and update                                                            |
-| `OORE_GITHUB_REPO`                      | Release repository override for `oore update`                                                            |
-| `OORE_RELEASE_INDEX_BASE_URL`           | Static release-index origin for `oore update`                                                            |
+| Variable                                | Role                                                                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `OORE_URL`                              | Backend URL for commands that contact `oored`                                                                       |
+| `OORE_DAEMON_URL`                       | Older name for `OORE_URL`; `OORE_URL` wins when both are set                                                        |
+| `OORE_TOKEN`                            | API or session token for authenticated commands                                                                     |
+| `OORE_SESSION_TOKEN`                    | Older name for `OORE_TOKEN`; `OORE_TOKEN` wins when both are set                                                    |
+| `OORE_HTTP_HEADERS`                     | Extra headers for every API request, one `Name: value` per line, such as an access proxy's service token            |
+| `OORE_CONFIG_FILE`                      | CLI config path override                                                                                            |
+| `OORE_SETUP_STATE_FILE`                 | Local database path for setup, recovery, and service seams                                                          |
+| `OORE_WEB_URL`                          | Browser base URL for `oore recovery`                                                                                |
+| `OORE_TRUSTED_PROXY_SHARED_SECRET`      | Trusted Proxy proof for direct setup                                                                                |
+| `OORE_TRUSTED_PROXY_SHARED_SECRET_FILE` | File containing that proof                                                                                          |
+| `OORE_INSTALL_ROOT`                     | Installed Oore root used by config and update                                                                       |
+| `OORE_GITHUB_REPO`                      | Release repository override for `oore update`                                                                       |
+| `OORE_RELEASE_INDEX_BASE_URL`           | Static release-index origin for `oore update`                                                                       |
+| `OORE_INSTALLER_URL`                    | Installer script that `oore update` runs to update a CLI only installation; `https://oore.build/install` unless set |
+| `OORE_RELEASE_BASE_URL`                 | Versioned asset origin for `oore install` and `oore update`                                                         |
+| `OORED_DATA_DIR`, `OORE_DATA_DIR`       | Data root where the CLI finds the database and encryption key, as for the daemon                                    |
+| `OORE_KEYSTORE_PASSWORD`                | Android keystore password for [`oore signing add`](/reference/cli/oore-signing)                                     |
+| `OORE_KEY_PASSWORD`                     | Key password for `oore signing add`, when it differs from the keystore password                                     |
+| `OORE_P12_PASSWORD`                     | Password of the `.p12` file for `oore signing add`                                                                  |
+| `NO_COLOR`                              | Turns color off in human-readable output                                                                            |
 
 For each setting, the flag (`--url`, `--token`, `--header`) wins, then the
 new variable, then the older one, then the login `oore login` saved. An API
@@ -80,6 +87,27 @@ token works wherever a session token does. See
 Command-line options take precedence over corresponding environment values.
 See [`oore config`](/reference/cli/oore-config) for daemon URL and token
 resolution.
+
+## Build steps
+
+The runner sets these variables for every command of a build:
+
+| Variable                                                     | Value                                                                                      |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `CI`                                                         | `true`, unless the pipeline sets its own                                                   |
+| `PROJECT_ID`, `PIPELINE_ID`, `BUILD_ID`                      | The IDs of the app, the pipeline, and the build                                            |
+| `BUILD_NUMBER`, `PROJECT_BUILD_NUMBER`                       | Oore's build number, such as `42` for #42                                                  |
+| `BRANCH`                                                     | The branch or tag being built, when the build has one                                      |
+| `COMMIT_SHA`                                                 | The commit being built, when the build names one                                           |
+| `OORE_VERSION_CODE`                                          | Build number plus [`build_number_offset`](/reference/config/oore-yaml#version-codes)       |
+| `OORE_VERSION_NAME`                                          | The name part of `version` in `pubspec.yaml`, when it has one                              |
+| `OORE_TEST_REPORTS_DIR`                                      | Folder to write [test reports](/reference/config/oore-yaml#test-results) into              |
+| `OORE_DEVICE_ID`, `OORE_DEVICE_NAME`, `OORE_DEVICE_PLATFORM` | The simulator or emulator, in a [`device` step](/build/pipelines/ui-tests-on-devices) only |
+
+The runner also points package managers at its
+[dependency caches](/reference/config/runner#dependency-caches). A pipeline
+variable with the same name as one in this table or a cache variable wins, but
+`OORE_TEST_REPORTS_DIR` and the device variables always come from the runner.
 
 ## Managed frontend
 
@@ -99,6 +127,10 @@ a default. A command-line option wins over it, but the two proofs have none:
 | `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SHARED_SECRET`      | Proof your proxy sends to the frontend                                              |
 | `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SHARED_SECRET_FILE` | File with that proof                                                                |
 | `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SECRET_HEADER`      | Header that carries that proof; `x-oore-web-trusted-proxy-secret` unless set        |
+
+`oore-web update` also reads `OORE_GITHUB_TOKEN`, then `GITHUB_TOKEN`, then
+`GH_TOKEN`, as an optional token for GitHub, and `OORE_RELEASE_INDEX_BASE_URL`
+as the release-index origin.
 
 Signing material is not a public repository environment contract. The runner
 keeps Oore-managed Android and iOS signing variables out of repository-owned

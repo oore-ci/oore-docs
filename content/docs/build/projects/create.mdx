@@ -34,23 +34,42 @@ Open **Apps**, then select **Add app**.
 
 In Local Only:
 
-1. In **Path**, enter the absolute path to the local Git repository.
-   **Name** follows the folder's name; change it if you want another.
-2. Set **Default branch** only when Oore should not use the repository's
-   detected default.
+1. In **Folder on this Mac**, enter the absolute path to the local Git
+   repository. **Name** follows the folder's name; change it if you want
+   another.
+2. Oore uses the repository's own default branch. To use another, select
+   **More options** and set **Default branch**.
 
 In External Access, select **Repository** from the connected source, then
-confirm the app name and optional default branch.
+confirm the **Name**. **Default branch** is under **More options**.
 
 ## 3. Add the app
 
 Select **Add app**. Oore links the repository as part of this action;
 there is no separate repository-approval step.
 
+## Change the logo
+
+Oore shows the app's own icon, read from the default branch. Without one it
+shows the picture of the repository or its owner, and otherwise the app's first
+letters. The icons `flutter create` adds do not count. Oore looks again when a
+push changes an icon, and once a week.
+
+To use another picture, choose **Change logo** in the app's menu, pick a PNG,
+JPEG, WebP or SVG file under **Picture**, and select **Save**. **Remove** in the
+same sheet goes back to the one from the repository. This needs app maintainer,
+instance admin or instance owner access.
+
 ## Verify the result
 
-The new app opens and appears in **Apps**. Its page shows the linked
-repository under its name and offers **Add pipeline**.
+The new app opens with the **Add a pipeline** sheet in front, and appears in
+**Apps**. Its **Pipelines** tab offers **Add pipeline** if you close the
+sheet.
+
+If the repository already has a valid Oore file, such as `.oore.yaml`, Oore adds
+its pipeline by itself. Select **Cancel** in the sheet and find the pipeline on
+the **Pipelines** tab. To stop this for later files, turn off
+**Add pipelines found in the repository** on the app's **Settings** tab.
 
 ## Troubleshooting
 
@@ -72,5 +91,5 @@ one of them to create or relink the app.
 ## Next step
 
 [Add a pipeline in the UI](/build/pipelines/use-the-ui) from a starter.
-If the repository already has an `.oore.yaml`, Oore offers it instead. See
+If the repository already has an `.oore.yaml`, see
 [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml).

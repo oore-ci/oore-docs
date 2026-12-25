@@ -90,7 +90,7 @@ Oore's default `flutter pub get` and platform build commands, with steps named
 the runner also adds a `flutter build appbundle` step after a default Android
 command; the printed plan leaves it out.
 
-The plan lists env keys without their values, and where the workflow
-publishes as a note. The `--json` output has, per plan, a `publish` object with `play`,
+The `--json` output has, per plan, a `publish` object with `play`,
 `testflight` and `app_store` entries, and a `signing` object with the
-`android` and `ios` identity names the workflow resolves to.
+`android` and `ios` identity names the workflow resolves to. Each is left out
+when the file names none.

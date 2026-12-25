@@ -48,6 +48,13 @@ channel and update in place:
 3. On a separate Web node, run `oore-web update`. For a Web node on Linux, see
    [Update the Web node](/operate/deploy/linux-web-node#update-the-web-node).
 
+4. Update runners on other machines:
+
+   - On a Mac with the Runner profile, wait until its builds finish. Then run
+     `oore uninstall`, which keeps the runner registration, repeat the CLI
+     bootstrap, and run `oore install --profile runner`.
+   - On Linux, see [Update the runner](/operate/runners/linux#update-the-runner).
+
 You can also update from the web UI: an owner opens **Settings > Updates**
 and selects **Update Oore** when a release is available.
 
@@ -57,7 +64,7 @@ To move a Ready Complete or Control plane installation to another channel in
 place, name the channel and confirm the switch:
 
 ```bash
-oore update --check --channel alpha
+oore update --check --channel alpha --switch-channel
 oore update --channel alpha --switch-channel
 ```
 
@@ -85,6 +92,9 @@ its own deployment procedure.
    ```bash
    oore update --check --channel beta
    ```
+
+   It prints the channel's latest version, then stops without changes, because
+   the channel differs from the installed one.
 
 3. Remove the current components. Do not add `--purge`. A normal uninstall
    keeps the database, configuration, logs, and runner registration.

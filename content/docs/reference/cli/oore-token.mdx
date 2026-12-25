@@ -29,10 +29,10 @@ then create a token for the agent. No browser is needed.
 | Option                         | Effect                                                                                                                                                                                                                |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--name NAME`                  | `create`: who or what uses the token, such as `release agent`. Required.                                                                                                                                              |
-| `--role ROLE`                  | `create`: `owner`, `admin`, `developer` or `qa_viewer`. Defaults to `developer`, the least role that can build.                                                                                                       |
+| `--role ROLE`                  | `create`: `owner`, `admin`, `developer` or `qa-viewer`. Defaults to `developer`, the least role that can build.                                                                                                       |
 | `--expires DURATION`           | `create`: how long it lives, such as `30d` or `12h`, or `never`. Defaults to `90d`.                                                                                                                                   |
-| `--app PROJECT_ID`             | `create`: limit the token to this app. Repeat for several. Without it, the token reaches every app you can.                                                                                                           |
-| `--ability ABILITY`            | `create`: what the token may do: `read`, `read_admin`, `build`, `release_operate`, `release_manage` or `manage`. Repeat for several. Without it, read and build. `read` is always included.                           |
+| `--app PROJECT_ID`             | `create`: limit the token to this app. Repeat for several. Without it, the token reaches every app its role lets you reach.                                                                                           |
+| `--ability ABILITY`            | `create`: what the token may do: `read`, `read-admin`, `build`, `release-operate`, `release-manage` or `manage`. Repeat for several. Without it, read and build. `read` is always included.                           |
 | `--ask-first ABILITY`          | `create`: calls that need this ability wait until a person approves them in Oore. Repeat for several. Gives the token the ability too. Not for `read`. See [ask a person first](/team/api-tokens#ask-a-person-first). |
 | `--service-account NAME_OR_ID` | `create`: make the token for this service account, so it acts as the account rather than you. Owners and admins only. See [service accounts](/team/api-tokens#tokens-for-ci-jobs-and-agents-service-accounts).        |
 | `--search TEXT`                | `list`: only tokens whose name contains the text.                                                                                                                                                                     |
@@ -41,8 +41,20 @@ then create a token for the agent. No browser is needed.
 
 ```bash
 oore login
-export OORE_TOKEN="$(oore token create --name 'coding agent' --expires 30d)"
+export OORE_TOKEN="$(oore token create --name 'coding agent' --role admin --expires 30d)"
 ```
+
+The example is for an owner or admin. Without `--ability`, the token can still
+only read and build. A developer leaves `--role` out.
+
+The CLI writes roles and abilities with a hyphen. JSON output, `oore token list`
+and the API write them with an underscore, such as `release_operate`.
+
+A `developer` or `qa-viewer` token sees only the apps its creator, or its
+service account, is a member of. An owner or admin reaches every app without
+being a member, so a `developer` token they create for themselves lists no
+apps. They use `--role admin`, which `--ability` and `--app` still limit, or a
+service account that is a member of the apps.
 
 A token can never do more than its creator, its role, its abilities and its
 apps all allow. A token used to create tokens needs `manage`, and cannot create
@@ -51,7 +63,7 @@ more:
 
 ```bash
 oore token create --name 'release watcher' --role developer \
-  --app proj_123 --ability release_operate
+  --app proj_123 --ability release-operate
 ```
 
 The notes about the new token go to standard error, so the command above

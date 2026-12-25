@@ -39,7 +39,8 @@ daemon or database is open.
 oore backup restore --input /Volumes/oore-backups/oore-state.tar.gz
 ```
 
-The command verifies the archive again, replaces the database and key with
+The command starts right away. Without a terminal, such as in a script, it
+needs `--yes`. It verifies the archive again, replaces the database and key with
 rollback protection, and restores the previous files if replacement fails. It
 updates a matching managed runner config in the same protected operation.
 

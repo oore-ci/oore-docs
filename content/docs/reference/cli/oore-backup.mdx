@@ -6,9 +6,9 @@ description: 'Create, verify, and restore an encrypted-state backup of the defau
 Use `oore backup` on the control-plane Mac to protect the Oore database and its encryption key.
 
 ```text
-oore backup create --output <FILE> [--state-file <PATH>]
-oore backup verify --input <FILE>
-oore backup restore --input <FILE> [--state-file <PATH>]
+oore backup create --output <FILE> [--state-file <PATH>] [--json]
+oore backup verify --input <FILE> [--json]
+oore backup restore --input <FILE> [--state-file <PATH>] [--yes] [--json]
 ```
 
 The archive is an owner-readable `.tar.gz` file. It holds a consistent SQLite snapshot, the encryption key, and a checksum manifest.
@@ -38,10 +38,11 @@ Verification checks the expected files, SHA-256 digests, key length, and SQLite 
 
 ## `oore backup restore`
 
-| Option         | Purpose                                                           |
-| -------------- | ----------------------------------------------------------------- |
-| `--input`      | Backup `.tar.gz` file.                                            |
-| `--state-file` | SQLite state file to restore. Also reads `OORE_SETUP_STATE_FILE`. |
+| Option         | Purpose                                                             |
+| -------------- | ------------------------------------------------------------------- |
+| `--input`      | Backup `.tar.gz` file.                                              |
+| `--state-file` | SQLite state file to restore. Also reads `OORE_SETUP_STATE_FILE`.   |
+| `--yes`        | Replace the live state without asking. Required without a terminal. |
 
 Stop `oored` and the runner first. Restore refuses to run while the daemon or database is open.
 
