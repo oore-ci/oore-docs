@@ -67,31 +67,33 @@ To add a tester to several apps at once, see
 Skip this step for Android.
 
 An iOS build installs only on iPhones whose UDID is in its provisioning
-profile. Keep the TestFlight pipeline as it is and add a second pipeline for
-testers:
+profile. Keep the TestFlight pipeline as it is and add a second one for testers:
 
-1. On the app's **Pipelines** tab, select **Add pipeline**. In **Builds**,
-   pick **iOS test app**. In **Name**, enter `iOS ad hoc`, and select **Add
-   pipeline**. The pipeline's **Setup** tab opens.
-2. In the **iOS signing** row, select **Change**. For
-   **Certificate**, choose **From App Store Connect**. Enter the same **Team
-   ID** and **Bundle IDs** as your TestFlight pipeline, set **Distribution**
-   to **Ad hoc**, and select **Save**. If the row shows **Add signing**, or
-   the certificate is not offered, connect the App Store on the app's
-   **Stores** tab first.
-3. In the **Builds** row, select **Change**. Set the **iOS command** to
-   `flutter build ipa --release` and **Files** to `build/ios/ipa/*.ipa`,
-   and select **Save**.
-4. Register the testers' iPhones. If you have the UDID, add the device under
-   **Test devices** on the pipeline's **Setup** tab. Testers can also register
-   their own iPhone: they open a build that has an IPA, select **Register**
-   next to **This iPhone**, then **Get the profile**, and install it from
-   **Settings > Profile Downloaded**. Both ways are in
-   [Register an iOS test device](/build/distribute/ios-devices).
+1. Create an ad hoc provisioning profile at Apple that lists the testers'
+   iPhones. See [Register an iOS test device](/build/distribute/ios-devices).
+2. On the app's **Stores** tab, under **Signing and stores**, select **Add
+   signing**. Add your distribution certificate with the ad hoc profile, and
+   name it `ad-hoc`.
+3. In the repository, commit `.oore/ad-hoc-ios.yaml`:
+
+   ```yaml
+   version: 2
+
+   signing:
+     ios: ad-hoc
+
+   targets:
+     ios:
+       build: flutter build ipa --release
+       artifacts: [build/ios/ipa/*.ipa]
+   ```
+
+4. On the app's **Pipelines** tab, select **Add pipeline** and pick the file in
+   **Builds**. In **Name**, enter `iOS ad hoc`.
 5. Run a build of the `iOS ad hoc` pipeline.
 
 Register a device before the build that should install on it. A device
-registered later needs a new build. Finding a UDID and fixing sync problems
+registered later needs a new build. Finding a UDID and updating the profile
 are covered in [Register an iOS test device](/build/distribute/ios-devices).
 
 ## 4. Testers install the latest build

@@ -1,10 +1,11 @@
 ---
-title: 'Configure manual iOS signing'
-description: 'Add a certificate and provisioning profiles to the app’s signing library and pick them on a pipeline.'
+title: 'Add iOS signing'
+description: 'Add a certificate and provisioning profiles to the app’s signing library and name them in the pipeline file.'
 ---
 
 Add a `.p12` certificate and a provisioning profile for every bundle to the
-app's signing library once, then pick that identity on each pipeline. The Direct macOS runner performs the signing; the
+app's signing library once, then name that identity in the pipeline's
+`.oore.yaml`. The Direct macOS runner performs the signing; the
 repository's child processes do not receive the signing files, password, or
 Oore signing capability token.
 
@@ -14,10 +15,9 @@ signing path.
 ## What you need
 
 - App maintainer, instance admin, or instance owner access, for the app's
-  **Stores** tab. An app developer can pick an identity that is already in the
-  library, or add the first one with **Add signing** in the pipeline's **iOS
-  signing** row.
-- An iOS pipeline that produces an IPA.
+  **Stores** tab. An app developer can add an identity through the API.
+- An iOS pipeline that builds from a version 2 file. See
+  [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml).
 - The [prepared certificate, profiles, Team ID, and bundle
   IDs](/build/sign/ios/certificates).
 - An active macOS login session for the Direct macOS runner account while the
@@ -31,20 +31,29 @@ password, and add one `.mobileprovision` per bundle. Ad hoc profiles make an
 ad hoc identity; App Store profiles make one for TestFlight and the App Store.
 The profiles set the Team ID and bundle IDs.
 
-## 2. Pick it on the pipeline
+## 2. Name it in the file
 
-1. Open the pipeline and its **Setup** tab. In the **iOS signing** row, select
-   **Change**.
-2. For **Certificate**, pick the identity.
-3. Select **Save**.
+```yaml
+signing:
+  ios: coin-app-store
 
-Certificates and profiles saved on a pipeline before the signing library
-existed were moved into it automatically, named after the pipeline (such as
-`ios-release-certificate`).
+targets:
+  ios:
+    build: flutter build ipa --release
+    artifacts: [build/ios/ipa/*.ipa]
+```
 
-For automation, use the generated
-[Update iOS signing configuration](/openapi/operations/update_pipeline_ios_signing)
-operation.
+The export follows the identity's profiles, so do not add `--export-method` to
+the build command. Check the name, then commit the file:
+
+```bash
+oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+```
+
+A pipeline that saved a certificate in Oore before signing moved to the file
+keeps signing with it while its file names none. That identity is in the
+library, named after the pipeline (such as `ios-release-certificate`). Use
+**Replace files** in its menu to change its certificate or profiles.
 
 ## 3. Run the iOS build
 

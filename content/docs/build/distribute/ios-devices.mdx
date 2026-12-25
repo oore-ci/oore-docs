@@ -1,24 +1,60 @@
 ---
 title: 'Register an iOS test device'
-description: 'Register a device through App Store Connect and synchronize its provisioning profiles.'
+description: 'Add an iPhone or iPad to the ad hoc profiles that sign your test builds.'
 ---
 
-Register one iPhone or iPad for a pipeline that uses App Store Connect signing.
-Oore sends the device to Apple and then attempts to synchronize the pipeline's
-profiles.
+An ad hoc build installs only on the devices its provisioning profile lists. Add
+a device to your Apple team, put it in the profile, and give Oore the new
+profile.
 
 ## What you need
 
-- App developer, maintainer, instance admin, or instance owner access.
-- [App Store Connect signing](/build/sign/ios/app-store-connect) for the
-  pipeline, with **Distribution** set to **Ad hoc**.
+- App maintainer, instance admin, or instance owner access, for the app's
+  **Stores** tab.
+- An iOS identity with ad hoc profiles in the app's signing library. See
+  [Add iOS signing](/build/sign/ios/manual).
+- Access to **Certificates, Identifiers & Profiles** in the Apple Developer
+  account.
 - The device name and UDID.
+
+## 1. Find the UDID
+
+On a Mac, use either method:
+
+- Connect the device, open Finder, select the device, and select the device
+  information until **UDID** appears.
+- Open Xcode, choose **Window > Devices and Simulators**, select the device,
+  and copy **Identifier**.
+
+## 2. Add the device at Apple
+
+1. In your [Apple Developer account](https://developer.apple.com/account), open
+   **Devices** and register the device with its name and UDID.
+2. Open **Profiles**, edit the ad hoc profile of each bundle ID, tick the
+   device, and save it.
+3. Download the new profiles.
+
+## 3. Replace the profiles in Oore
+
+1. Open the app's **Stores** tab and find **Signing and stores**.
+2. In the ad hoc identity's menu, select **Replace files**.
+3. Choose the certificate, enter its password, add the new profiles, and select
+   **Save**.
+
+Every workflow that names the identity signs with the new profiles from its next
+build.
+
+## Verify the result
+
+Run a new build, then [install it on the device](/build/distribute/install/ios).
 
 ## Register from the iPhone
 
+This works only for a pipeline that was set up earlier to fetch its ad hoc
+profiles from App Store Connect.
+
 A person with the Tester role can register the iPhone or iPad they hold. The
-row is on the tester's build page only. For everyone else,
-[register by UDID](#register-by-udid).
+row is on the tester's build page only.
 
 1. On the iPhone, sign in to Oore and open a build of the pipeline that has an
    IPA.
@@ -37,82 +73,28 @@ This needs an HTTPS **Downloads URL** or **Public URL** under **Settings >
 General**, and an App Store Connect key in the pipeline's iOS signing. Builds
 made after the registration install on the device.
 
-## Register by UDID
-
-### 1. Find the UDID
-
-On a Mac, use either method:
-
-- Connect the device, open Finder, select the device, and select the device
-  information until **UDID** appears.
-- Open Xcode, choose **Window > Devices and Simulators**, select the device,
-  and copy **Identifier**.
-
-### 2. Register the device
-
-1. Open the pipeline and its **Setup** tab.
-2. Under **Test devices**, select **Add device**.
-3. Enter a **Name** and the **Device ID (UDID)**.
-4. Select **Add**.
-
-The section shows only for a pipeline that signs for **Ad hoc**
-distribution, and **Add device** needs an App Store Connect key. For
-automation, use the
-[Register iOS device](/openapi/operations/register_pipeline_ios_device)
-operation:
-
-```bash
-oore api register_pipeline_ios_device -p pipeline_id=<PIPELINE_ID> \
-  -f name="QA iPhone 15" -f udid=<UDID>
-```
-
-Oore registers the device through App Store Connect, then attempts to
-synchronize provisioning profiles.
-
-### 3. Synchronize when needed
-
-If the profiles did not update, open the **iOS signing** row with **Change**
-and select **Save**. With **From App Store Connect** as the certificate,
-saving synchronizes the profiles and shows Apple's reason if it refuses. For
-the warnings in full, use the
-[Sync iOS signing](/openapi/operations/sync_pipeline_ios_signing) operation.
-
-## Verify the result
-
-**Test devices** lists the device with its name and a shortened UDID. A device
-that Apple disabled shows **Turned off by Apple**.
-[List registered iOS devices](/openapi/operations/list_pipeline_ios_devices)
-returns the whole UDID and the Apple status. The pipeline's signing has an
-updated profile for each bundle identifier that the device must install.
-
 ## Troubleshooting
-
-**This iPhone does not show on the build page**
-
-The row shows only for the Tester role, on an iPhone or iPad, and only when the
-build has an IPA. Otherwise, register by UDID.
-
-**The row says "That profile expired"**
-
-The profile was not installed within 30 minutes. Select **Register** again.
 
 **The UDID is rejected**
 
 Copy the complete identifier from Finder or Xcode. Remove spaces or punctuation
 that are not part of the UDID.
 
-**App Store Connect rejects the registration**
+**iOS says the app cannot be installed**
 
-Confirm the stored API key is active and can manage devices for the configured
-Apple team.
+The build was signed before the device was in the profile. Replace the profiles,
+then run a new build.
 
-**Registration succeeds but profile sync reports warnings**
+**This iPhone does not show on the build page**
 
-Synchronize again after confirming the bundle identifiers,
-certificate, and profile access. Do not use an older profile that omits the new
-device.
+The row shows only for the Tester role, on an iPhone or iPad, when the build has
+an IPA and the pipeline fetches its profiles from App Store Connect. Otherwise,
+follow the steps above.
+
+**The row says "That profile expired"**
+
+The profile was not installed within 30 minutes. Select **Register** again.
 
 ## Next step
 
-Run a new signed build, then [install it on the registered
-iPhone](/build/distribute/install/ios).
+[Share builds with testers through Oore](/build/distribute/testers).

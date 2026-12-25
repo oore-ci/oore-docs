@@ -16,7 +16,7 @@ one pipeline runs both.
 - The signing identities each workflow needs in the app's signing library,
   such as an Android upload keystore, an iOS identity with ad hoc profiles and
   one with App Store profiles. See
-  [Move credentials into the app library](/build/sign/project-library).
+  [Use the app's signing library](/build/sign/project-library).
 - For Google Play, the service account key stored as a secret, such as
   `PLAY_SERVICE_ACCOUNT`. See [Publish to Google Play](/build/distribute/google-play).
 - For App Store Connect, the app's **App Store** connection.
@@ -89,22 +89,15 @@ oore pipeline plan .oore.yaml
 `plan` prints, for each workflow, the steps, the identities it signs with,
 where it publishes and which credentials the upload uses.
 
-## 3. Set the stores up in the pipeline
+## 3. Connect the stores
 
-The file names where to publish. Some credentials still come from the
-pipeline:
+The file names where to publish. The credentials come from the app:
 
-- **Google Play**: with `service_account` in the file, the upload needs no
-  Google Play settings: it sends the app version's release notes and
-  uploads `mapping.txt`. Turn publishing on in the pipeline's
-  **Google Play** row only when the pipeline's own track and rollout should
-  apply.
-- **App Store Connect**: the upload uses the app's **App Store** connection
-  on its **Stores** tab, and the certificate and profiles come from
-  `coin-app-store`. It needs no App Store settings on the pipeline, and the
-  pipeline's own iOS signing can stay ad hoc for the other workflow. Turn
-  publishing on in the pipeline's **App Store** row only when the pipeline's
-  own TestFlight groups should apply.
+- **Google Play**: `service_account` names the secret with the key. The upload
+  sends the app version's release notes and uploads `mapping.txt`.
+- **App Store Connect**: the upload uses the app's **App Store** connection on
+  its **Stores** tab, and the certificate and profiles come from
+  `coin-app-store`.
 
 ## 4. Choose what starts each workflow
 
@@ -165,8 +158,7 @@ push.
 **The App Store Connect upload fails because App Store Connect is not set up**
 
 Connect the **App Store** on the app's **Stores** tab, and sign the workflow with
-an identity that holds App Store profiles (`signing.ios`), or set the
-pipeline's iOS signing to App Store.
+an identity that holds App Store profiles (`signing.ios`).
 
 ## Next step
 

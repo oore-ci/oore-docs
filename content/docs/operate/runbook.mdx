@@ -109,9 +109,9 @@ expiring**. See [Notifications](/team/notifications).
 | Cause in the log                    | Fix                                                                                |
 | ----------------------------------- | ---------------------------------------------------------------------------------- |
 | No space left on device             | Free space on the runner, or purge its caches                                      |
-| Keychain locked, or no certificate  | Check the pipeline's iOS signing has a valid certificate and password              |
+| Keychain locked, or no certificate  | Check the iOS identity on the app's **Stores** tab. **Replace files** updates it   |
 | Provisioning profile does not fit   | Upload a profile for this bundle ID and certificate                                |
-| Keystore was tampered with          | Re-enter the keystore and key passwords in the pipeline's Android signing          |
+| Keystore was tampered with          | Use **Replace files** on the keystore on the app's **Stores** tab                  |
 | Version solving failed, pod install | Run `flutter pub get` or `pod install --repo-update` locally to see the full error |
 | A package needs a newer Dart SDK    | Pin a newer Flutter for the pipeline                                               |
 | Could not resolve host, timed out   | Re-run; check the runner's network if it keeps happening                           |

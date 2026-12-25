@@ -4,7 +4,7 @@ description: 'Upload every signed iOS build to a TestFlight group, then send a t
 ---
 
 On this page you turn on uploads to App Store Connect, so every build of the
-`iOS` pipeline reaches your testers through TestFlight. Then you send a build
+`Release iOS` pipeline reaches your testers through TestFlight. Then you send a build
 to the App Store.
 
 The runner uploads from your Mac over outbound HTTPS, so this works in Local
@@ -12,7 +12,7 @@ Only. Nothing needs to reach your Mac from the internet.
 
 ## What you need
 
-- The signed `iOS` pipeline from
+- The signed `Release iOS` pipeline from
   [Sign the iOS build for TestFlight](/start/ios/signing).
 - Testers who are users of your App Store Connect team, for an internal
   TestFlight group.
@@ -26,12 +26,18 @@ Only. Nothing needs to reach your Mac from the internet.
 
 ## 2. Turn on uploads
 
-1. In Oore, open the `iOS` pipeline and its **Setup** tab. In the
-   **App Store** row, select **Change**.
-2. Turn on **Publish**.
-3. For **Send to**, choose **TestFlight**.
-4. In **TestFlight groups**, enter `Internal QA`.
-5. Select **Save**.
+1. In the repository, add `publish` to `.oore/release-ios.yaml`:
+
+   ```yaml
+   targets:
+     ios:
+       build: flutter build ipa --release
+       artifacts: [build/ios/ipa/*.ipa]
+       publish:
+         app_store: { destination: testflight, groups: [Internal QA] }
+   ```
+
+2. Commit the file to the branch you build.
 
 Oore answers Apple's export compliance question for you: the app uses no
 non-exempt encryption, which fits an app that uses only encryption built
@@ -76,9 +82,8 @@ Then choose one way:
   tab and promote the TestFlight build into the App Store, with an approval
   if you want one. Nothing is rebuilt. See
   [Promote builds between tracks](/build/distribute/environments).
-- **Upload straight to the App Store.** In the **App Store** row on the
-  pipeline's **Setup** tab, change **Send to** to **App Store** and turn on
-  **Send for review**. The
+- **Upload straight to the App Store.** In the file, change `publish` to
+  `app_store: { destination: app_store, submit_for_review: true }`. The
   next build is attached to the App Store version and submitted.
 
 The release shows **In review** while Apple reviews it. Once the version is
@@ -120,8 +125,6 @@ Your iOS app now reaches testers on every build. From here:
   team installs ad hoc builds on registered iPhones, without TestFlight.
 - [Build on every push](/build/sources/github): turn on External Access, then
   connect GitHub or GitLab.
-- [Move the pipeline into `.oore.yaml`](/build/pipelines/oore-yaml) so it is
-  reviewed with your code.
 - [Let your team sign in](/team/access) from their own devices.
 
 For every App Store Connect setting, see
