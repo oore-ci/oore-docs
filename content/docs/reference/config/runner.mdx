@@ -97,19 +97,22 @@ runner from taking builds.
 The runner keeps one directory per tool and points build steps at it with an
 environment variable:
 
-| Cache                            | Directory         | Variable                 |
-| -------------------------------- | ----------------- | ------------------------ |
-| pub                              | `pub`             | `PUB_CACHE`              |
-| Gradle                           | `gradle`          | `GRADLE_USER_HOME`       |
-| CocoaPods downloads              | `cocoapods`       | `CP_CACHE_DIR`           |
-| CocoaPods spec repos             | `cocoapods-specs` | `CP_HOME_DIR`            |
-| Xcode DerivedData (VM builds)    | `derived-data`    | None. One folder per app |
-| Android SDK packages (VM builds) | `android-sdk`     | None                     |
+| Cache                            | Directory         | Variable           |
+| -------------------------------- | ----------------- | ------------------ |
+| pub                              | `pub`             | `PUB_CACHE`        |
+| Gradle                           | `gradle`          | `GRADLE_USER_HOME` |
+| CocoaPods downloads              | `cocoapods`       | `CP_CACHE_DIR`     |
+| CocoaPods spec repos             | `cocoapods-specs` | `CP_HOME_DIR`      |
+| Xcode DerivedData (VM builds)    | `derived-data`    | None               |
+| Android SDK packages (VM builds) | `android-sdk`     | None               |
 
 - The directories live under
   `~/Library/Caches/build.oore/runner-caches/<runner>/` on macOS and
   `~/.cache/oore/runner-caches/<runner>/` on Linux (or under
   `$XDG_CACHE_HOME`), unless `OORE_RUNNER_CACHE_DIR` moves them.
+- Builds that run on the host share the directories in that folder. The VM
+  builds of each app have their own set under `vm/<app hash>/`, which no other
+  app and no host build uses.
 - A pipeline variable with the same name as a cache variable overrides the
   runner's value.
 - Host builds keep Xcode DerivedData in Xcode's default location. Each app
@@ -128,13 +131,14 @@ After checkout, the build log lists each cache with the hash of its lockfiles:
 | Gradle    | `gradle-wrapper.properties`, `libs.versions.toml`, `settings.gradle` and `settings.gradle.kts` |
 | CocoaPods | `Podfile.lock`                                                                                 |
 
-- **hit**: a successful build with the same lockfiles has run on this runner.
-- **miss**: the lockfiles are new to this runner. The runner records the hash
+- **hit**: a successful build with the same lockfiles has used these caches.
+- **miss**: the lockfiles are new to these caches. The runner records the hash
   when the build succeeds.
 
 ### Size limit
 
-The runner measures its caches after each build. Above the limit, it deletes
+The runner measures its caches after each build. One limit covers the host
+caches and those of every app. Above the limit, it deletes
 the least recently used entries until the total is below 90% of the limit.
 **Purge caches** deletes the caches and the DerivedData folders before the
 runner's next build.
@@ -278,17 +282,17 @@ belongs to that app alone and an edit to the file builds a new image.
    guest, and copies it to `~/oore-workspace` on the guest disk. The
    `vm-start` step records how long this took, usually 10 to 30 seconds, and
    lists the caches it restored:
-   - pub and CocoaPods are shared under `~/oore-cache`, with `PUB_CACHE`,
-     `CP_CACHE_DIR`, and `CP_HOME_DIR` pointing there.
+   - The app's own pub and CocoaPods caches are shared under `~/oore-cache`,
+     with `PUB_CACHE`, `CP_CACHE_DIR`, and `CP_HOME_DIR` pointing there.
    - Gradle runs from `~/.gradle` on the guest disk. Its dependencies,
      transformed artifacts, build cache, and wrapper distributions are copied
      in and back out. Its `gradle.properties` is the runner's, with
      `org.gradle.caching=true` added unless that file sets
      `org.gradle.caching`.
-   - Xcode DerivedData is kept per app and copied to its default folder.
+   - Xcode DerivedData is copied to its default folder.
      The runner keeps the last complete copy while it saves a new one.
    - Android SDK packages that a build installs and the image lacks are saved
-     and copied into later VMs.
+     and copied into the app's later VMs.
 4. Every step runs in the guest through `tart exec`, with the same environment
    and secrets as a host build. Secrets travel over the guest agent's channel
    and are never written to the shared workspace. After each step, the guest

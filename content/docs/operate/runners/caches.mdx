@@ -8,6 +8,11 @@ caches between builds. A second build with the same lockfiles skips the
 dependency downloads. Use this guide to confirm that caching works, to give
 the caches more room or another disk, and to clear them when a cache goes bad.
 
+Builds that run on the host share one set of caches. When builds run in a
+[VM](/operate/runners/vm-isolation), each app has its own set, so one app's
+build can't change what another app's build uses. The first VM build of each
+app downloads its dependencies once.
+
 The cache directories, variables, and limits are listed in
 [Runner settings](/reference/config/runner#dependency-caches).
 
@@ -101,7 +106,8 @@ Raise `OORE_RUNNER_CACHE_MAX_GB` if this happens often.
 
 ### The cache size keeps growing
 
-The runner trims the caches only above the limit. Lower
+Each app that builds in a VM keeps its own copy of its dependencies. The
+runner trims the caches only above the limit. Lower
 `OORE_RUNNER_CACHE_MAX_GB`, or purge the caches. VM builds also keep Xcode
 DerivedData and Android SDK packages in the cache directory. Each app that
 builds in a VM also keeps a warm image. It holds the same caches on the VM disk
