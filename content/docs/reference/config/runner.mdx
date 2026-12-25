@@ -286,9 +286,7 @@ belongs to that app alone and an edit to the file builds a new image.
      with `PUB_CACHE`, `CP_CACHE_DIR`, and `CP_HOME_DIR` pointing there.
    - Gradle runs from `~/.gradle` on the guest disk. Its dependencies,
      transformed artifacts, build cache, and wrapper distributions are copied
-     in and back out. Its `gradle.properties` is the runner's, with
-     `org.gradle.caching=true` added unless that file sets
-     `org.gradle.caching`.
+     in and back out. Its `gradle.properties` is the runner's.
    - Xcode DerivedData is copied to its default folder.
      The runner keeps the last complete copy while it saves a new one.
    - Android SDK packages that a build installs and the image lacks are saved

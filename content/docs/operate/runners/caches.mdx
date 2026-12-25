@@ -90,6 +90,10 @@ org.gradle.caching=false
 You can also set it for every app on a runner, in `~/.gradle/gradle.properties`
 on the runner machine.
 
+If a build fails with `Failed to load cache entry`, a crash or a full disk
+damaged a file of this cache. Run the build again: the runner removes the
+cached code first.
+
 A new build number makes Gradle shrink a release app's code again, because the
 number is part of the app. Debug builds and builds with the same number skip
 that step.
