@@ -48,7 +48,8 @@ A list runs the step once per device, as `UI tests (iOS)` and
 
 `ios` and `android` take the newest the runner has: the newest iOS runtime
 with the newest iPhone it supports, and the newest installed Android system
-image on a `pixel_7` profile. Name them to pin a device:
+image on a `pixel_7` profile. When no Android image is installed, Oore
+installs API 36. Name them to pin a device:
 
 ```yaml
 - name: UI tests on older phones
@@ -64,8 +65,9 @@ devicetypes` and `os` a runtime version such as `18.2` or `18`. For Android,
 
 ## 3. Use other test tools
 
-Plain `flutter test`, `flutter drive` and `patrol test` commands get
-`-d <device>` added. Any other command can read the device from the
+Plain `flutter test`, `flutter drive`, `flutter run` and `patrol test` commands
+get `-d <device>` added, unless they already pick a device. Any other command,
+including one with `&&`, a pipe or several lines, can read the device from the
 environment:
 
 | Variable               | Value                                                      |
@@ -100,6 +102,8 @@ long it took.
   have. A file with `isolation: vm` cannot use `device: android`; iOS
   simulators work in both.
 - Steps run one device at a time; a list runs its devices one after another.
+  A step can list at most 8 devices.
+- A device that does not boot within 10 minutes fails the step.
 - The runner must run as the signed-in macOS user (the default install), since
   simulators need a user session.
 - Oore never accepts Android SDK licenses for you. If installing a system image

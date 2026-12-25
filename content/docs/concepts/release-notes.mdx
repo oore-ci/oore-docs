@@ -8,8 +8,9 @@ Oore keeps two different things apart:
 - **Changes** belong to a build. They are the commits since the previous
   successful build of the same pipeline and branch, listed with their
   authors. Oore makes them for every build, whether you started it, a push
-  or tag started it, a schedule did, or `oore build run`. They show on the
-  build page and, folded away, on the install page. They never go to a store.
+  or tag started it, a schedule did, or `oore build run`. A Tester
+  sees them on the install page when the version has no release notes, and the
+  API returns them as the build's `changelog`. They never go to a store.
 - **Release notes** belong to an app version, such as 2.5.1 from
   `pubspec.yaml`. Every build of that version shares them, so a rebuild or a
   hotfix of 2.5.1 does not need them written again. They are what testers
@@ -18,13 +19,13 @@ Oore keeps two different things apart:
 
 ## Where release notes come from
 
-A version's notes come from one of three places. The page of a
+A version's notes come from one of three places. The page of a build or a
 release shows which, next to **What is new**.
 
 | Source                   | How it starts                                                                                                                                             | Who changes it                                               |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | **Drafted from commits** | The first build of a new version drafts notes from the commit titles since the last version that reached a store. Authors and merge commits are left out. | Oore redrafts them with each build until someone edits them. |
-| **Written in Oore**      | **What is new** on a release, the notes field of **Run build**, `oore notes set`, or `oore build run --notes`.                                            | Anyone who can upload builds to the project.                 |
+| **Written in Oore**      | **What is new** on a build or a release, the notes field of **Run build**, `oore notes set`, or `oore build run --notes`.                                 | Anyone who can upload builds to the project.                 |
 | **From the repository**  | A `release_notes` entry in `.oore.yaml` that names a changelog file or a directory of `<locale>.txt` files.                                               | Change the file and build again.                             |
 
 Notes from the repository win: when a build finds notes for its version in the
@@ -82,8 +83,8 @@ repository keeps sending those files to Play.
 
 ## Edit notes
 
-1. Open a release of the version. Under **What is new**, select **Edit**, or
-   **Write notes** when there are none.
+1. Open a build or a release of the version. Under **What is new**, select
+   **Edit**, or **Write notes** when there are none.
 2. Write the notes in **English**. **Draft** fills them in from the commits
    since the last version.
 3. For more languages, list them in **Other languages**, such as

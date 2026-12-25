@@ -16,20 +16,20 @@ sign-in, repository trust and secrets.
 
 ## Choose the two levels of access
 
-| Level    | Available roles                    | What it controls                                                      |
-| -------- | ---------------------------------- | --------------------------------------------------------------------- |
-| Instance | Owner, Admin, Developer, QA Viewer | Instance-wide settings and the maximum access a person may receive    |
-| App      | Maintainer, Developer, Viewer      | Pipelines, builds, artifacts, settings, and membership within one app |
+| Level    | Available roles                 | What it controls                                                      |
+| -------- | ------------------------------- | --------------------------------------------------------------------- |
+| Instance | Owner, Admin, Developer, Tester | Instance-wide settings and the maximum access a person may receive    |
+| App      | Maintainer, Developer, Viewer   | Pipelines, builds, artifacts, settings, and membership within one app |
 
 Owner and Admin have implicit Maintainer-equivalent access to every app. Do not add them as explicit app members.
 
-Developer and QA Viewer need explicit membership. A QA Viewer is always limited to Viewer app access, even if a higher app role is requested.
+Developer and Tester need explicit membership. A Tester is always limited to Viewer app access, even if a higher app role is requested. The API and the CLI call the Tester role `qa_viewer`.
 
 ## 1. Change an instance role
 
 1. Open **Settings > Users**.
 2. Open the menu at the end of the user's row.
-3. Select **Make Admin**, **Make Developer**, or **Make QA viewer**.
+3. Select **Make Admin**, **Make Developer**, or **Make Tester**. Oore asks you to confirm **Make Admin**.
 
 Only the Owner can promote someone to Admin or change an existing Admin. You cannot change the Owner role or your own role from this menu.
 
@@ -39,8 +39,8 @@ Only the Owner can promote someone to Admin or change an existing Admin. You can
 2. In the **Access** section, select **Add person**.
 3. Under **People**, tick everyone to add.
 4. In **As**, choose their role:
-   - **Maintainer** manages the app's settings and members as well as its build work.
-   - **Developer** manages pipelines, triggers or cancels builds, and reads or writes artifacts, but cannot manage app settings or membership.
+   - **Maintainer** manages the app's settings and members, approves builds, and promotes, approves and raises releases, as well as all the build work.
+   - **Developer** manages pipelines with their secrets and signing, triggers or cancels builds, reads or writes artifacts, and can pause, halt or retry a release, but cannot manage app settings or membership.
    - **Viewer** reads the app, builds, logs, and artifacts.
 5. Select **Add**.
 
@@ -49,6 +49,8 @@ To add one person to several apps, open them in **Settings > Users**, select **A
 Owners and Admins are not listed because they already see every app, and neither are disabled users.
 
 To change an existing membership, open the person's menu in **Access** and choose another role, such as **Make developer**. To remove it, select **Remove** and confirm.
+
+A person's page in **Settings > Users** lists the apps they are in, with their role in each, and their latest actions under **Lately**. **Audit log** opens [everything they did](/team/audit-log).
 
 ## Verify the result
 
@@ -64,9 +66,13 @@ The backend remains authoritative. A nonmember receives a privacy-preserving not
 
 Only the Owner can promote a user to Admin or modify an existing Admin. Sign in as the Owner and repeat the change.
 
-### A QA Viewer cannot receive Developer or Maintainer access
+### A Tester cannot receive Developer or Maintainer access
 
-QA Viewer is intentionally capped at Viewer for every app. Change the person's instance role first if they need broader app access.
+Tester is intentionally capped at Viewer for every app. Change the person's instance role first if they need broader app access.
+
+### The last maintainer cannot be changed or removed
+
+Oore keeps an app's only Maintainer in place. Make another member Maintainer first.
 
 ### The user does not appear under **People**
 

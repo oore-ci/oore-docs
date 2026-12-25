@@ -6,7 +6,7 @@ description: 'Remove owned Oore components while preserving data, or explicitly 
 Use `oore uninstall` to review and remove this installation.
 
 ```text
-oore uninstall [--purge | --legacy-v0-1-41] [--ignore-invalid-manifest] [--yes]
+oore uninstall [--purge | --legacy-v0-1-41] [--ignore-invalid-manifest] [--yes] [--json]
 ```
 
 The command always prints its removal plan first.
@@ -149,6 +149,8 @@ sudo -v
 oore uninstall --yes
 ```
 
+On Linux, `oore uninstall` refuses while the `oore-runner.service` unit runs this CLI. Run `oore runner uninstall-service` first.
+
 The command also refuses an active update or another lifecycle operation.
 
 ## Options
@@ -159,6 +161,7 @@ The command also refuses an active update or another lifecycle operation.
 | `--legacy-v0-1-41`          | Remove an exact v0.1.41 service installation while preserving data.    |
 | `--ignore-invalid-manifest` | Remove owned components and services when the manifest cannot be read. |
 | `--yes`                     | Apply the displayed plan without an interactive confirmation prompt.   |
+| `--json`                    | Print the result as JSON. The plan and progress go to standard error.  |
 | `--help`                    | Print command help.                                                    |
 
 ## Recover a missing CLI

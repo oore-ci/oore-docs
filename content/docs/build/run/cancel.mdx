@@ -19,7 +19,9 @@ stop.
 
 ## 2. Confirm cancellation
 
-Select **Cancel**. In the confirmation dialog, select **Cancel build**.
+Select **Cancel**. For a build that waits for approval, select **Cancel build**
+in the page's menu instead. In the confirmation dialog, select **Cancel
+build**.
 
 Oore marks the build `canceled` immediately. A Direct macOS runner that already
 claimed the job observes that state and stops its work. Already-recorded logs
@@ -28,7 +30,7 @@ artifact may be unavailable.
 
 ## Verify the result
 
-The build detail shows `canceled`, and the cancel action is no longer
+The build page shows **Canceled**, and the cancel action is no longer
 available.
 
 ## Troubleshooting

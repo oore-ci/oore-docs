@@ -17,7 +17,7 @@ alpha product maturity or promise a release cadence or uptime SLA.
 
 ## What you need
 
-- A supported Mac for the guided v0.1.42 installation.
+- A supported Mac for the guided installation.
 - A verified backup before changing an existing installation's channel.
 - Acceptance of pre-release behavior before choosing `beta` or `alpha`.
 
@@ -41,15 +41,17 @@ Replace `beta` with `alpha` only when you accept the earlier stream.
 
 The download script installs only the CLI. The second command installs the selected device profile and continues to setup.
 
-Guided installation of device roles supports macOS only. On Linux the download script installs the CLI only, from the static `oore-cli_<version>_linux_<arch>.tar.gz` archives. A Linux Web node uses the published web archive and a systemd unit; see [Run a Web node on Linux](/operate/deploy/linux-web-node).
+Guided installation of device roles supports macOS only. On Linux the download script installs the CLI only, from the static `oore-cli_<version>_linux_<arch>.tar.gz` archives. The CLI includes the [Linux runner](/operate/runners/linux) for Android builds. A Linux Web node uses the published web archive and a systemd unit; see [Run a Web node on Linux](/operate/deploy/linux-web-node).
 
 ## Change the update stream
 
 Check the target channel without installing:
 
 ```bash
-oore update --check --channel alpha
+oore update --check --channel alpha --switch-channel
 ```
+
+Without `--switch-channel`, the check prints the latest version on that channel, then stops with an error because the installation follows another channel.
 
 For a Ready Complete or Control plane installation, switch the release stream in place:
 
@@ -58,6 +60,8 @@ oore update --channel alpha --switch-channel
 ```
 
 Oore installs the signed release from the new channel the same way as any other update. It drains active work, creates a backup, restarts managed services, and verifies the result. It then records the new channel, so later `oore update` runs follow it.
+
+On a CLI only installation, and on Linux, the same command updates only the CLI. After a CLI update on a Linux runner, restart its service.
 
 On a separate Web node, switch to the same channel as the control plane:
 
@@ -72,6 +76,8 @@ From the web UI, **Update Oore** moves the frontend to the backend's channel, so
 A switch never downgrades. When the newest release on the target channel is older than the installed version, for example moving from `v0.1.48-alpha.3` back to stable `v0.1.47`, the update stops. Wait for a newer release on the target channel, or use the preserve-data procedure below.
 
 ### Move to an older release
+
+An older release cannot open a database that a newer release has already changed. `oored` then stops at start with `migration <number> was previously applied but is missing in the resolved migrations`. To go back in that case, you need a backup that the older release created. See [Restore a backup](/operate/maintain/backups/restore).
 
 Create and verify a backup first. Then remove the current components before you replace the bootstrap CLI:
 
@@ -101,18 +107,51 @@ autotag created.
 
 The workspace version in `Cargo.toml` is the release base. Autotag never increments this version.
 
-Autotag creates no tag until the workspace version is newer than the latest stable release. A release branch push that creates no tag fails the autotag run and says why in its summary.
+Autotag creates no tag until the workspace version is newer than the latest stable release. A push that fails this check fails the autotag run, and its summary says why. When the pushed commit already has a tag for that channel, autotag starts the release of that tag again.
 
 For `alpha` and `beta`, autotag increments only the pre-release number for that workspace version.
 
 Before stable promotion, update one profile-managed installation from the previous pre-release with `oore update` and verify its services and data.
 
-`master` does not create release tags. Direct tag pushes do not start a release.
-For a manual release, dispatch the trusted workflow from `master`:
+### Release train
+
+The **Release train** workflow moves code onto the release branches:
+
+- Every day at 21:30 UTC it ships `master` to `alpha`. When `alpha` already has the same content, it does nothing. When stable already shipped the workspace version, it first merges a pull request that raises the patch version on `master`.
+- When you start it by hand with the `stable` channel, it promotes a published alpha to `stable`. It takes the newest published alpha unless you name another one.
+
+Each move is a pull request. The train merges it after **Required validation** passes, and autotag then creates the tag.
 
 ```bash
-gh workflow run release.yml --ref master --field tag=v0.1.42
+gh workflow run release-train.yml --ref master --field channel=stable
 ```
+
+Add `--field tag=vX.Y.Z-alpha.N` to promote a specific alpha, or `--field dry-run=true` to see the next move without making it. The train does not handle `beta`. Merge to the `beta` branch for a beta release.
+
+### Web app, docs, and website
+
+These live in their own repositories. Each Oore release builds the exact commits that core pins:
+
+| Part    | Repository                                              | Pin in core            |
+| ------- | ------------------------------------------------------- | ---------------------- |
+| Web app | [oore-web](https://github.com/oore-ci/oore-web)         | `tools/web.commit`     |
+| Docs    | [oore-docs](https://github.com/oore-ci/oore-docs)       | `tools/docs.commit`    |
+| Website | [oore-website](https://github.com/oore-ci/oore-website) | `tools/website.commit` |
+
+A change merged in one of these repositories ships only after its pin in core moves. Twice an hour, **Sync Oore Web** and **Sync Oore Docs** look for a newer `main` commit that passed its own validation. They keep one pull request per repository that moves the pin. Review and merge it. No workflow moves the website pin, so change that file in a pull request.
+
+The web app and docs are built from the pins in the release tag. The production website is built from the pin in the newest published stable release, so an alpha or beta release does not change it.
+
+### Start a release by hand
+
+`master` does not create release tags. Direct tag pushes do not start a release.
+To run the release of an existing tag again, dispatch the trusted workflow from `master`:
+
+```bash
+gh workflow run release.yml --ref master --field tag=vX.Y.Z-alpha.N
+```
+
+The workflow refuses a tag that is older than the newest published release in its channel.
 
 Merge workflow changes to `master` before a release branch creates its tag.
 The `master` workflow must understand the tag's release format.
@@ -174,7 +213,7 @@ install -m 0644 \
   tools/release-signing-key.pub
 gh secret set OORE_RELEASE_SIGNING_KEY \
   --env release-signing \
-  --repo oore-ci/oore.build \
+  --repo oore-ci/oore \
   < "$oore_signing_dir/oore-release-signing-key"
 ```
 
@@ -182,7 +221,7 @@ Enable [Immutable Releases](https://docs.github.com/en/code-security/how-tos/sec
 
 Create the protected `release-publication` environment. Allow only the protected `master` branch, with no required reviewers, as for `release-signing`.
 
-Create a fine-grained token for only `oore-ci/oore.build`.
+Create a fine-grained token for only `oore-ci/oore`.
 
 Grant `Administration: read`, `Contents: write`, and `Workflows: write` repository permissions.
 
@@ -193,6 +232,8 @@ The publisher uses this token only for the policy check and GitHub release publi
 It checks the policy before any release mutation and again before draft publication.
 
 After publication, it also requires the exact release to report `immutable: true` before index generation.
+
+Create the protected `release-train` environment for the release train and the two sync workflows. Allow only the `master` branch. Add the variable `RELEASE_BOT_CLIENT_ID` and the secret `RELEASE_BOT_PRIVATE_KEY` of a GitHub App that can write contents, pull requests, and workflow files. The default workflow token does not work here, because its merges do not start autotag.
 
 Commit only `tools/release-signing-key.pub`. Merge the public key and signing workflows to `master` before the release tag.
 
@@ -206,7 +247,7 @@ The trusted signer workflow comes from the same `master` commit as `release.yml`
 
 The signer rejects calls that do not come from `release.yml` on `master`.
 
-The release workflow passes unsigned artifacts to the signer. The publish jobs receive only signed artifacts.
+The signer receives only the release checksums and the release index, not the archives. Before publication, the publisher verifies every archive against the signed checksums, and stops if a file is missing, changed, or not listed.
 
 The workflow resolves the tag to one commit before any build. Each checkout and artifact uses that exact commit.
 
@@ -247,10 +288,10 @@ For a local `vX.Y.Z-dev` package, set both acceptance flags:
 ```bash
 OORE_ALLOW_UNSIGNED_LOCAL_RELEASE=true \
 OORE_ALLOW_DEV_RELEASE_TAG_FOR_LOCAL_ACCEPTANCE=true \
-bash tools/package-release-assets.sh v0.1.42-dev ...
+bash tools/package-release-assets.sh vX.Y.Z-dev ...
 ```
 
-`tools/validate-release-tag.sh` rejects `-dev` in GitHub Actions, even with both flags.
+`X.Y.Z` must be the workspace version in `Cargo.toml`. `tools/validate-release-tag.sh` rejects `-dev` in GitHub Actions, even with both flags.
 
 ## Verify the result
 

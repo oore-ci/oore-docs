@@ -22,16 +22,18 @@ on **Every app**. Everyone who opens the app sees the reason under its name,
 and while the freeze holds:
 
 - builds still run and testers can still install them;
-- the runner skips store uploads and says so in the build log;
-- promotions, approvals and **Raise**, **Resume**, **Release to
-  everyone**, **Release now** and **Resubmit for review** are refused with
-  the reason;
+- the runner skips store uploads and says so in the build log. After the
+  freeze is lifted, [retry the upload](/build/run/retry-step);
+- promotions, approvals and **Raise to**, **Resume**, **Release now** and
+  **Resubmit same build** are refused with the reason;
 - scheduled rollout steps wait, and continue after the freeze is lifted;
 - **Pause** and **Halt** still work, so a bad release can always be
   stopped.
 
-Choose **Lift freeze** to end it. The API is `PUT /v1/release-freezes` and
-`DELETE /v1/release-freezes/{freeze_id}`.
+Choose **Lift freeze** in the app's menu to end it. An instance admin or owner
+lifts a freeze of every app. From a terminal, use `oore release freeze set`,
+`list` and `clear`; see [`oore release`](/reference/cli/oore-release). The API
+is `PUT /v1/release-freezes` and `DELETE /v1/release-freezes/{freeze_id}`.
 
 ## Ship a hotfix
 
@@ -44,12 +46,12 @@ higher version code and the same publish settings.
 
 A halted release stops reaching new users, but a store cannot take an
 update back off a phone: the people who already have the version keep it.
-The release's **Rollout** says how far it got. The ways back:
+The release's page says how far it got. The ways back:
 
 - **Resume** on the release, when the problem turned out to be elsewhere.
 - [Ship a hotfix](#ship-a-hotfix) with the fix.
 - Build the previous version again: open the build of the version that was
-  out before and select **Run again**. It gets a new, higher version code,
+  out before and select **Re-run**. It gets a new, higher version code,
   so the store takes it as an update.
 
 ## Record a build you uploaded yourself

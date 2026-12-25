@@ -13,7 +13,7 @@ own.
 
 ## Create a token
 
-You need the Owner, Admin or Developer role. QA Viewers cannot create tokens.
+You need the Owner, Admin or Developer role. Testers cannot create tokens.
 
 1. Open **Settings > API tokens** and select **Create token**.
 2. Enter a **Name** that says where the token runs, such as `release-bot` or
@@ -22,14 +22,16 @@ You need the Owner, Admin or Developer role. QA Viewers cannot create tokens.
    give a token a higher role than your own.
 4. Choose when it **Expires**. 90 days is suggested. No expiry has to be
    chosen on purpose, and a token that never expires is easy to forget.
-5. Under **Can**, tick what the token may do, and under **Only these apps**
-   the apps it is limited to.
+5. Under **Can**, tick [what the token may do](#what-a-token-may-do), and
+   under **Only these apps** the apps it is limited to.
 6. Select **Create** and copy the token, then select **Done**. Oore shows it
    once and keeps only a hash, so a lost token cannot be shown again: create
    a new one.
 
 From a terminal, `oore token create --name release-bot --role developer`
-does the same and prints the token once.
+does the same and prints the token once. An Owner or Admin creates tokens with
+`--role admin`, or makes a service account: their own `developer` token opens
+no apps, because app roles are for people added to an app.
 
 ## Sign in from another device
 
@@ -43,7 +45,8 @@ to **/device** in the web app, and waits.
    signing in. Approve only a code you started yourself: the device gets a
    token that acts as you.
 3. Choose what it can do, its apps and when it expires (90 days unless you
-   pick another), then select **Approve**, or **Deny**.
+   pick another, and a year at most), then select **Approve**, or **Deny** in
+   the page's menu.
 
 The CLI receives an API token named after the device, such as
 `oore CLI on build-box`, with your role at most and the abilities you chose.
@@ -58,26 +61,30 @@ A token acts as the person who created it, limited by the role you chose.
 What it may do is the lower of the two: if your own role later drops, the
 token's drops with it, and a token never does more than you could.
 
-| Role      | Typical use                                                                                     |
-| --------- | ----------------------------------------------------------------------------------------------- |
-| QA Viewer | Read builds and fetch install links on the apps it can see, for a tester bot or a dashboard     |
-| Developer | Run, cancel and re-run builds, read logs and change pipelines on its apps. Right for most tools |
-| Admin     | Also manage users, settings, integrations and runners                                           |
-| Owner     | Everything. Rarely right for a tool                                                             |
+| Role                 | Typical use                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Tester (`qa_viewer`) | Read builds and fetch install links on the apps it can see, for a tester bot or a dashboard                              |
+| Developer            | Run, cancel and re-run builds, read logs, change pipelines, and pause or halt releases on its apps. Right for most tools |
+| Admin                | Also manage store releases, users, settings, integrations and runners                                                    |
+| Owner                | Everything. Rarely right for a tool                                                                                      |
 
 Role details, per app, are on [Roles and permissions](/reference/roles).
 
-Newer instances narrow a token further, with a list of apps and a set of
-abilities:
+A Developer token has at most the Developer role in an app, even when you are
+its Maintainer. Approving, raising, resuming and completing releases takes an
+Admin token. So does promoting a build, unless its track requires approval.
 
-| Ability           | Allows                                                                            |
-| ----------------- | --------------------------------------------------------------------------------- |
-| `read`            | Reading anything the token can see. Always included                               |
-| `read_admin`      | Read people, settings, API tokens, names of secrets and the audit log over MCP    |
-| `build`           | Start, cancel, re-run and retry builds, set release notes, send builds to testers |
-| `release_operate` | Pause and halt a store rollout                                                    |
-| `release_manage`  | Raise, resume, complete, approve and promote releases, and approve waiting builds |
-| `manage`          | Change pipelines, secrets, signing, members, settings and API tokens              |
+A list of apps and a set of abilities narrow a token further. The API names are
+on the left, the names under **Can** in the middle:
+
+| Ability           | Under **Can**               | Allows                                                                                                         |
+| ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `read`            | **Read**                    | Reading anything the token can see. Always included                                                            |
+| `read_admin`      | **Read admin data**         | Read people, settings, API tokens, names of secrets and the audit log over MCP                                 |
+| `build`           | **Build**                   | Start, cancel, re-run and retry builds, set release notes, send builds to testers                              |
+| `release_operate` | **Pause and halt releases** | Pause and halt a store rollout, retry a failed release, and ask to promote into a track that requires approval |
+| `release_manage`  | **Manage releases**         | Raise, resume, complete, approve and promote releases, and approve waiting builds                              |
+| `manage`          | **Manage settings**         | Change pipelines, secrets, signing, members, settings and API tokens                                           |
 
 A token created without a choice gets `read` and `build`. Tick the release
 abilities only for a tool you trust to ship to users. With an app list, the
@@ -86,9 +93,9 @@ instance audit log. An empty list means every app its creator can reach.
 
 What a token may do is the least of its creator's own rights, its role, its
 abilities and its app list. A token created with another token can only
-narrow it. Tokens made before abilities existed keep what their role implied:
+narrow it, and expires no later than it. Tokens made before abilities existed keep what their role implied:
 Owners and Admins all abilities, Developers `read`, `build`,
-`release_operate` and `manage`, QA Viewers `read`.
+`release_operate` and `manage`, Testers `read`.
 
 ## Tokens for CI jobs and agents: service accounts
 
@@ -96,11 +103,11 @@ A token you make acts as you. If you leave or lose access, every job that uses i
 
 A service account has a name, a role and app access like a person, but it cannot sign in and has no email or password.
 
-1. In **Settings > Users**, select **Add service account**. Give it a name, such as `deploy-bot`, and a role. Owners and admins can do this; only the owner can make an admin.
+1. In **Settings > Users**, open the page's menu and select **Add service account**. Give it a name, such as `deploy-bot`, and a role. Owners and admins can do this; only the owner can make an admin.
 2. Add it to the apps it works on: on each app's **Settings** tab, select **Add person** under **Access**.
 3. In **Settings > API tokens**, select **Create token** and pick the account under **Acts as**.
 
-The token acts as the service account. It can do no more than the account's role and apps, its own abilities and apps, and your own rights. The audit log names the account, with a robot icon, rather than a person.
+The token acts as the service account. It can do no more than the account's role and apps, its own abilities and apps, and your own rights. The audit log names the account rather than a person.
 
 **Disable** a service account to stop all its tokens at once. Disabling revokes them, so make new tokens if you enable it again.
 
@@ -115,22 +122,24 @@ not ship one on its own.
 In the create dialog, or when you approve a sign-in from another device, turn
 on the ability under **Asks first**. From
 a terminal, add `--ask-first`, such as
-`oore token create --name release-agent --ask-first release_manage`. The
-API field is `approval_abilities`. Any ability but `read` can ask first;
-reading never waits.
+`oore token create --name release-agent --ask-first release-manage`. The
+API field is `approval_abilities`. Any ability but `read` and `read_admin`
+can ask first; reading never waits.
 
 A call that needs a gated ability does not run. It answers `202` with an
 approval request: its `id`, what was asked, which token asked, and a `url`
 to the page where a person decides. Oore sends the **Agent waiting for
 approval** notification to your channels, and the request shows under
-**Needs you** in the **Inbox**.
+**Needs attention** on **Home**.
 
 - **Approvals**, in the sidebar, lists waiting requests first. A person who could
   make the call themselves approves or denies it. On approval the call runs
-  once, as the token, and the answer is kept on the request.
-- Poll `GET /v1/approval-requests/{id}`: `pending`, then `approved` with the
-  call's answer in `result`, or `denied`, `failed` (the token was revoked
-  before approval) or `expired`. Requests expire after 24 hours.
+  once, as the token and with no more rights than the person who approved it,
+  and the answer is kept on the request.
+- Poll `GET /v1/approval-requests/{id}`: `pending`, `running` for a moment,
+  then `approved` with the call's answer in `result`, or `denied`, `failed`
+  (the call could not run, for example because the token was revoked) or
+  `expired`. Requests expire after 24 hours.
 - The CLI prints `Waiting for approval: <url>` and exits `2`. Add `--wait` to
   `oore build run` or a release command to wait for the answer instead.
 - MCP tools answer "Waiting for a person to approve" with the request's id;
@@ -141,14 +150,13 @@ requests, and the audit log records who asked and who decided.
 
 ## See what a token did
 
-**Settings > API tokens** lists every token with its prefix, role, creator,
-expiry and when it was last used. Owners and Admins see everyone's tokens;
+**Settings > API tokens** lists every token with its prefix, role, who it acts
+as, what it can do, its apps, its status and when it was last used. Owners and Admins see everyone's tokens;
 others see their own.
 
 **Settings > Audit log** records each action against the
-person who created the token, and newer instances add the token's name, so
-an entry reads "via token release-bot". Builds a token started show it the
-same way, and the API returns `token_id` and `token_name` on audit entries and
+person or service account the token acts as, and shows the token's name on the
+entry. The API returns `token_id` and `token_name` on audit entries and
 `trigger_token_id` and `trigger_token_name` on builds. Filter the audit log by
 `token_id` to see everything one token did.
 
@@ -156,8 +164,8 @@ same way, and the API returns `token_id` and `token_name` on audit entries and
 
 Open **Settings > API tokens**, open the token's menu and select
 **Revoke**. The token stops working at once. Expired and revoked tokens
-stay in the list, under **Ended**, so the record of what they did keeps its
-name.
+stay at the end of the list, marked **Expired** or **Revoked**, so the record of
+what they did keeps its name.
 
 Revoke a token as soon as you think it leaked, then create a new one.
 

@@ -12,16 +12,22 @@ requests.
 
 - App access that allows artifact downloads.
 - A current-runner IPA exported as `ad-hoc` or `release-testing`.
-- Complete bundle identifier, app name, version, and build-number metadata.
+- Complete bundle identifier, app name, version, and build-number metadata, and
+  a provisioning profile for that bundle identifier.
 - The iPhone's UDID included in the provisioning profile used by this build.
-- An HTTPS Artifact delivery URL or External Access public URL.
+- An HTTPS address that the iPhone can reach: the **Downloads URL**, or the
+  **Public URL** when no Downloads URL is set. Both are under **Settings >
+  General**, in **External access**.
 - A browser on the iPhone. Safari, Chrome, Firefox and Edge all work.
 
 ## 1. Open the build on the iPhone
 
 1. On the registered iPhone, sign in to Oore and open the completed build.
-2. To move from a computer to the iPhone, copy the build page's address, or
-   choose **Copy link** in the build's menu, and open it on the iPhone.
+2. To move from a computer to the iPhone, scan the QR code. For the Tester
+   role, the build page shows it under **Open on your phone**. For everyone
+   else, **Show code** next to the IPA under **Ready to install** opens it.
+   You can also send the build page's address, for example with **Copy link**
+   in the build's menu.
 
 The build page requires Oore sign-in and app access. Selecting **Install**
 on it creates the bearer capability for the manifest and IPA. The capability
@@ -30,7 +36,9 @@ forward its resulting delivery URL outside the intended test group.
 
 ## 2. Install on the iPhone
 
-1. Under **Files**, select **Install** for the IPA.
+1. Select **Install** at the top of the build page, or next to **iPhone**
+   under **Ready to install**. For the Tester role, **Install** is next to
+   **iOS app** in the **Install** section.
 2. Confirm the iOS installation prompt.
 3. Wait for the app icon to finish installing.
 4. Enable Developer Mode if iOS asks, then open the app.
@@ -50,11 +58,14 @@ Browsers embedded in other apps, such as Gmail or Facebook, can drop the
 `itms-services` link that starts the install. Open the build's address in
 Safari or Chrome on the same iPhone.
 
-**The IPA shows Download instead of Install**
+**The IPA has no Install button**
 
-Rebuild it with the current runner after confirming the `ad-hoc` or
-`release-testing` export method and complete app metadata. Older IPAs remain
-downloadable but cannot supply the required manifest.
+A tester sees **Not signed for phones** next to such an IPA. Other people see
+it on the **Artifacts** tab only, where they can download it. The IPA was
+exported for the App Store, its profiles do not cover the app's bundle
+identifier, or an older runner built it without the app metadata. Set
+**Distribution** to **Ad hoc** and run a new build. App Store builds install
+through TestFlight.
 
 **iOS says the app cannot be installed**
 
@@ -66,10 +77,16 @@ build does not update the already-built IPA.
 
 Enable Developer Mode on the device, then try again.
 
+**Install says that it needs an HTTPS public URL**
+
+iOS installs only over HTTPS. Set an HTTPS **Public URL** or **Downloads URL**
+under **Settings > General**. If a Downloads URL is set, it is the one that
+must use HTTPS.
+
 **The install session expired**
 
-Return to the available artifact and create a fresh install session. If the
-artifact has expired, run a new build.
+Open the build page and select **Install** again. If the artifact has expired,
+run a new build.
 
 ## Next step
 

@@ -6,6 +6,7 @@
     "access",
     "notifications",
     "your-notifications",
-    "api-tokens"
+    "api-tokens",
+    "audit-log"
   ]
 }

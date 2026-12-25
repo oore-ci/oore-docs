@@ -32,13 +32,15 @@ daemon.
 
 Store the whole JSON key file as a secret named `PLAY_SERVICE_ACCOUNT`. When
 all your apps are in one Play Console developer account, store it once as an
-instance secret: open **Settings > Secrets and keys** and, under
+instance secret: open **Settings > Secrets and credentials** and, under
 **Store keys**, select **Add key** and choose **Google Play** for **Store**.
 An app or pipeline secret with the same name overrides it.
 
-Then connect the app: on the app's **Settings** tab, select **Connect** in
-the **Google Play** row, choose the secret for **Service account secret**,
-enter the application ID in **Package**, and select **Save**. Oore checks the
+Then connect the app: on the app's **Stores** tab, select **Connect** in
+the **Google Play** row. For **Service account**, choose the secret, or **A new
+.json file** to add the key here. Enter the application ID in **Package**, and
+select **Save**. The **Stores** tab needs app maintainer, instance admin or
+instance owner access. Oore checks the
 key with Google Play; see [step 3](#3-test-the-credentials).
 
 From the API, any scope works. An app secret is shared by all of the
@@ -97,10 +99,11 @@ the named secret exists in a scope this pipeline can see.
 | Field                    | Default | Meaning                                                                                                                                                                     |
 | ------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enabled`                | `false` | Upload after each successful build of this pipeline.                                                                                                                        |
-| `service_account_secret` |         | Name of the secret holding the service account JSON key.                                                                                                                    |
+| `service_account_secret` |         | Name of the secret holding the service account JSON key. Send it empty to use the app's Google Play connection.                                                             |
 | `track`                  |         | `internal`, `closed`, `open`, `production`, or the name of a custom closed track. `closed` is Play's `alpha` and `open` is `beta`.                                          |
-| `package_name`           | AAB     | Expected application id. When set, a bundle for a different package fails the upload.                                                                                       |
+| `package_name`           | AAB     | Expected application id. Without it, the package of the app's Google Play connection applies. When set, a bundle for a different package fails the upload.                  |
 | `rollout_percent`        | `100`   | Initial staged rollout. Below 100 creates an in-progress release for that share of users. The internal track does not support staged rollouts.                              |
+| `rollout_policy`         |         | `steps`, `interval_hours`, `crash_rate_threshold` and `approval` of the rollout Oore runs. Without it, the steps are 1, 5, 20, 50 and 100% every 24 hours, with no halt.    |
 | `draft`                  | `false` | Create a draft release instead of rolling out.                                                                                                                              |
 | `release_notes`          | `none`  | `changelog` (the app version's release notes) or `repo_files`. `none` behaves like `changelog`: a version without notes sends none.                                         |
 | `release_notes_locale`   | `en-US` | Language the version's release notes are sent under.                                                                                                                        |
@@ -121,7 +124,7 @@ edit for the app and discards it, which needs the same Play Console access as
 an upload and changes nothing. When Google refuses, the app's **Google Play**
 row turns red with Google's reason, such as a rejected key or a service
 account that is not invited for the app. After fixing the cause, select
-**Check again** in the row's menu.
+**Check now** in the row's menu.
 
 From the API, use the
 [Test Google Play connection](/openapi/operations/test_project_google_play_connection)
@@ -278,26 +281,25 @@ Fix the cause, such as a missing Play Console permission, then
 [retry the upload](/build/run/retry-step). The stored bundle is uploaded
 again without rebuilding.
 
-**The release is Blocked with "send it for review in Play Console"**
+**The release is Blocked with "Send it for review in Play Console"**
 
 Google holds some changes until you send them for review yourself, and the
 commit only succeeds with that hold. Open **Publishing overview** in Play
-Console and select **Send changes for review**, then choose **Mark sent for
-review** in the release's menu. When Google rejects it, choose **Mark
-rejected**.
+Console and select **Send changes for review**, then choose **Mark as sent** on
+the release. When Google rejects it, choose **Mark rejected**.
 
-**A rollout shows "No schedule"**
+**A release shows no Schedule while it rolls out**
 
 The release was made in Play Console, not by Oore, so Oore does not raise it.
+The same is true after someone chose **Stop scheduled steps**.
 Raise it in Play Console, or choose **Manage rollout with Oore** in the
-release's menu to attach the pipeline's rollout schedule. **Stop scheduled
-steps** detaches it again.
+release's menu to attach the pipeline's rollout schedule.
 
 **The app's Google Play row is red**
 
 The row gives Google's reason. Invite the service account for this app in
 Play Console, wait a few minutes for Google to process the invitation, and
-select **Check again**.
+choose **Check now** in its menu.
 
 ## Limits
 

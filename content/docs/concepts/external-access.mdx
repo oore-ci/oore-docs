@@ -24,7 +24,8 @@ What does change:
   the passwordless loopback login. After an instance uses External Access, a
   request that reaches loopback gets no bypass. Host-authorized
   `oore recovery` is a separate break-glass path.
-- Turning External Access on or off revokes every current session.
+- Turning External Access on or off, or changing between OIDC and Trusted
+  Proxy, revokes every current session.
 
 Oore does not set up the path to it. DNS, the TLS certificate, the reverse
 proxy, a VPN, a tunnel, a mesh, and the firewall are yours to run and protect.
@@ -58,7 +59,8 @@ or proxy only says who someone is. Provider groups and proxy groups do not
 become Oore roles, and a person whose email Oore does not know is rejected
 even after a successful provider sign-in. That is why the next step after
 turning External Access on is to [invite your team](/team/invite) by the exact
-email the provider returns.
+email the provider returns. With OIDC, the provider must also report that email
+as verified the first time the person signs in.
 
 ## The hosted UI needs the same path
 

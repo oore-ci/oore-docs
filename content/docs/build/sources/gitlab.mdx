@@ -21,8 +21,8 @@ GitLab can reach Oore.
 Open **Settings > Sources** and select **Connect source**. For **Kind**,
 choose **GitLab**.
 
-**Host** starts as GitLab.com. For a self-managed host, enter only its HTTPS
-origin, such as `https://gitlab.example.com`. Do not append `/api/v4` or a group path.
+**Host** starts as `https://gitlab.com`. For a self-managed host, enter only
+its HTTPS origin, such as `https://gitlab.example.com`. Do not append `/api/v4` or a group path.
 
 ## 2. Use a personal access token
 
@@ -69,6 +69,18 @@ only `read_api` and `read_repository`, then enter **Application ID** and
 **Secret**. Select **Connect**, then **Authorize GitLab** on the saved
 source's page.
 
+The repository menu offers **New webhook secret** only for a source that signs
+in with an access token. For an OAuth source, create the secret from the
+command line. Take the repository's `id` from the first command:
+
+```bash
+oore api GET /v1/integration-repositories
+oore api POST /v1/integration-repositories/<repository-id>/gitlab-webhook-secret
+```
+
+The answer holds `webhook_secret`, shown once. The webhook URL is your Oore
+address followed by `/v1/webhooks/gitlab`.
+
 ## Verify the result
 
 The GitLab source's page lists the expected repository after **Sync
@@ -79,8 +91,8 @@ repository-specific URL without an authentication error.
 
 **Token verification fails**
 
-Confirm the token belongs to the selected GitLab origin and includes all three
-read-only scopes. **Check token** in the source's menu asks GitLab again,
+Confirm the token belongs to the selected GitLab origin and includes the scopes
+above. **Check token** in the source's menu asks GitLab again,
 and **Replace token** stores a new one.
 
 **OAuth returns to the wrong place**

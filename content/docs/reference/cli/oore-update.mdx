@@ -6,7 +6,7 @@ description: 'Check for and install a newer release on a Ready Complete or Contr
 Use `oore update` to move a Ready Complete or Control plane installation to a newer release in place.
 
 ```text
-oore update [--check] [--force] [--channel <CHANNEL> [--switch-channel]] [--repo <OWNER/NAME>]
+oore update [--check] [--force] [--channel <CHANNEL> [--switch-channel]] [--repo <OWNER/NAME>] [--json]
 ```
 
 ```bash
@@ -27,6 +27,7 @@ For the full procedure and recovery steps, see [Upgrade Oore](/operate/maintain/
 | `--channel`        | Select `stable`, `beta`, or `alpha`. Defaults to the installed channel.  |
 | `--switch-channel` | Move this installation to the `--channel` channel. Requires `--channel`. |
 | `--repo`           | Select the release repository. Defaults to the installed `GITHUB_REPO`.  |
+| `--json`           | Print the result as JSON. Progress goes to standard error.               |
 | `--help`           | Print command help.                                                      |
 
 `--repo` also reads `OORE_GITHUB_REPO`. A profile installation must stay on the repository it records.
@@ -46,7 +47,7 @@ oore update --check --channel alpha --switch-channel
 oore update --channel alpha --switch-channel
 ```
 
-Without `--switch-channel`, Oore stops before it prints or changes anything.
+Without `--switch-channel`, Oore stops with a message that names the flag, and changes nothing.
 
 One case needs no switch. A pre-release installation can move to the stable build of the same version, such as `0.1.48-beta.2` to `0.1.48`.
 

@@ -4,7 +4,7 @@ description: 'Workflow, per-workflow settings, health, triggers, schedules, conc
 ---
 
 These settings live on the pipeline, not in the repository. The pipeline's
-**Edit** sheet sets the workflow and the timeout, and **Rules** on its
+**Edit** sheet sets the name, the file, the workflow and the timeout, and **Rules** on its
 **Setup** tab set the rest.
 [Update a pipeline](/openapi/operations/update_pipeline) sets every field
 through the API, for example with [`oore api`](/reference/cli/oore-api). A
@@ -12,23 +12,25 @@ commit cannot change them, except that a `.oore.yaml` version 2 file can
 replace the events, as described in
 [Triggers in version 2](/reference/config/oore-yaml-v2#triggers).
 
-| UI label                                                   | API field                      |
-| ---------------------------------------------------------- | ------------------------------ |
-| **Edit** > **Workflow**                                    | `workflow`                     |
-| **Edit** > **Stop after**                                  | `timeout_minutes`              |
-| **Starts on** > **Events**                                 | `trigger_config.events`        |
-| **Starts on** > **Branches**                               | `trigger_config.branches`      |
-| **Starts on** > **Tags**                                   | `trigger_config.tags`          |
-| **Starts on** > **Only when these files change**           | `trigger_config.paths`         |
-| **Starts on** > **Not when only these change**             | `trigger_config.paths_ignore`  |
-| **Starts on** > **On a schedule**                          | `trigger_config.schedules`     |
-| **Approval** > **A maintainer approves builds first**      | `approval.required`            |
-| **Approval** > **Only for these, or for every build**      | `approval.events`              |
-| **Approval** > **Cancel when nobody answers in**           | `approval.expires_after_hours` |
-| **Together** > **Cancel older builds of the same branch**  | `concurrency.cancel_previous`  |
-| **Together** > **Builds at once**                          | `concurrency.max_concurrent`   |
-| **App size** > the size of each kind, and the growth limit | `size_budget.rules`            |
-| **App size** > **Fail the build when over**                | `size_budget.mode`             |
+| UI label                                                                  | API field                      |
+| ------------------------------------------------------------------------- | ------------------------------ |
+| **Edit** > **File**                                                       | `config_path`                  |
+| **Edit** > **Workflow**                                                   | `workflow`                     |
+| **Edit** > **Stop after**                                                 | `timeout_minutes`              |
+| **Starts on** > **Events**                                                | `trigger_config.events`        |
+| **Starts on** > **Branches**                                              | `trigger_config.branches`      |
+| **Starts on** > **Tags**                                                  | `trigger_config.tags`          |
+| **Starts on** > **Only when these files change**                          | `trigger_config.paths`         |
+| **Starts on** > **Not when only these change**                            | `trigger_config.paths_ignore`  |
+| **Starts on** > **On a schedule**                                         | `trigger_config.schedules`     |
+| **Approval** > **A maintainer approves builds first**                     | `approval.required`            |
+| **Approval** > **Only for these, or for every build**                     | `approval.events`              |
+| **Approval** > **Cancel when nobody answers in**                          | `approval.expires_after_hours` |
+| **Together** > **Cancel older builds of the same branch**                 | `concurrency.cancel_previous`  |
+| **Together** > **Builds at once**                                         | `concurrency.max_concurrent`   |
+| **App size** > **Android bundle up to**, **APK up to**, **iOS app up to** | `size_budget.rules`            |
+| **App size** > **Bigger than the last build by**                          | `size_budget.rules`            |
+| **App size** > **Fail the build when over**                               | `size_budget.mode`             |
 
 Growth limits in bytes (`max_increase_bytes`) are set through the API only.
 
@@ -70,6 +72,7 @@ with what it builds and where it publishes.
 | `ios_identity_id`     | An iOS distribution identity from the library. Replaces the file's `signing.ios`, and with it the iOS export method                            |
 | `publish_enabled`     | `false` stops every store upload of the workflow, whatever the file and the pipeline's store settings say. Unset follows them                  |
 | `approval_required`   | `true` holds every build of the workflow for approval and `false` none, whatever its event. Unset follows the pipeline's [approval](#approval) |
+| `testflight_groups`   | TestFlight group names, up to 20. Replaces the file's and the pipeline's groups when the upload goes to TestFlight                             |
 
 - [List workflow settings](/openapi/operations/list_pipeline_workflow_settings):
   `GET /v1/pipelines/{pipeline_id}/workflow-settings`.
@@ -88,7 +91,7 @@ with what it builds and where it publishes.
 - Settings stay when a workflow is removed from the file. They apply again if
   the workflow comes back.
 
-Each build records the identities and publish choice it was created with, so
+Each build records the workflow settings it was created with, so
 a later change applies to new builds only.
 
 ## Health
@@ -98,12 +101,12 @@ default branch. Oore reads it from the files it last saw on that branch,
 never from GitHub or GitLab while a page loads, and leaves it out until it has
 read the repository once.
 
-| `health.state`     | The pipeline says                        | Meaning                                                                                      |
-| ------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ok`               | Nothing                                  | The file exists and parses, and defines the default workflow when the pipeline has one       |
-| `file_missing`     | **Android, until .oore.yaml is on main** | No file at the config path, so builds use the settings saved in Oore                         |
-| `file_invalid`     | **.oore.yaml is not valid**              | The file exists but does not parse or validate; builds of this pipeline fail                 |
-| `workflow_missing` | **.oore.yaml has no workflow release**   | The file no longer defines the pipeline's default workflow; builds that fall back to it fail |
+| `health.state`     | The pipeline says                        | Meaning                                                                                                                                     |
+| ------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ok`               | Nothing                                  | The file exists and parses, and defines the default workflow when the pipeline has one                                                      |
+| `file_missing`     | **Android, until .oore.yaml is on main** | No file at the config path, so builds use the settings saved in Oore. A pipeline with a default workflow says **.oore.yaml is not on main** |
+| `file_invalid`     | **.oore.yaml is not valid**              | The file exists but does not parse or validate; builds of this pipeline fail                                                                |
+| `workflow_missing` | **.oore.yaml has no workflow release**   | The file no longer defines the pipeline's default workflow; builds that fall back to it fail                                                |
 
 | Field        | Value                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------- |
@@ -187,6 +190,9 @@ Oore builds instead of skipping. Path filters do not apply to tag pushes.
 - Lists (`1,15`), ranges (`9-17`), and steps (`*/15`) work in every field.
 - `@hourly`, `@daily`, `@weekly`, `@monthly`, and `@yearly` work in place of
   the five fields.
+- When both day of month and day of week are set, either one starts a build.
+- In the UI, **Every day**, **Every weekday**, and **Every Monday** take an hour
+  in your time. **As written in cron** takes cron lines in UTC.
 - A pipeline can have up to 10 schedules.
 - A new or edited schedule starts counting from when Oore first sees it.
 - When the daemon was down at a due time, Oore still starts the run if it is

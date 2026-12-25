@@ -54,10 +54,15 @@ complete app metadata. The phone fetches a generated manifest and then the IPA,
 so the same artifact-scoped capability remains valid for both requests within
 its limited lifetime.
 
-The copied build or install page still requires Oore sign-in and app
+The address of a build page still requires Oore sign-in and app
 access. When an authorized user selects **Install**, Oore creates the
 artifact-scoped delivery capability. The resulting delivery URL grants access
 only to that artifact.
+
+**Make install link** in a build's menu makes a different kind of link, for
+someone without an Oore account. It opens one file without sign-in for 1 hour,
+1 day or 7 days, can be limited to one use, and can be turned off early. See
+[Share builds with testers](/build/distribute/testers).
 
 ## What this means for you
 

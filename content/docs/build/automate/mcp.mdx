@@ -32,7 +32,9 @@ records both changes.
 
 Open **Settings > API tokens** and create a token named for the agent,
 such as `claude-code-laptop`. Give it the smallest role that covers what the
-agent should do: **QA viewer** to read, **Developer** to run builds. See
+agent should do: **Tester** to read, **Developer** to run builds and pause or
+halt releases, **Admin** to raise or approve them. Under **Can**, keep
+**Read** and **Build**, or tick what the [tools](#tools) you want need. See
 [API tokens](/team/api-tokens).
 
 Keep the token out of your repository. The examples below read it from the
@@ -129,9 +131,11 @@ them in Oore:
    no token.
 3. The chat app opens Oore in your browser. Sign in if asked. The **Connect
    an app** page names the app, its address and where it sends you back to.
-4. Choose what it can do (reading and building by default; admin data
-   and managing store releases stay off unless you turn them on), which apps it reaches, and when the
-   token expires (90 days by default). Then **Approve**.
+4. Choose what it can do, which apps it reaches, and when the token expires
+   (90 days by default, a year at most). **Read** and **Build** are ticked
+   unless the app asked for something else. **Read admin data**, **Manage
+   releases** and **Manage settings** stay off until you tick them, even when
+   the app asks. Then select **Approve**, or **Deny** in the page's menu.
 
 The app gets an API token of yours named after it, such as
 `Example Chat (MCP)`, never with more than your own role. The token works
@@ -192,69 +196,83 @@ nothing.
 
 ## Tools
 
+An argument with a `?` can be left out. `app` and `pipeline` take a name or an
+ID; add `app` when a pipeline's name is not unique.
+
 Read tools change nothing:
 
-| Tool                           | What it does                                                             |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `list_apps`                    | Apps you can see, with IDs and platforms.                                |
-| `list_pipelines`               | An app's pipelines and whether their `.oore.yaml` is usable.             |
-| `list_builds`                  | Recent builds, by app, pipeline, status, branch or commit.               |
-| `get_build`                    | One build with its steps, commit and store outcome.                      |
-| `get_build_logs`               | Log lines, by step or search, newest last, with a size cap.              |
-| `diagnose_build`               | Why a build failed: step, exit code, cause, fix, log tail, failed tests. |
-| `wait_for_build`               | Waits up to about 50 seconds, then says whether to ask again.            |
-| `list_artifacts`               | Files a build produced.                                                  |
-| `list_releases`, `get_release` | Store releases and what can be done next.                                |
-| `get_store_readiness`          | Whether a pipeline can publish, and what blocks it.                      |
-| `validate_pipeline_file`       | Checks the text of an `.oore.yaml`.                                      |
-| `list_workflows`               | Workflows a pipeline can run at a branch or commit.                      |
-| `list_tester_groups`           | Tester groups a build can be sent to.                                    |
+| Tool                     | What it does                                                                                                | Arguments                                                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `list_apps`              | Apps you can see, with IDs and platforms.                                                                   | `search?`                                                                                                |
+| `list_pipelines`         | An app's pipelines and whether their `.oore.yaml` is usable.                                                | `app?`, `search?`                                                                                        |
+| `list_builds`            | Recent builds, by app, pipeline, status, branch or commit.                                                  | `app?`, `pipeline?`, `status?`, `branch?`, `commit_sha?`, `workflow?`, `mine?`, `limit?` (20, up to 200) |
+| `get_build`              | One build with its steps, commit and store outcome.                                                         | `build_id`                                                                                               |
+| `get_build_logs`         | Log lines, by step or search, newest last, with a size cap.                                                 | `build_id`, `step?`, `search?`, `tail?`, `after_sequence?`                                               |
+| `diagnose_build`         | Why a build failed: step, exit code, cause, fix, log tail, failed tests.                                    | `build_id`, `tail?` (40, up to 200)                                                                      |
+| `wait_for_build`         | Waits up to 45 seconds, then says whether to ask again. With `store`, waits for the store's answer.         | `build_id`, `store?`, `timeout_seconds?`                                                                 |
+| `list_artifacts`         | Files a build produced.                                                                                     | `build_id`                                                                                               |
+| `list_releases`          | Store releases, newest first, and what can be done with each now.                                           | `app?`, `build_id?`, `state?`, `limit?` (20, up to 200)                                                  |
+| `get_release`            | One release with its history and what can be done next.                                                     | `release_id`                                                                                             |
+| `get_store_readiness`    | Whether a pipeline can publish, and what blocks it.                                                         | `pipeline`, `app?`                                                                                       |
+| `validate_pipeline_file` | Checks the text of an `.oore.yaml`.                                                                         | `yaml`, `workflow?`                                                                                      |
+| `list_workflows`         | Workflows a pipeline can run at a branch or commit.                                                         | `pipeline`, `app?`, `ref?`                                                                               |
+| `list_tester_groups`     | Tester groups a build can be sent to.                                                                       | None                                                                                                     |
+| `get_approval_request`   | Whether a call that [waits for a person](/team/api-tokens#ask-a-person-first) was approved, and its answer. | `approval_request_id`                                                                                    |
 
 Two more read tools reach the data that has no tool of its own, such as build
 insights, app sizes, members, runners, tester feedback and store vitals:
 
-| Tool        | What it does                                                           |
-| ----------- | ---------------------------------------------------------------------- |
-| `find_data` | Finds what can be read for a question, with the parameters each needs. |
-| `read_data` | Reads one of them. Large answers are cut and say how to read the rest. |
+| Tool        | What it does                                                           | Arguments                           |
+| ----------- | ---------------------------------------------------------------------- | ----------------------------------- |
+| `find_data` | Finds what can be read for a question, with the parameters each needs. | `question`, `limit?` (5, up to 20)  |
+| `read_data` | Reads one of them. Large answers are cut and say how to read the rest. | `operation`, `parameters?`, `path?` |
 
 They only read. Admin data (people, settings, API tokens, names of secrets and
 the audit log) also needs a token with the `read_admin` ability, which is
 never on unless you choose it, and a role that may see it. Values of secrets,
 signing files, install links and sign-in pages cannot be read over MCP at all.
 
-`get_install_link` gives a short-lived install link for a build. It is not
+`get_install_link` gives a short-lived install link for a `build_id`, and takes a
+`platform` when the build made both. It is not
 marked read-only, because anyone with the link can install the build.
 
 Build tools need a role that may run builds and a token with the `build`
-ability. QA viewers do not see them:
+ability. Testers do not see them:
 
-| Tool                       | What it does                                                       |
-| -------------------------- | ------------------------------------------------------------------ |
-| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.      |
-| `cancel_build`             | Stops a queued or running build.                                   |
-| `rerun_build`              | Builds the same commit and settings again.                         |
-| `retry_step`               | Runs an earlier build again from one step, such as a store upload. |
-| `set_release_notes`        | Saves an app version's release notes.                              |
-| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    |
+| Tool                       | What it does                                                       | Arguments                                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.      | `pipeline`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
+| `cancel_build`             | Stops a queued or running build.                                   | `build_id`                                                                                                                |
+| `rerun_build`              | Builds the same commit and settings again.                         | `build_id`, `idempotency_key?`                                                                                            |
+| `retry_step`               | Runs an earlier build again from one step, such as a store upload. | `build_id`, `step`                                                                                                        |
+| `set_release_notes`        | Saves an app version's release notes.                              | `app`, `version_name`, `text`, `locales?`                                                                                 |
+| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    | `build_id`, `group`, `message?`, `idempotency_key?`                                                                       |
 
 Release tools change what real users get, so they are listed only for an API
 token whose abilities were chosen when it was made and include the one named
 below. A sign-in session or a token made before abilities existed never sees
 them. Each is marked destructive, so clients ask you before calling it, and
-each takes an `idempotency_key`: a retry with the same key acts once.
+each takes an `idempotency_key`: a retry with the same key acts once. All but
+`promote_build` take a `release_id`, and all take an optional `reason`, which is
+kept in the release's history.
 
-| Tool               | Ability           | What it does                                                  |
-| ------------------ | ----------------- | ------------------------------------------------------------- |
-| `pause_release`    | `release_operate` | Pauses a Google Play staged rollout where it is.              |
-| `halt_release`     | `release_operate` | Stops a release that is hurting users.                        |
-| `resume_release`   | `release_manage`  | Resumes a paused or halted rollout.                           |
-| `update_rollout`   | `release_manage`  | Raises the rollout to a percent of users, such as `20`.       |
-| `complete_release` | `release_manage`  | Rolls the release out to everyone.                            |
-| `approve_release`  | `release_manage`  | Approves a release that waits for a person.                   |
-| `release_now`      | `release_manage`  | Releases an approved App Store version.                       |
-| `retry_release`    | `release_manage`  | Tries a refused or failed release again.                      |
-| `promote_build`    | `release_manage`  | Promotes a build into a track, by name, which can publish it. |
+| Tool               | Ability           | What it does                                                                 |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------- |
+| `pause_release`    | `release_operate` | Pauses a Google Play staged rollout where it is.                             |
+| `halt_release`     | `release_operate` | Stops a release that is hurting users.                                       |
+| `resume_release`   | `release_manage`  | Resumes a paused or halted rollout.                                          |
+| `update_rollout`   | `release_manage`  | Raises the rollout to `percent` of users, such as `20`.                      |
+| `complete_release` | `release_manage`  | Rolls the release out to everyone.                                           |
+| `approve_release`  | `release_manage`  | Approves a release that waits for a person.                                  |
+| `release_now`      | `release_manage`  | Releases an approved App Store version.                                      |
+| `retry_release`    | `release_manage`  | Tries a refused or failed release again.                                     |
+| `promote_build`    | `release_manage`  | Promotes the build `build_id` into a `track`, by name, which can publish it. |
+
+The `release_manage` tools also need a token with the **Admin** or **Owner**
+role. Two of them work for a Developer token as well: `retry_release`, and
+`promote_build` into a track that requires approval, where it waits for an
+approver. For any role, these two calls also need the token to have
+`release_operate`.
 
 `release_manage` is off on new tokens. Turn it on only for an agent you trust
 to change a rollout.
@@ -264,10 +282,10 @@ any tool that acts (builds as well as releases) answers
 `waiting_for_approval: true` with the `approval_request` (its `id`, `summary`
 and `url`) and does nothing yet. The call runs once, as the token, when a
 person approves it in Oore. Follow it with `get_approval_request`: `approved`
-carries the call's answer in `result`; `denied` and `expired` mean it never
-ran.
+carries the call's answer in `result`; `denied`, `failed` and `expired` mean it
+did not run.
 
-Apps and pipelines can be given by name or ID. Results are kept small: builds
+Results are kept small: builds
 leave out their full configuration, and log tools say when lines were left
 out and how to read more. A failed call answers with the API's error `code`,
 its HTTP `status` and a `hint`. Arguments a tool does not know are refused, not

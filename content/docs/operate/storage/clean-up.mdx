@@ -1,0 +1,75 @@
+---
+title: 'Delete old builds automatically'
+description: 'Limit how long build files stay and how much space each app uses, with exceptions for one app or one build.'
+---
+
+Oore keeps every build and its files until you turn on cleanup. Set limits for
+every app, then give an app its own where it needs them.
+
+## What you need
+
+- An Owner or Admin account, for the limits of every app.
+- App maintainer, instance admin, or instance owner access, for the limits of
+  one app.
+
+## Set limits for every app
+
+1. Open **Settings > Storage** and turn on **Clean up automatically**.
+2. Set one or more limits. A build goes when any of them is passed, and an
+   empty one means no limit:
+   - **Delete builds older than**, in days.
+   - **Builds kept per app**.
+   - **Storage kept per app**, in MB. The oldest builds go first.
+3. For **Delete**, choose **Files only, keep build history** or **Builds and
+   their files**.
+4. For **Run every**, choose from 30 minutes to 24 hours.
+5. Under **Never delete**, tick the results to keep whatever the limits say,
+   such as **Succeeded**.
+6. To try the limits first, turn on **Report only, delete nothing**.
+7. Select **Save**.
+
+Deleted builds and files cannot be restored from Oore.
+
+## Give one app its own limits
+
+1. Open the app's **Settings** tab. The **Storage** section says what happens
+   to its old builds now.
+2. Select **Change**.
+3. For **Delete them**, choose **Same as every app**, **By its own limits** or
+   **Never delete**.
+4. With its own limits, fill in **After**, **Keep at most**, **Files up to**
+   and **What goes**. An empty limit is the same as for every app.
+5. Select **Save**.
+
+An app can have its own limits also while cleanup is off for the others.
+
+## What is never deleted
+
+- A build that is still queued or running.
+- A build with a release in progress, and the version that is live on a store
+  track.
+- A build somebody marked with **Keep files** in its menu, until someone
+  selects **Stop keeping files**.
+
+If the builds that must stay are already over the **Storage kept per app**
+limit, that limit deletes nothing.
+
+## Verify the result
+
+After the next run, **Cleanup** says when it last ran, how many builds it
+cleaned and how much space it freed. With **Report only, delete nothing** on,
+it says how much space would be freed. The [audit log](/team/audit-log) records
+each such run under **Oore**.
+
+## Troubleshooting
+
+**Cleanup shows no last run**
+
+A run that finds nothing to delete is not shown. Check that a limit is set and
+that builds are past it.
+
+## Next step
+
+[Configure artifact storage](/operate/storage/artifacts), or
+[clear the dependency caches](/operate/runners/caches) when a runner is low on
+space.

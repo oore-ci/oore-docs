@@ -8,11 +8,14 @@ pipeline, so Gradle signs the APKs or App Bundles that pipeline builds and the
 runner verifies them.
 
 [How signing works in Oore](/concepts/signing) explains how the keystore
-reaches Gradle and why repository code cannot read it.
+reaches Gradle and what can read it.
 
 ## What you need
 
-- App developer, maintainer, instance admin, or instance owner access.
+- App maintainer, instance admin, or instance owner access, for the app's
+  **Stores** tab. An app developer can pick a keystore that is already in the
+  library, or add the first one with **Add signing** in the pipeline's
+  **Android signing** row.
 - A working Android pipeline that produces an APK or App Bundle.
 - A `.jks` or `.keystore` file, its store password, key alias, and key
   password.
@@ -38,11 +41,12 @@ Record the store password, alias, and key password when prompted.
 
 ## 2. Add the keystore and pick it
 
-1. Open the app, then its **Settings** tab. Under **Signing and stores**,
-   select **Add signing**, choose **Android keystore**, select the `.jks`
-   file, and enter the keystore password, key alias, and key password.
-2. Open the pipeline. In its **Android signing** row, select **Change** and
-   pick the keystore for **Release keystore**.
+1. Open the app, then its **Stores** tab. Under **Signing and stores**, select
+   **Add signing**, choose **Android keystore**, select the `.jks` file, and
+   enter the keystore password and key alias. Enter the key password when it
+   differs from the keystore password. Select **Save**.
+2. Open the pipeline and its **Setup** tab. In the **Android signing** row,
+   select **Change** and pick the keystore for **Release keystore**.
 3. Select **Save**.
 
 A keystore for debug builds has no field in the web app. Set `debug` with

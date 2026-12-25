@@ -18,16 +18,25 @@ storage backends and why links expire.
 
 ## 1. Open the artifact
 
-Open the app, select the completed build, and find **Files**.
+1. Open the app, select the completed build, and open its **Artifacts** tab.
+2. Select the download button beside the file's name.
 
-Select **Download** beside the file's name. On a phone, the APK or IPA made
-for that phone shows **Install** instead; see the
+An account with the Tester role has no **Artifacts** tab. Its build page
+lists only the Android and iOS apps, and shows **Download** next to an APK on
+a computer. To put an app on a phone, see the
 [Android](/build/distribute/install/android) or
 [iOS](/build/distribute/install/ios) task.
 
+From a terminal, print the artifact IDs of the build and download one:
+
+```bash
+oore build artifacts "$BUILD_ID"
+oore artifact download "$ARTIFACT_ID" --output app-release.apk
+```
+
 ## 2. Use the generated URL
 
-Oore returns:
+The browser starts the download at once. The API returns the URL:
 
 ```json
 {
@@ -54,7 +63,8 @@ shown in Oore.
 **The artifact has expired**
 
 An expired artifact returns `410` with `artifact_expired`. Oore cannot mint a
-new URL for it; run a new build when the file is still needed.
+new URL for it; run a new build when the file is still needed. After cleanup
+removes the expired file, the same request returns `404` with `not_found`.
 
 **The generated URL has expired**
 

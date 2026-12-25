@@ -16,7 +16,7 @@ The cache directories, variables, and limits are listed in
 - A runner that has finished at least one successful build.
 - Owner or Admin access to purge caches. Developers can view
   **Settings > Runners**.
-- Administrator access on the Runner Mac to change the runner's environment.
+- Administrator access on the runner's machine to restart the runner.
 
 ## Check that builds hit the cache
 
@@ -47,6 +47,9 @@ oore runner config set OORE_RUNNER_CACHE_DIR /Volumes/Builds/oore-caches
 sudo launchctl kickstart -k system/build.oore.oore-runner
 ```
 
+On a [Linux runner](/operate/runners/linux), restart it with
+`sudo systemctl restart oore-runner.service` instead.
+
 A runner you start yourself can also take them as environment variables,
 which win over the settings file:
 
@@ -64,7 +67,7 @@ A pipeline variable with the same name as a cache variable, such as
 Builds use the runner's own Gradle home. Before each build, the runner copies
 `~/.gradle/gradle.properties` into it. Edit proxy settings such as
 `systemProp.https.proxyHost`, and JVM settings, in `~/.gradle/gradle.properties`
-on the Runner Mac, not in the copy.
+on the runner's machine, not in the copy.
 
 ## Purge the caches
 
@@ -75,9 +78,9 @@ DerivedData folder.
 2. Open the runner. In its menu, select **Purge caches**.
 3. Confirm **Purge caches**.
 
-The purge waits for the runner's next build. It deletes its pub,
-Gradle, and CocoaPods caches and its Xcode DerivedData folders before that
-build starts.
+The runner purges as soon as no build runs on it, before it takes the next
+one. It deletes its pub, Gradle, and CocoaPods caches, its Xcode DerivedData
+folders, and the Android SDK packages it saved from VM builds.
 
 ## Verify the result
 
@@ -92,7 +95,9 @@ build starts.
 
 The lockfiles change on every build, or the builds fail. Commit
 `pubspec.lock` and `Podfile.lock`, and check that a build succeeds once. The
-runner records a hash only after a successful build.
+runner records a hash only after a successful build. When the runner trims a
+cache to stay under the limit, the next build shows a miss for that cache too.
+Raise `OORE_RUNNER_CACHE_MAX_GB` if this happens often.
 
 ### The cache size keeps growing
 
@@ -105,8 +110,9 @@ and starts again from the plain image every
 
 ### Disk space is low on the runner
 
-**Settings > Runners** marks a runner that has less than 20 GiB free. Purge the caches, delete old Tart images if the runner
-builds in VMs, or move the caches with `OORE_RUNNER_CACHE_DIR`.
+**Settings > Runners** shows **Disk is low** on a runner that has less than
+20 GiB free. Purge the caches, delete old Tart images if the runner builds in
+VMs, or move the caches with `OORE_RUNNER_CACHE_DIR`.
 
 ## Next step
 

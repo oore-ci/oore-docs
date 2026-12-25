@@ -10,7 +10,7 @@ oore signing add    --project <ID> --name <NAME> --p12 <PATH> --profile <PATH>..
 oore signing remove <IDENTITY_ID> --project <ID> [--yes] [--json]
 ```
 
-Each app keeps one [signing library](/build/sign). A pipeline file names an
+Each app keeps one [signing library](/concepts/signing). A pipeline file names an
 identity under `signing`, and builds sign with it. Key material is never
 returned or printed.
 

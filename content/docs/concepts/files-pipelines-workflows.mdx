@@ -10,15 +10,17 @@ runs one workflow of one pipeline at one commit.
 
 ## Three things, and where each lives
 
-| Thing        | Lives in       | Holds                                                                                                                                                                               |
-| ------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The file     | The repository | Targets and their build commands, steps, env and vars, workflows, triggers (`on`), where to publish, and the names of signing identities and the Google Play service account secret |
-| The pipeline | Oore           | Which file to read, the default workflow, per-workflow settings, approval, schedules, timeout, size budget, and the store settings and API keys the file cannot name                |
-| The app      | Oore           | The repository, the signing library (keystores, certificates and profiles), and app secrets                                                                                         |
+| Thing        | Lives in       | Holds                                                                                                                                                                                                                      |
+| ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The file     | The repository | Targets and their build commands, steps, env and vars, workflows, triggers (`on`), where to publish, where release notes come from, and the names of signing identities, tracks and the Google Play service account secret |
+| The pipeline | Oore           | Which file to read, the default workflow, per-workflow settings, approval, schedules, timeout, size budget, and store settings for builds whose file names no store                                                        |
+| The app      | Oore           | The repository, the signing library (keystores, certificates and profiles), the App Store and Google Play connections, tracks, and app secrets                                                                             |
 
 The file names credentials but never holds them. `signing: { ios: coin-store }`
 names an identity in the app's signing library;
-`service_account: PLAY_RELEASE` names a secret. The key material stays
+`service_account: PLAY_RELEASE` names a secret;
+`publish: { environment: beta }` names one of the app's
+[tracks](/build/distribute/environments). The key material stays
 encrypted in Oore, and a commit can only pick among what the app already
 holds.
 
@@ -36,8 +38,7 @@ A build records three things:
 - **Commit**: the exact revision. The runner reads the file at that commit, so
   an old build always shows the instructions it ran.
 
-The build page and build lists show the workflow, and the pipeline page
-filters builds by workflow.
+The build page and build lists show the workflow.
 
 ## Which workflow runs
 
@@ -69,8 +70,10 @@ The per-workflow settings are set through the
 operation. They let an
 admin change a workflow's identity, or stop its uploads, without a commit.
 
-Some things still come only from the pipeline: the App Store Connect API key,
-the Google Play expected package, release notes, and schedules. The iOS export
+Some things never come from the file: the App Store Connect API key, from the
+app's **App Store** connection or else the pipeline's own key; the expected
+Google Play package, from the pipeline or the app's **Google Play**
+connection; and schedules, from the pipeline. The iOS export
 method is never set on its own: it follows the identity's profiles, App Store
 or ad hoc, and an App Store Connect upload needs App Store profiles.
 

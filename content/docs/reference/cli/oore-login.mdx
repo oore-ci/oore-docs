@@ -1,6 +1,6 @@
 ---
 title: '`oore login`'
-description: 'Create a loopback Local Only session or import an existing Oore session token.'
+description: 'Sign in on the Oore host or from another device, or import a session or API token.'
 ---
 
 ```text
@@ -17,7 +17,8 @@ oore login --email owner@example.com
 ```
 
 `--email` is optional and defaults to `owner@local` server-side. A ready
-External Access instance rejects Local Only login.
+External Access instance rejects Local Only login, and `oore login` then signs in
+as from another device.
 
 ## Sign in from another device
 
@@ -43,6 +44,7 @@ line on standard output, and the result as another once someone approves:
   "status": "waiting_for_approval",
   "user_code": "WDJB-MJHT",
   "verification_url": "https://ci.example.com/device",
+  "verification_url_complete": "https://ci.example.com/device?code=WDJB-MJHT",
   "expires_in": 600
 }
 ```

@@ -48,7 +48,8 @@ build. You do not need to configure anything else for GitHub.
 
 In the repository's branch protection rules on GitHub or GitLab, add the check
 as a required status check. Its name is the pipeline and the platform, such as
-`Release (Android)`, and it stays the same on every build, so the rule keeps
+`Release (Android)`. On GitLab, the name starts with `Oore: `, such as
+`Oore: Release (Android)`. It stays the same on every build, so the rule keeps
 matching.
 
 A re-run, or a second build of the same pipeline and commit, updates the same
@@ -107,7 +108,8 @@ When it is on, after a build's steps run, and also when a build or post-build
 step fails, the runner runs `dart analyze --format=json`
 in the repository root as a step named `analyze`. It does not run after a
 checkout or pre-build failure, such as `flutter pub get`. The check shows the error, warning
-and info counts and how they changed since the baseline build. The analyzer
+and info counts and how they changed since the baseline build. The build page
+lists the most severe diagnostics in its **Analyzer** tab. The analyzer
 never changes the build's or the check's result.
 
 ## Verify the result
@@ -119,6 +121,8 @@ On the pull request or merge request:
   **cancelled**.
 - The check links to the build in Oore, where an installable APK or IPA
   shows **Install** on a phone.
+- On GitHub, a build that a pull request started also adds a
+  [comment with install links](/build/sources/github#build-results-on-pull-requests).
 - On GitHub, the check summary lists every artifact with an install link and
   shows each artifact's size and how much it changed since the baseline build.
 - For a version 2 [`.oore.yaml`](/reference/config/oore-yaml-v2), the GitHub

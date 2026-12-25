@@ -10,13 +10,13 @@ user who owns the Oore installation:
 oore recovery [OPTIONS]
 ```
 
-| Option         | Meaning                                                          |
-| -------------- | ---------------------------------------------------------------- |
-| `--email`      | Account to recover; required when multiple active accounts exist |
-| `--web-url`    | UI base URL placed before the capability fragment                |
-| `--ttl`        | Capability lifetime; default `5m`, maximum `5m`                  |
-| `--state-file` | Setup database used to locate the local management socket        |
-| `--json`       | Print machine-readable output                                    |
+| Option         | Meaning                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--email`      | Account to recover; required when multiple active accounts exist                                              |
+| `--web-url`    | UI base URL placed before the capability fragment. Also reads `OORE_WEB_URL`. Default `http://127.0.0.1:4173` |
+| `--ttl`        | Capability lifetime; default `5m`, maximum `5m`                                                               |
+| `--state-file` | Setup database used to locate the local management socket                                                     |
+| `--json`       | Print machine-readable output                                                                                 |
 
 ```bash
 oore recovery \

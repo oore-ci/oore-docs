@@ -77,8 +77,9 @@ described in the [`oore setup` reference](/reference/cli/oore-setup).
 **You want the CLI on Linux, for CI or an agent**
 
 The same script works on Linux (`x86_64` and `arm64`, any distribution). It
-installs a static `oore` CLI only, since the control plane, runners and web
-node need macOS. It needs `curl`, `tar`, `flock` and `ssh-keygen`
+installs a static `oore` CLI only, since the control plane and web node need
+macOS. That CLI can also run a [Linux runner](/operate/runners/linux) for
+Android builds. It needs `curl`, `tar`, `flock` and `ssh-keygen`
 (`openssh-client` on Debian and Ubuntu). Then sign in with `oore login` and
 update later with `oore update`.
 

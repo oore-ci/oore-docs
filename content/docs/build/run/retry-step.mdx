@@ -36,13 +36,13 @@ store permission or a setting first, then retry.
 
 ## Verify the result
 
-The new build shows `succeeded` and links back to the original build. Its
-**Released** section lists the store release it created.
+The new build shows **Succeeded**, and **Retry of** in its **Details** links to
+the original build. Its **Sent to** section lists the store release it created.
 
 ## Limits
 
 - Only store uploads can run on their own. Every other step depends on the
-  build's workspace, which is deleted when the build ends, so use **Run again** to
+  build's workspace, which is deleted when the build ends, so use **Re-run** to
   build again.
 - An upload that already succeeded is not offered again; stores reject a
   version code or build number they already have.
@@ -58,8 +58,14 @@ The HTTP contract is available in
 
 **The retry action is missing**
 
-The upload already succeeded, the artifact expired, or publishing for that
-store is off. Run a new build with **Run again**.
+The upload already succeeded, here or in an earlier retry, a retry of it is
+still running, the artifact expired, or publishing for that store is off. When
+no retry is running and none succeeded, run a new build with **Re-run**.
+
+**Oore says releases are frozen for this app (`release_frozen`)**
+
+Store uploads wait while a [release freeze](/build/distribute/release-safety)
+is on. Retry the upload when the freeze ends.
 
 **The retry fails with the same error**
 

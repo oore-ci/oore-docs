@@ -16,6 +16,9 @@ then records the pipeline and repository identity for that build.
 The build waits in the queue until:
 
 - the instance allows new work
+- the build is approved, when the pipeline's
+  [approval policy](/build/pipelines/triggers#approval) covers it
+- the pipeline runs fewer builds than its limit, when it has one
 - the linked source is still available
 - a compatible Direct macOS runner can claim it
 
@@ -49,6 +52,10 @@ Only after the remaining repository stages succeed, the runner:
 2. reserves an upload with the backend
 3. uploads each output through the configured storage path
 4. finalizes successful uploads before reporting completion
+
+When the pipeline publishes, the uploads to Google Play and App Store Connect
+run last, from the outputs already stored. A failed store upload can therefore
+be [retried without building again](/build/run/retry-step).
 
 Pending or failed uploads are not downloadable. When a pipeline declares
 artifact patterns, missing matches or failed finalization prevent that

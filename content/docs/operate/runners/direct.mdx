@@ -11,7 +11,7 @@ Repository commands use the Runner account's host permissions. A Direct runner i
 
 ## What you need
 
-- A Mac that supports the guided v0.1.42 lifecycle.
+- A Mac that meets the [prerequisites](/start/prerequisites).
 - A ready Complete or Control plane profile.
 - A protected path to the control plane.
 - An Owner or Admin Oore API token.
@@ -66,7 +66,8 @@ Missing build tools do not block Runner setup. The Runner checks its tools
 when it starts and every 15 minutes, as `oore doctor --all` would: Git,
 Flutter, a JDK and the Android SDK, Xcode and its first launch, and
 CocoaPods. Open a Runner in **Settings > Runners**: **Build tools** lists
-each missing tool with the command that fixes it.
+each tool that needs attention and how to fix it. The section is not there
+when every tool passes.
 
 ## Verify the result
 

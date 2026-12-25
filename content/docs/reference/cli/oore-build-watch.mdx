@@ -17,14 +17,14 @@ Store also says where its release stands, because a build succeeds once the
 store has the upload, not once the app is live. It needs a signed-in session
 (`oore login`, `--token`, or `OORE_TOKEN`) that can see the build.
 
-| Option               | Effect                                                                                                                  |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `--store`            | After the build succeeds, keep watching until the store is done: live, rejected, failed, or blocked until someone acts. |
-| `--interval SECONDS` | Seconds between checks, from 2 to 3600. Defaults to 10.                                                                 |
-| `--timeout SECONDS`  | Stop waiting after this many seconds, and exit `1`.                                                                     |
-| `--url`              | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.                                        |
-| `--token`            | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the stored session.                               |
-| `--json`             | Print one JSON object per line for each change, then the settled build. See below.                                      |
+| Option               | Effect                                                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--store`            | After the build succeeds, keep watching until the store is done: live, rejected, failed, or blocked until someone acts.                              |
+| `--interval SECONDS` | Seconds between checks, from 2 to 3600. Defaults to 10.                                                                                              |
+| `--timeout SECONDS`  | Stop waiting after this many seconds, and exit `1` while the build goes on. With `--json`, the last line is then `still_going` instead of `settled`. |
+| `--url`              | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.                                                                     |
+| `--token`            | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the stored session.                                                            |
+| `--json`             | Print one JSON object per line for each change, then the settled build. See below.                                                                   |
 
 ```bash
 oore build run --pipeline pipe_123 --workflow release --json | jq -r .id \
@@ -61,11 +61,11 @@ The last line, `settled`, carries the whole build. Its `release_outcome` field
 holds the store's answer. `oore build run --wait` prints the same lines, after
 a `queued` line with the new build.
 
-| Exit code | Meaning                                                     |
-| --------- | ----------------------------------------------------------- |
-| `0`       | The build succeeded and, with `--store`, the store took it. |
-| `1`       | The build failed, timed out, was canceled or expired.       |
-| `3`       | With `--store`: the store blocked, rejected or failed it.   |
+| Exit code | Meaning                                                                             |
+| --------- | ----------------------------------------------------------------------------------- |
+| `0`       | The build succeeded and, with `--store`, the store took it.                         |
+| `1`       | The build failed, timed out, was canceled or expired, or `--timeout` ran out first. |
+| `3`       | With `--store`: the store blocked, rejected or failed it.                           |
 
 These are the [shared exit codes](/reference/cli/exit-codes); `4` and `5`
 mean the build could not be read.

@@ -1,6 +1,6 @@
 ---
 title: '`oore build cancel`, `rerun` and `retry-step`'
-description: 'Stop a build, start it again, or run one step of it again.'
+description: 'Stop a build, start it again, or run its store upload again.'
 ---
 
 ```text
@@ -9,11 +9,11 @@ oore build rerun <BUILD_ID> [--idempotency-key KEY] [--json]
 oore build retry-step <BUILD_ID> --step <STEP> [--idempotency-key KEY] [--json]
 ```
 
-| Command      | API                                     | Effect                                                                                                  |
-| ------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `cancel`     | `POST /v1/builds/{build_id}/cancel`     | Stops a queued or running build.                                                                        |
-| `rerun`      | `POST /v1/builds/{build_id}/rerun`      | Queues a new build of the same commit, workflow and platforms.                                          |
-| `retry-step` | `POST /v1/builds/{build_id}/retry-step` | Runs one step of a finished build again, such as `publish-play` or `publish-app-store`, from its files. |
+| Command      | API                                     | Effect                                                                                                                                     |
+| ------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cancel`     | `POST /v1/builds/{build_id}/cancel`     | Stops a queued or running build.                                                                                                           |
+| `rerun`      | `POST /v1/builds/{build_id}/rerun`      | Queues a new build of the same commit, workflow and platforms.                                                                             |
+| `retry-step` | `POST /v1/builds/{build_id}/retry-step` | Runs a store upload of a finished build again, `publish-play` or `publish-app-store`, from its files. Re-run the build to run other steps. |
 
 Each prints the build it changed or queued, or the build as JSON with
 `--json`. Follow a new build with [`oore build watch`](/reference/cli/oore-build-watch).

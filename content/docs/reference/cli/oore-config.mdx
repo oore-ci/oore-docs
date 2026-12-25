@@ -6,16 +6,16 @@ description: 'Read and write persistent daemon URL and session-token defaults fo
 `oore config` stores defaults used by other CLI commands.
 
 ```text
-oore config set <KEY> <VALUE>
-oore config get <KEY>
+oore config set <KEY> <VALUE> [--json]
+oore config get <KEY> [--json]
 ```
 
 ## Keys
 
-| Key             | Meaning                                       |
-| --------------- | --------------------------------------------- |
-| `daemon_url`    | Backend base URL                              |
-| `session_token` | Stored session fallback used by `oore status` |
+| Key             | Meaning                                          |
+| --------------- | ------------------------------------------------ |
+| `daemon_url`    | Backend base URL                                 |
+| `session_token` | Session or API token that signed-in commands use |
 
 Other keys are rejected.
 
@@ -32,16 +32,18 @@ writes the file with mode `0600` because it can contain a session token.
 
 Commands that use the stored daemon default resolve a URL in this order:
 
-1. The command's `--daemon-url` option
-2. `OORE_DAEMON_URL`
-3. `daemon_url` in the CLI config
-4. `http://127.0.0.1:8787`
+1. The command's `--url` option, also written `--daemon-url`
+2. `OORE_URL`
+3. `OORE_DAEMON_URL`
+4. `daemon_url` in the CLI config
+5. `http://127.0.0.1:8787`
 
-`oore status` resolves a token in this order:
+They resolve a token in this order:
 
 1. The command's `--token` option
-2. `OORE_SESSION_TOKEN`
-3. `session_token` in the CLI config
+2. `OORE_TOKEN`
+3. `OORE_SESSION_TOKEN`
+4. `session_token` in the CLI config
 
 Oore uses the stored token only when the selected URL matches the stored `daemon_url`.
 
