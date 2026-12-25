@@ -1,0 +1,75 @@
+---
+title: 'Manage stored keys'
+description: 'See every secret, store account and signing file, what uses each, and change, share, remove or delete it.'
+---
+
+Oore keeps secrets, Google service accounts, App Store Connect keys and signing
+files. A key is either **Shared**, so every app can use it, or kept by one app.
+
+## What you need
+
+- For an app's own keys, app developer access or above.
+- For shared keys, and for the list of every app's keys, instance admin or owner
+  access.
+
+## Find a key
+
+- **Settings > Secrets and credentials** lists every key. **Shared** holds the
+  keys all apps can use, with the logos of the apps that use each. **In apps**
+  holds what each app keeps for itself.
+- An app's **Credentials** tab lists what that app can use: its own keys, and the
+  shared ones.
+
+Select a key to open its page. It shows what the key is, who changed it last,
+when it expires, every app that uses it, and the workflow files that name it.
+Oore finds those files on the app's default branch. It cannot see a key that a
+script reads by itself.
+
+## Change a key
+
+Select **Edit** on the key's page or in its menu. You can change its name, its
+value or file, and for a certificate add or remove single profiles. What you leave
+alone stays as it is.
+
+Connections and pipelines follow a new name. Workflow files do not: Oore names the
+files to change before it saves.
+
+## Share a key, or keep it to one app
+
+Under **Who can use it** in **Edit**, an instance admin or owner picks **Every
+app** or one app. A key cannot become one app's while other apps use it. Signing
+files always belong to one app.
+
+## Remove a key from an app
+
+On the key's page, select **Remove** beside the app, or **Remove from** in the menu
+to take it from all of them. The app's Google Play, App Store or Firebase
+connection is disconnected, and pipelines that signed or published with the key
+stop doing so until you pick another. The key itself stays in Oore.
+
+Someone who manages an app can take a shared key off that app.
+
+## Delete a key
+
+A key can only be deleted when no app uses it. If one does, **Delete** names the
+apps and offers to remove the key from them first.
+
+A workflow file that names the key does not stop you, but its builds fail until the
+file is changed. Oore names those files before you confirm. A deleted key cannot be
+brought back.
+
+## From the API
+
+| Request                                     | What it does                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| `GET /v1/credentials?apps=true`             | Lists every key, never a value                                     |
+| `GET /v1/projects/{project_id}/credentials` | Lists what one app can use                                         |
+| `PATCH /v1/credentials/{id}`                | Renames it, shares it with `shared`, or moves it with `project_id` |
+| `POST /v1/credentials/{id}/detach`          | Removes it from the app in `project_id`, or from all without it    |
+| `DELETE /v1/credentials/{id}`               | Deletes it, or returns `409` with what still uses it               |
+
+Every change is written to the [audit log](/team/audit-log).
+
+## Next step
+
+[Use secrets in a pipeline](/build/pipelines/secrets).

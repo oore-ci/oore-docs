@@ -41,14 +41,14 @@ Every app on the instance can now use the key. To keep a key to one app, add it
 under **Store accounts** on that app's **Credentials** tab instead. That needs
 app developer access or above.
 
-Replacing a key updates every app and pipeline that uses it. Before Oore deletes
-one that is in use, it names the apps and pipelines that stop working. Those apps
-are disconnected from the App Store until you pick another key.
+Replacing a key updates every app and pipeline that uses it. A key in use cannot be
+deleted: remove it from its apps first, as in
+[Manage stored keys](/build/pipelines/stored-keys).
 
 ## 3. Connect the app
 
 Open the app's **Stores** tab, select **Connect** in the **App Store** row,
-choose the **Key** (keys of the whole instance are marked **Organization**), enter the **Bundle ID**, and select **Save**.
+choose the **Key** (keys of the whole instance are marked **Shared**), enter the **Bundle ID**, and select **Save**.
 
 ## Verify the result
 
