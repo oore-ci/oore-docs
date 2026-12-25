@@ -71,7 +71,7 @@ profile. Keep the TestFlight pipeline as it is and add a second one for testers:
 
 1. Create an ad hoc provisioning profile at Apple that lists the testers'
    iPhones. See [Register an iOS test device](/build/distribute/ios-devices).
-2. On the app's **Stores** tab, under **Signing and stores**, select **Add
+2. On the app's **Credentials** tab, under **Signing files**, select **Add
    signing**. Add your distribution certificate with the ad hoc profile, and
    name it `ad-hoc`.
 3. In the repository, commit `.oore/ad-hoc-ios.yaml`:

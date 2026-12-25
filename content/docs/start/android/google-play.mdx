@@ -44,7 +44,7 @@ Google can take a few minutes to accept a newly invited service account.
 
 1. In Oore, open the app's **Stores** tab. In the **Google Play** row, select
    **Connect**.
-2. For **Service account**, keep **A new .json file**. In
+2. For **Service account**, choose **A new .json file**. In
    **Service account .json**, choose the JSON key file.
 3. In **Package**, enter the application ID, such as `com.example.app`.
 4. Select **Save**.
@@ -53,7 +53,7 @@ Oore checks the key with Google Play, and the row turns red with Google's
 reason if it is refused.
 
 Oore stores the key as an encrypted secret of the app, named
-`PLAY_SERVICE_ACCOUNT`. Nobody can read it back, and builds see it only as
+`PLAY_SERVICE_ACCOUNT` unless that name is taken. Nobody can read it back, and builds see it only as
 `***` in logs.
 
 ## 4. Turn on publishing

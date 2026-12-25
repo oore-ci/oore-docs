@@ -30,12 +30,14 @@ passes through the daemon.
 Store the whole JSON key file as a secret named `PLAY_SERVICE_ACCOUNT`. When
 all your apps are in one Play Console developer account, store it once as an
 instance secret: open **Settings > Secrets and credentials** and, under
-**Store keys**, select **Add key** and choose **Google Play** for **Store**.
+**Store accounts**, select **Add account** and choose **Google** for **Store**.
 An app or pipeline secret with the same name overrides it.
 
 Then connect the app: on the app's **Stores** tab, select **Connect** in
-the **Google Play** row. For **Service account**, choose the secret, or **A new
-.json file** to add the key here. Enter the application ID in **Package**, and
+the **Google Play** row. For **Service account**, choose one: the list has the
+app's own and the ones every app can use, marked **Organization**. Or choose
+**A new .json file** to add the key here, for this app or, as an instance admin,
+for every app. Enter the application ID in **Package**, and
 select **Save**. The **Stores** tab needs app maintainer, instance admin or
 instance owner access. Oore checks the
 key with Google Play; see [step 3](#3-test-the-credentials).

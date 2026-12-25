@@ -47,10 +47,10 @@ Keep the `.p8` file in a secure place outside Oore as well.
 ## 3. Store the key in Oore
 
 1. In Oore, open **Settings > Secrets and credentials**.
-2. Under **Store keys**, select **Add key**. Keep **Store** on
+2. Under **Store accounts**, select **Add account**. Keep **Store** on
    **App Store Connect**.
 3. Enter a **Name**, the **Key ID**, and the **Issuer ID**, and choose the
-   `.p8` file for **Private key**.
+   `.p8` file for **Private key .p8**.
 4. Select **Save**.
 
 Every app on this instance can now use the key without another upload.
@@ -59,7 +59,7 @@ Every app on this instance can now use the key without another upload.
 
 1. Open the app's **Stores** tab. In the **App Store** row, select
    **Connect**.
-2. For **Key**, choose the key you added. In **Bundle ID**, enter the app's
+2. **Key** starts on the key you added, marked **Organization**. In **Bundle ID**, enter the app's
    bundle ID.
 3. Select **Save**.
 
@@ -68,7 +68,7 @@ Every app on this instance can now use the key without another upload.
 1. Export your Apple Distribution certificate as a `.p12` file, and download an
    **App Store** provisioning profile for each bundle ID, as in
    [Export iOS certificates and profiles](/build/sign/ios/certificates).
-2. On the app's **Stores** tab, under **Signing and stores**, select
+2. On the app's **Credentials** tab, under **Signing files**, select
    **Add signing**. For **Kind**, choose **iOS certificate**.
 3. Choose the `.p12` for **Certificate**, enter the **Certificate password**, and
    add the **Profiles**.
@@ -146,7 +146,7 @@ the build again.
 **The build reports a missing profile for an extension**
 
 Create an App Store profile for the extension's bundle ID. In the identity's
-menu on the **Stores** tab, select **Replace files**, and add it with the
+menu on the **Credentials** tab, select **Replace files**, and add it with the
 others.
 
 ## Next step
