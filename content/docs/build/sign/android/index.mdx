@@ -3,9 +3,9 @@ title: 'Add Android signing'
 description: 'Add an Android keystore to the app’s signing library so Gradle signs the APK or App Bundle with it.'
 ---
 
-Add a keystore to the app's signing library once, then pick it on each
-pipeline, so Gradle signs the APKs or App Bundles that pipeline builds and the
-runner verifies them.
+Add a keystore to the app's signing library once, then name it in the
+pipeline's `.oore.yaml`, so Gradle signs the APKs or App Bundles that pipeline
+builds and the runner verifies them.
 
 [How signing works in Oore](/concepts/signing) explains how the keystore
 reaches Gradle and what can read it.
@@ -13,10 +13,9 @@ reaches Gradle and what can read it.
 ## What you need
 
 - App maintainer, instance admin, or instance owner access, for the app's
-  **Stores** tab. An app developer can pick a keystore that is already in the
-  library, or add the first one with **Add signing** in the pipeline's
-  **Android signing** row.
-- A working Android pipeline that produces an APK or App Bundle.
+  **Stores** tab. An app developer can add a keystore through the API.
+- A working Android pipeline that builds an APK or App Bundle from a version 2
+  file. See [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml).
 - A `.jks` or `.keystore` file, its store password, key alias, and key
   password.
 
@@ -39,25 +38,33 @@ keytool -genkeypair -v -keystore my-release-key.jks \
 
 Record the store password, alias, and key password when prompted.
 
-## 2. Add the keystore and pick it
+## 2. Add the keystore and name it
 
 1. Open the app, then its **Stores** tab. Under **Signing and stores**, select
    **Add signing**, choose **Android keystore**, select the `.jks` file, and
    enter the keystore password and key alias. Enter the key password when it
-   differs from the keystore password. Select **Save**.
-2. Open the pipeline and its **Setup** tab. In the **Android signing** row,
-   select **Change** and pick the keystore for **Release keystore**.
-3. Select **Save**.
+   differs from the keystore password. Enter a **Name**, such as `upload-key`,
+   and select **Save**.
+2. In the pipeline's `.oore.yaml`, name the keystore:
 
-A keystore for debug builds has no field in the web app. Set `debug` with
-[Update Android signing](/openapi/operations/update_pipeline_android_signing)
-only when that pipeline's supported Flutter
-build command produces a debug artifact that needs a specific key. Keystores
-saved on a pipeline before the signing library existed were moved into it
-automatically, named after the pipeline (such as `android-release-keystore`).
-For automation, use the generated
-[Update Android signing configuration](/openapi/operations/update_pipeline_android_signing)
-operation.
+   ```yaml
+   signing:
+     android: upload-key
+   ```
+
+3. Check the name, then commit the file:
+
+   ```bash
+   oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+   ```
+
+The keystore signs release builds. A workflow can name its own keystore; see
+[Use the app's signing library](/build/sign/project-library).
+
+A pipeline that saved a keystore in Oore before signing moved to the file keeps
+signing with it while its file names none. That keystore is in the library,
+named after the pipeline (such as `android-release-keystore`). Use **Replace
+files** in its menu to change it.
 
 ## 3. Run a signed build
 
@@ -76,8 +83,7 @@ under `build/app/outputs`, including flavored output. Two things change:
 
 - Gradle writes a flavored App Bundle to a folder named after the flavor, such
   as `build/app/outputs/bundle/prodRelease/app-prod-release.aab`. In the
-  pipeline's **Builds** row, or in the file's `artifacts`, use a pattern that
-  matches it, such as
+  file's `artifacts`, use a pattern that matches it, such as
   `build/app/outputs/bundle/**/*.aab`, instead of
   `build/app/outputs/bundle/release/*.aab`.
 - Every flavor in one run must use the same variant, such as release. To build

@@ -27,9 +27,9 @@ stages run. The supported boundary is what repository child processes receive,
 not a promise that the parent waits until every repository command has
 finished before retrieving material.
 
-Signing files belong to an app, in its signing library. Each pipeline, or each
-workflow of a version 2 file, picks the named identity it signs with. See
-[Move credentials into the app library](/build/sign/project-library).
+Signing files belong to an app, in its signing library. A version 2 file, or
+each workflow in it, names the identity it signs with. See
+[Use the app's signing library](/build/sign/project-library).
 
 ## Android signs in Gradle
 
@@ -52,8 +52,7 @@ committing it. See
 ## iOS adds Apple identity and device rules
 
 iOS signing combines a certificate, provisioning profiles, Team ID, and bundle
-identifier mappings. Oore supports manually uploaded assets, App Store Connect
-API synchronization, and a hybrid of those paths.
+identifier mappings, from the identity in the app's signing library.
 
 The Direct runner account must have an active macOS login session. Oore creates
 temporary job signing state and attempts to restore and remove it after the
@@ -78,6 +77,6 @@ to run as that macOS account.
 ## Next step
 
 [Add Android signing](/build/sign/android) or
-[configure manual iOS signing](/build/sign/ios/manual). Use the
+[add iOS signing](/build/sign/ios/manual). Use the
 [environment reference](/reference/config/environment) for supported
 repository inputs.

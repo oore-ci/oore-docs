@@ -43,30 +43,12 @@ account's permissions. Use a repository you would run on this Mac yourself.
 
 1. If the **Add a pipeline** sheet is not open, open the app's **Pipelines**
    tab and select **Add pipeline**.
-2. In **Builds**, pick **iOS test app**. In **Name**, enter `iOS`.
-3. Select **Add pipeline**. Oore opens the pipeline's
-   **Setup** tab.
-4. In the **Builds** row, select **Change**. In **Files**, replace
-   the pattern with:
-
-   ```text
-   build/ios/iphoneos/*.app
-   ```
-
-5. Select **Save**.
-
-The pipeline says **Needs signing before it can build**. That is about the
-installable `.ipa` that its starter collects. With the pattern above, the
-build runs without signing.
+2. In **Builds**, pick **iOS app, unsigned**. In **Name**, enter `iOS`.
+3. Select **Add and run build**. Oore starts the first build and opens its page.
 
 Without signing, Oore runs `flutter build ios --release --no-codesign`. That
-command produces `Runner.app` instead of an `.ipa`, so the pattern above
-collects the app bundle. Oore zips it as `Runner.app.zip`.
-
-## 3. Run the build
-
-On the pipeline's page, select **Run build**. Check the **Branch**, then
-select **Run build** again. Oore opens the build page.
+command produces `Runner.app` instead of an installable `.ipa`. Oore zips it as
+`Runner.app.zip`.
 
 ## Check the result
 

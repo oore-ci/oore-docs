@@ -57,13 +57,13 @@ side.
 For each build, Oore resolves signing, publishing and approval in this order.
 The first one that is set wins.
 
-| Decision        | 1. Pipeline's workflow settings  | 2. The file                                  | 3. The pipeline                        |
-| --------------- | -------------------------------- | -------------------------------------------- | -------------------------------------- |
-| Android signing | `android_identity_id`            | `signing.android`, workflow first            | The pipeline's Android signing         |
-| iOS signing     | `ios_identity_id`                | `signing.ios`, workflow first                | The pipeline's iOS signing             |
-| Store uploads   | `publish_enabled` off stops them | `publish` on the targets, workflow first     | **App Store** and **Google Play** rows |
-| Approval        | `approval_required`              | Not set in files                             | The pipeline's approval policy         |
-| Triggers        | Not set per workflow             | The workflow's `on`, else the top-level `on` | The pipeline's trigger settings        |
+| Decision        | 1. Pipeline's workflow settings  | 2. The file                                  | 3. The pipeline                             |
+| --------------- | -------------------------------- | -------------------------------------------- | ------------------------------------------- |
+| Android signing | `android_identity_id`            | `signing.android`, workflow first            | Signing saved before it moved to the file   |
+| iOS signing     | `ios_identity_id`                | `signing.ios`, workflow first                | Signing saved before it moved to the file   |
+| Store uploads   | `publish_enabled` off stops them | `publish` on the targets, workflow first     | Uploads saved before they moved to the file |
+| Approval        | `approval_required`              | Not set in files                             | The pipeline's approval policy              |
+| Triggers        | Not set per workflow             | The workflow's `on`, else the top-level `on` | The pipeline's trigger settings             |
 
 The per-workflow settings are set through the
 [Update workflow settings](/openapi/operations/update_pipeline_workflow_settings)
@@ -88,7 +88,7 @@ build at a key the app does not hold.
 ## Next step
 
 - [Run two workflows from one file](/build/pipelines/two-workflows)
-- [Move credentials into the app library](/build/sign/project-library)
+- [Use the app's signing library](/build/sign/project-library)
 - [Add pipelines from the repository](/build/pipelines/from-the-repository)
 - Every field in the [`.oore.yaml` version 2 reference](/reference/config/oore-yaml-v2)
   and the [pipeline settings reference](/reference/config/pipeline-settings)

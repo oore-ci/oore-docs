@@ -32,19 +32,18 @@ find. If Oore found neither a file nor a platform for a starter, there is no
 For a Flutter app, **Builds** offers a starter for each platform folder the
 repository has:
 
-| Starter              | What it sets up                                                   |
-| -------------------- | ----------------------------------------------------------------- |
-| **Android test app** | A debug APK with `flutter build apk --debug`. No signing needed   |
-| **iOS test app**     | An iOS build that keeps the `.ipa`. Add signing before you run it |
-| **macOS app**        | A release macOS build that keeps the `.app`                       |
+| Starter               | What it sets up                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| **Android test app**  | A debug APK with `flutter build apk --debug`. No signing needed                        |
+| **iOS app, unsigned** | An iOS build that keeps the `.app`. It checks that the app builds and installs nowhere |
+| **macOS app**         | A release macOS build that keeps the `.app`                                            |
 
 Change **Name** if the pipeline should be called something else.
 
 ## 3. Add the pipeline
 
 Select **Add and run build**. Oore adds the pipeline, starts its first build,
-and opens the build page. A starter that needs signing first is added with
-**Add pipeline** instead, and Oore opens the pipeline's **Setup** tab.
+and opens the build page.
 
 With an app connected to GitHub or GitLab, the new pipeline builds every push,
 pull request and tag. To narrow that, change **Starts on** in the next step.
@@ -56,19 +55,14 @@ pipeline's **Setup** tab to change them:
 
 - **Builds** > **Change** for the build command of each platform and the
   **Files** each build keeps, as patterns separated by commas.
-- **iOS signing** and **Android signing** > **Change** for the certificate
-  or keystore, from the app's signing library. While the library has none,
-  the button is **Add signing**.
-- **App Store** and **Google Play** > **Change** for store uploads. While
-  Oore has no Google Play service account for the app, **Change** opens the
-  app's **Stores** tab to connect one.
 - **Rules** > **Change** for what starts it, including schedules, who approves
   its builds, how many run at once, and how large its files may get.
 - **Edit** in the pipeline's menu for its name and the minutes after which a
   build stops.
 
-Everything else, such as commands before and after the build, variables, the
-Flutter version, and runner labels, is set in a pipeline file. See
+Everything else, such as signing, store uploads, commands before and after the
+build, variables, the Flutter version, and runner labels, is set in a pipeline
+file. See
 [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml). The same
 settings can be changed over the API, as listed in
 [Pipeline settings](/reference/config/pipeline-settings).

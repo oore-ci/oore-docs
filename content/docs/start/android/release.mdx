@@ -3,7 +3,7 @@ title: 'Sign an Android release'
 description: 'Create an upload key, add it to a release pipeline, and build a signed App Bundle.'
 ---
 
-On this page you create a second pipeline that builds a release App Bundle
+On this page you write a pipeline file that builds a release App Bundle
 (`.aab`) and signs it with your upload key. Google Play accepts only App
 Bundles signed with that key, so this is the build you deliver to testers on
 the next page.
@@ -14,9 +14,9 @@ Gradle without your repository's code reading it.
 ## What you need
 
 - The Oore app from [Build your first Android app](/start/android/first-build),
-  with one successful build. The repository has no `.oore.yaml`, because a file
-  replaces the build settings on this page. With a file, follow
-  [Add Android signing](/build/sign/android) instead.
+  with one successful build. If the repository already has a `.oore.yaml`,
+  follow [Add Android signing](/build/sign/android) instead.
+- Write access to the app's repository.
 - A JDK for `keytool`. Android Studio includes one.
 - Your app's application ID, such as `com.example.app`, from
   `android/app/build.gradle` or `android/app/build.gradle.kts`.
@@ -47,39 +47,48 @@ it before you can publish updates.
 
 </Callout>
 
-## 2. Create the release pipeline
+## 2. Add the key to Oore
 
 1. Open the app's **Stores** tab. Under **Signing and stores**, select
-   **Add signing**. For **Kind**, choose **Android keystore**. Select the
-   **Keystore** file and enter the **Keystore password**, **Key alias**, and
-   **Key password**, then select **Save**. The keystore is saved to the app's
-   signing library.
-2. On the app's **Pipelines** tab, select **Add pipeline**. In **Builds**,
-   pick **Android test app**, and in **Name**, enter `Release Android`.
-   Select **Add and run build**. Oore adds the pipeline and starts a debug
-   build with it, which you can cancel.
-3. On the app's **Pipelines** tab, open `Release Android`, then its **Setup**
-   tab. In the **Builds** row, select **Change**. In **Android command**, enter:
+   **Add signing**. For **Kind**, choose **Android keystore**.
+2. Select the **Keystore** file and enter the **Keystore password**,
+   **Key alias**, and **Key password**.
+3. In **Name**, enter `upload-key`, then select **Save**. The keystore is saved
+   to the app's signing library.
 
-   ```bash
-   flutter build appbundle --release
+## 3. Create the release pipeline
+
+1. In the repository, create `.oore/release-android.yaml`:
+
+   ```yaml
+   version: 2
+
+   signing:
+     android: upload-key
+
+   targets:
+     android:
+       build: flutter build appbundle --release
+       artifacts: ['build/app/outputs/bundle/release/*.aab']
    ```
 
-   In **Files**, enter `build/app/outputs/bundle/release/*.aab`, then select
-   **Save**.
-
-   The starter's command builds an APK. This command builds the App Bundle
-   that Google Play needs instead. The version code comes from the number
+   The version code comes from the number
    after `+` in `pubspec.yaml`'s `version`, such as `12` in `2.5.1+12`.
    Google Play needs a higher one for each upload, so bump it in a commit for
    each store release. QA builds of one release can share it. To give every
    build a new number instead, see
    [Version codes](/reference/config/oore-yaml#version-codes).
 
-4. On the same tab, in the **Android signing** row, select **Change**. For
-   **Release keystore**, choose the keystore you added, then select **Save**.
+2. Commit the file to the app's default branch.
+3. On the app's **Pipelines** tab, select **Add pipeline**. In **Builds**, pick
+   the file. If it is not listed, pick **Another file** and enter
+   `.oore/release-android.yaml`.
+4. In **Name**, enter `Release Android`, then add the pipeline.
 
-## 3. Run the release build
+The debug pipeline from the first page keeps building from its own settings,
+because it reads `.oore.yaml`, which the repository does not have.
+
+## 4. Run the release build
 
 On the pipeline's page, select **Run build**. Check the **Branch**, then
 select **Run build** again.
@@ -114,8 +123,8 @@ Check the alias with `"$JAVA_BIN/keytool" -list -keystore upload-keystore.jks`.
 **The build fails with "artifact patterns matched no files"**
 
 The command did not produce a bundle under `build/app/outputs/bundle/release`.
-Check that **Android command** is exactly the command above, without a
-`--flavor`, and that **Files** names the `.aab` folder. A flavored app writes
+Check that `build` is exactly the command above, without a
+`--flavor`, and that `artifacts` names the `.aab` folder. A flavored app writes
 its bundle to a folder named after the flavor instead. See
 [Flavored apps](/build/sign/android#flavored-apps) for the pattern to use.
 

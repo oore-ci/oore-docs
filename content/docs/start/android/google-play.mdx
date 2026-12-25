@@ -58,14 +58,20 @@ Oore stores the key as an encrypted secret of the app, named
 
 ## 4. Turn on publishing
 
-1. Open the `Release Android` pipeline and its **Setup** tab. In the
-   **Google Play** row, select **Change**.
-2. Turn on **Publish**.
-3. In **Track**, enter `internal`, the name the Play API gives internal
-   testing.
-4. Leave **Roll out to** at 100%, then select **Save**.
+1. In the repository, add `publish` to `.oore/release-android.yaml`:
 
-The pipeline's **Google Play** row now reads **internal track**.
+   ```yaml
+   targets:
+     android:
+       build: flutter build appbundle --release
+       artifacts: ['build/app/outputs/bundle/release/*.aab']
+       publish:
+         play: { track: internal, service_account: PLAY_SERVICE_ACCOUNT }
+   ```
+
+   `internal` is the name the Play API gives internal testing.
+
+2. Commit the file to the branch you build.
 
 ## 5. Run a release build
 
@@ -116,8 +122,6 @@ Your Android app now reaches testers on every release build. From here:
   without rebuilding it, with an approval and a staged rollout.
 - [Build on every push](/build/sources/github): turn on External Access, then
   connect GitHub or GitLab.
-- [Move the pipeline into `.oore.yaml`](/build/pipelines/oore-yaml) so it is
-  reviewed with your code.
 - Ship the same app on iOS: [Build your first iOS app](/start/ios/first-build).
 
 For every Google Play setting, such as staged rollouts and release notes, see
