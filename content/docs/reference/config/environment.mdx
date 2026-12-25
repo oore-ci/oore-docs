@@ -85,10 +85,21 @@ resolution.
 ## Managed frontend
 
 The installer persists the frontend service's backend URL, listen address,
-transport assertions, and Trusted Proxy proofs. Use the matching
-`OORE_WEB_*` and `OORE_LOCAL_WEB_*` variables only through the documented
-[installer configuration](/reference/config/installer), where their
-cross-field validation is defined.
+transport assertions, and Trusted Proxy proofs, so an installed frontend needs
+none of these. When you start `oore-web serve` yourself, each one sets
+a default. A command-line option wins over it, but the two proofs have none:
+
+| Variable                                             | Purpose                                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `OORE_WEB_LISTEN`                                    | Address to serve on; `127.0.0.1:4173` unless set                                    |
+| `OORE_WEB_BACKEND_URL`                               | Daemon to send API requests to; `http://127.0.0.1:8787` unless set                  |
+| `OORE_WEB_DIST_DIR`                                  | Folder with the built web app                                                       |
+| `OORE_WEB_TRUSTED_PROXY_SHARED_SECRET`               | Proof the daemon expects from the frontend; `OORE_TRUSTED_PROXY_SHARED_SECRET` wins |
+| `OORE_WEB_TRUSTED_PROXY_SHARED_SECRET_FILE`          | File with that proof; `OORE_TRUSTED_PROXY_SHARED_SECRET_FILE` wins                  |
+| `OORE_WEB_TRUSTED_PROXY_USER_EMAIL_HEADER`           | Header that carries the signed-in email; `x-oore-user-email` unless set             |
+| `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SHARED_SECRET`      | Proof your proxy sends to the frontend                                              |
+| `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SHARED_SECRET_FILE` | File with that proof                                                                |
+| `OORE_WEB_UPSTREAM_TRUSTED_PROXY_SECRET_HEADER`      | Header that carries that proof; `x-oore-web-trusted-proxy-secret` unless set        |
 
 Signing material is not a public repository environment contract. The runner
 keeps Oore-managed Android and iOS signing variables out of repository-owned

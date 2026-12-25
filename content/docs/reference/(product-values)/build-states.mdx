@@ -6,17 +6,17 @@ description: 'Build lifecycle states, valid transitions, and timing fields in Oo
 
 Every build has one of the following `status` values.
 
-| State       | Meaning                                                  |
-| ----------- | -------------------------------------------------------- |
-| `queued`    | Created and waiting for scheduling                       |
-| `scheduled` | Selected for a runner queue but not yet claimed          |
-| `assigned`  | Claimed by a runner                                      |
-| `running`   | Build commands are executing                             |
-| `succeeded` | Execution completed successfully                         |
-| `failed`    | Execution completed with a failure                       |
-| `canceled`  | Canceled before completion                               |
-| `timed_out` | The runner or service marked execution as timed out      |
-| `expired`   | No longer active after queue expiry or retention cleanup |
+| State       | Meaning                                             |
+| ----------- | --------------------------------------------------- |
+| `queued`    | Created and waiting for scheduling                  |
+| `scheduled` | Selected for a runner queue but not yet claimed     |
+| `assigned`  | Claimed by a runner                                 |
+| `running`   | Build commands are executing                        |
+| `succeeded` | Execution completed successfully                    |
+| `failed`    | Execution completed with a failure                  |
+| `canceled`  | Canceled before completion                          |
+| `timed_out` | The runner or service marked execution as timed out |
+| `expired`   | Its files were removed by retention cleanup         |
 
 ## Valid transitions
 

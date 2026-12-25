@@ -15,10 +15,10 @@ const gitBinaryMediaAdapter = {
 
 /**
  * curl against your own instance: `$OORE_URL` instead of a sample host,
- * `$OORE_TOKEN` as the bearer token, and shell variables for path values the
- * reader has not filled in yet.
+ * `$OORE_TOKEN` as the bearer token of a call that needs one, and shell
+ * variables for path values the reader has not filled in yet.
  */
-export const ooreCurl: CodeUsageGenerator = {
+export const ooreCurl = (needsToken: boolean): CodeUsageGenerator => ({
   label: 'cURL',
   lang: 'bash',
   generate(data) {
@@ -27,7 +27,11 @@ export const ooreCurl: CodeUsageGenerator = {
     for (const [name, param] of Object.entries(data.path ?? {})) {
       const value = String(param.value ?? '')
       if (value === '' || value === 'string') {
-        pathname = pathname.replace(`/${value}`, `/${shellVariable(name)}`)
+        // The whole segment: an empty value matches no other slash.
+        pathname = pathname.replace(
+          new RegExp(`/${value}(?=/|$)`),
+          () => `/${shellVariable(name)}`,
+        )
       }
     }
     const target = `$OORE_URL${pathname}${url.search}`
@@ -45,11 +49,11 @@ export const ooreCurl: CodeUsageGenerator = {
     const typedToken = String(authorization?.[1].value ?? '')
       .replace(/^Bearer\s*/i, '')
       .trim()
-    lines.push(
-      typedToken && typedToken !== '<token>'
-        ? `-H "Authorization: Bearer ${typedToken}"`
-        : '-H "Authorization: Bearer $OORE_TOKEN"',
-    )
+    if (typedToken && typedToken !== '<token>') {
+      lines.push(`-H "Authorization: Bearer ${typedToken}"`)
+    } else if (needsToken) {
+      lines.push('-H "Authorization: Bearer $OORE_TOKEN"')
+    }
     for (const [name, param] of headers) {
       if (name.toLowerCase() === 'authorization') continue
       lines.push(`-H "${name}: ${String(param.value)}"`)
@@ -68,16 +72,21 @@ export const ooreCurl: CodeUsageGenerator = {
     }
     return lines.join(' \\\n  ')
   },
+})
+
+const openAPIPage = (needsToken: boolean) => {
+  const codeUsages = registerDefault(createCodeUsageGeneratorRegistry())
+  codeUsages.add('curl', ooreCurl(needsToken))
+  return createOpenAPIPage({
+    codeUsages,
+    mediaAdapters: {
+      'application/x-git-upload-pack-advertisement': gitBinaryMediaAdapter,
+      'application/x-git-upload-pack-request': gitBinaryMediaAdapter,
+      'application/x-git-upload-pack-result': gitBinaryMediaAdapter,
+    },
+  })
 }
 
-const codeUsages = registerDefault(createCodeUsageGeneratorRegistry())
-codeUsages.add('curl', ooreCurl)
-
-export const OpenAPIPage = createOpenAPIPage({
-  codeUsages,
-  mediaAdapters: {
-    'application/x-git-upload-pack-advertisement': gitBinaryMediaAdapter,
-    'application/x-git-upload-pack-request': gitBinaryMediaAdapter,
-    'application/x-git-upload-pack-result': gitBinaryMediaAdapter,
-  },
-})
+export const OpenAPIPage = openAPIPage(true)
+/** For a call that anyone can make. */
+export const PublicOpenAPIPage = openAPIPage(false)

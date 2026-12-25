@@ -12,6 +12,7 @@ import path from 'node:path'
 
 import { openAPICategoryPages } from '@/lib/openapi-categories'
 import { openapi } from '@/lib/openapi'
+import { isProtected } from '@/lib/openapi-markdown'
 import { isRecord } from '@/lib/shared'
 
 type AuthoredPageData = CollectionEntry<'docs'>['data'] & {
@@ -282,6 +283,7 @@ export function openAPIOperationDetails(page: DocsPage) {
   return {
     description: operationDescription ?? summary ?? `${method} ${item.path}`,
     method,
+    needsToken: isProtected(operation),
     operationId,
     path: item.path,
     title,
