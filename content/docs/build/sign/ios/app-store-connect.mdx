@@ -31,20 +31,24 @@ well.
 ## 2. Store the key
 
 1. Open **Settings > Secrets and credentials**.
-2. Under **Store keys**, select **Add key**. Keep **Store** on
+2. Under **Store accounts**, select **Add account**. Keep **Store** on
    **App Store Connect**.
 3. Enter a **Name**, the **Key ID** and the **Issuer ID**, and choose the
-   `.p8` file for **Private key**.
+   `.p8` file for **Private key .p8**.
 4. Select **Save**.
 
-Every app on the instance can now use the key. Replacing it updates every
-pipeline that uses it on its next build. Oore refuses to delete a key while a
-pipeline uses it.
+Every app on the instance can now use the key. To keep a key to one app, add it
+under **Store accounts** on that app's **Credentials** tab instead. That needs
+app developer access or above.
+
+Replacing a key updates every app and pipeline that uses it. Before Oore deletes
+one that is in use, it names the apps and pipelines that stop working. Those apps
+are disconnected from the App Store until you pick another key.
 
 ## 3. Connect the app
 
 Open the app's **Stores** tab, select **Connect** in the **App Store** row,
-choose the **Key**, enter the **Bundle ID**, and select **Save**.
+choose the **Key** (keys of the whole instance are marked **Organization**), enter the **Bundle ID**, and select **Save**.
 
 ## Verify the result
 

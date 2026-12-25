@@ -14,8 +14,8 @@ signing path.
 
 ## What you need
 
-- App maintainer, instance admin, or instance owner access, for the app's
-  **Stores** tab. An app developer can add an identity through the API.
+- App developer or maintainer, instance admin, or instance owner access, for
+  the app's **Credentials** tab.
 - An iOS pipeline that builds from a version 2 file. See
   [Move a pipeline into `.oore.yaml`](/build/pipelines/oore-yaml).
 - The [prepared certificate, profiles, Team ID, and bundle
@@ -25,7 +25,7 @@ signing path.
 
 ## 1. Add the identity to the signing library
 
-Open the app, then its **Stores** tab. Under **Signing and stores**, select
+Open the app, then its **Credentials** tab. Under **Signing files**, select
 **Add signing**, choose **iOS certificate**, upload the `.p12` with its
 password, and add one `.mobileprovision` per bundle. Ad hoc profiles make an
 ad hoc identity; App Store profiles make one for TestFlight and the App Store.

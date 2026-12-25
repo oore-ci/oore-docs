@@ -10,8 +10,8 @@ from the same pipeline.
 
 ## What you need
 
-- App maintainer, instance admin, or instance owner access, for the app's
-  **Stores** tab. An app developer can use the API.
+- App developer or maintainer, instance admin, or instance owner access, for
+  the app's **Credentials** tab.
 - The signing files: an Android keystore (`.jks`) with its alias and
   passwords, or an iOS distribution certificate (`.p12`) with its password
   and one ad hoc or App Store provisioning profile per bundle ID. See
@@ -20,7 +20,7 @@ from the same pipeline.
 
 ## 1. Add identities to the library
 
-1. Open the app's **Stores** tab and find **Signing and stores**.
+1. Open the app's **Credentials** tab and find **Signing files**.
 2. Select **Add signing**.
 3. Choose the **Kind**:
    - **Android keystore**: choose the **Keystore** and enter the
@@ -85,7 +85,7 @@ pipeline's builds of the workflow. See
 ## 4. Move the Google Play key too
 
 Store the Google Play service account key as an app secret, such as
-`PLAY_SERVICE_ACCOUNT`, on the app's **Settings** tab, then name it in
+`PLAY_SERVICE_ACCOUNT`, on the app's **Credentials** tab, then name it in
 the Android target that publishes:
 
 ```yaml
@@ -121,16 +121,18 @@ changed there:
 **A build is refused with `invalid_signing`**
 
 The message names the workflow and field. Add the identity on the app's
-**Stores** tab, fix the name in the file, or pick an identity of the
+**Credentials** tab, fix the name in the file, or pick an identity of the
 right kind. An App Store Connect upload needs an identity with App Store
 profiles.
 
-**An identity cannot be deleted**
+**Deleting an identity says pipelines cannot sign**
 
-A pipeline still signs with it, in its workflow settings or in the signing it
-saved earlier. Pick another identity in the workflow settings, or use **Replace
-files** instead. A pipeline that saved it has to be deleted first. Deleting an identity that only
-files name succeeds, and their builds are refused until the file names another.
+Those pipelines sign with it, in their workflow settings or in the signing they
+saved earlier. Use **Replace files** to keep them signing, or select **Delete
+anyway** and name another identity in their file. The API returns
+`409 identity_in_use` unless you add `?force=true`. An identity that only files
+name is deleted without this question, and their builds are refused until the file
+names another.
 
 ## Next step
 
