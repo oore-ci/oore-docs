@@ -71,7 +71,7 @@ profile. Keep the TestFlight pipeline as it is and add a second one for testers:
 
 1. Create an ad hoc provisioning profile at Apple that lists the testers'
    iPhones. See [Register an iOS test device](/build/distribute/ios-devices).
-2. On the app's **Credentials** tab, under **Signing files**, select **Add
+2. Under **Signing and secrets** on the app's **Settings** tab, under **Signing files**, select **Add
    signing**. Add your distribution certificate with the ad hoc profile, and
    name it `ad-hoc`.
 3. In the repository, commit `.oore/ad-hoc-ios.yaml`:
@@ -88,7 +88,7 @@ profile. Keep the TestFlight pipeline as it is and add a second one for testers:
        artifacts: [build/ios/ipa/*.ipa]
    ```
 
-4. On the app's **Pipelines** tab, select **Add** and pick the file in
+4. On the app's **Settings** tab, select **Add** and pick the file in
    **Builds**. In **Name**, enter `iOS ad hoc`.
 5. Run a build of the `iOS ad hoc` pipeline.
 
@@ -167,7 +167,7 @@ A latest-build link always installs the newest successful build of a
 pipeline, so testers can bookmark it, or you can print its QR code, instead
 of sending a new link for each build.
 
-1. Open the pipeline and its **Setup** tab. Making links needs developer
+1. Open the pipeline and its **Settings** tab. Making links needs developer
    access or higher to the app.
 2. Under **Links to the newest build**, select **New**.
 3. Choose the **Platform**. In **Branch**, enter a branch if only its builds

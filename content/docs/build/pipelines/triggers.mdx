@@ -24,7 +24,8 @@ Every field, pattern rule, and limit is in
 ## 1. Open the pipeline's settings
 
 1. Open the app, then the pipeline.
-2. Select its **Setup** tab. Triggers and approval are under **Rules**.
+2. Select its **Settings** tab. Everything below is on this page, and
+   **Save** at the bottom keeps what you changed.
 
 If the pipeline builds a workflow from a `.oore.yaml` version 2 file whose
 workflow or file sets `on`, that `on` decides which events start builds
@@ -34,7 +35,7 @@ approval still come from the pipeline. See
 
 ## 2. Choose the events and branches
 
-1. In the **Starts on** row, select **Change**.
+1. Find **Starts on**.
 2. Under **Events**, select **Pushes**, **Pull requests**, **Tags**, or a
    combination. With none selected, every one of them starts builds.
 3. In **Branches**, enter comma-separated globs such as `main, release/*`.
@@ -45,7 +46,7 @@ nothing sends it events.
 
 ## 3. Filter tags and changed paths
 
-In the same sheet, with commas between patterns:
+Also under **Starts on**, with commas between patterns:
 
 - **Tags** builds only matching tags, such as `v*`.
 - **Only when these files change** builds only when a changed file matches,
@@ -62,7 +63,7 @@ tell which files changed, it builds.
 
 ## 4. Add a schedule
 
-1. In the same sheet, choose how often under **On a schedule**: every day,
+1. Choose how often under **On a schedule**: every day,
    every weekday or every Monday.
 2. In **At, in your time**, choose the hour.
 3. In **Branch to build**, enter a branch, or leave it empty for the app's
@@ -82,8 +83,8 @@ A pipeline can have up to 10 schedules.
 
 ## 5. Set the timeout
 
-1. In the pipeline's menu, select **Edit**.
-2. In **Stop after**, enter the minutes a build may run, up to 1440 (24
+1. Under **Limits**, find **Stop after**.
+2. Enter the minutes a build may run, up to 1440 (24
    hours). The default is 60.
 3. Select **Save**.
 
@@ -92,7 +93,7 @@ to new builds and re-runs, not to builds that already exist.
 
 ## 6. Require approval [#approval]
 
-1. Under **Rules**, select **Change** in the **Approval** row.
+1. Find **Limits**.
 2. Turn on **A maintainer approves builds first**.
 3. Under **Only for these, or for every build**, select the starts that need
    approval, such as **Tags** for release builds. With none selected, every

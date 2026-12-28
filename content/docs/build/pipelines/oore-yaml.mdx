@@ -100,8 +100,8 @@ for the build stop applying.
 
 If the file defines several `workflows`, each build runs one of them.
 **Run build** offers the workflows of the file under **Workflow**. To start
-every manual run on the same one, select **Edit** in the pipeline's menu and
-enter its name in **Workflow**.
+every manual run on the same one, enter its name in
+**Workflow** on the pipeline's **Settings** tab.
 
 Pushes, pull requests and tags start that workflow. With **Workflow** left
 empty, they start one build for each workflow whose `on` matches, so one push
@@ -128,7 +128,7 @@ named `.oore.<name>.yaml` in the repository root, such as
 `.oore.release.yaml`, and files in the `.oore/` directory.
 
 1. Open the app and select **Add pipeline**. When the app already has a
-   pipeline, the action is **Add** on the app's **Pipelines** tab.
+   pipeline, the action is **Add** on the app's **Settings** tab.
 2. In **Builds**, pick the file. If Oore found several files, each is
    listed.
 3. If the file defines several workflows, pick one under **Workflow**, or
@@ -171,7 +171,7 @@ invalid.
 **The build still uses the settings in Oore**
 
 The file is not at the commit Oore built, or the pipeline reads another path.
-Check the branch, and **File** under **Edit** in the pipeline's menu. To
+Check the branch, and **File** on the pipeline's **Settings** tab. To
 read a file outside the repository root, enter its path there.
 
 **A Google Play pipeline stops uploading after the move**

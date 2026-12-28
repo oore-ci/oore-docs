@@ -29,7 +29,7 @@ an app is created and when its source or default branch changes.
 ## Add a pipeline for a file
 
 1. Open the app and select **Add pipeline**. When the app already has a
-   pipeline, the action is **Add** on the app's **Pipelines** tab.
+   pipeline, the action is **Add** on the app's **Settings** tab.
 2. In **Builds**, pick the file. The list holds the valid files Oore found.
 3. When the file defines more than one workflow, **Workflow** picks the one
    this pipeline builds. **Any** leaves the choice to each build.
@@ -37,7 +37,7 @@ an app is created and when its source or default branch changes.
 
 The new pipeline builds from that file and is named after it, unless you
 change **Name**: `.oore.yaml` becomes **Default**, `.oore.release.yaml`
-becomes **Release**, and `.oore/ios/beta.yaml` becomes **Ios beta**. To rename it, select **Edit** in the pipeline's menu.
+becomes **Release**, and `.oore/ios/beta.yaml` becomes **Ios beta**. To rename it, change **Name** on the pipeline's **Settings** tab.
 
 A file that does not parse is not listed until it is fixed. To add a pipeline
 for a file Oore has not read yet, pick **Another file** and enter its path in
@@ -61,10 +61,11 @@ pipeline uses, becomes a pipeline.
 
 ## Pipeline health
 
-The pipeline's **Setup** tab shows its file in the **File** row, or what it
-builds in the **Builds** row while the file is not on the default branch. When
+The pipeline's **Settings** tab shows its file under **File**, with **Open
+file** to read it, or what it builds under **Until there is a file** while the
+file is not on the default branch. When
 the file needs attention, the pipeline says so in red on its page, and the
-app's **Pipelines** tab marks it **Needs a fix**.
+app's **Settings** tab marks it **Needs a fix**.
 
 | The pipeline says                        | Meaning                                                                                  |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
