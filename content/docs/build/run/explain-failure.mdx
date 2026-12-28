@@ -14,9 +14,9 @@ instance owner turns them on and adds a provider.
 ## What you need
 
 - Instance owner access, to turn explanations on.
-- An API key for [Anthropic](https://console.anthropic.com), or the address
-  of an OpenAI-compatible endpoint such as OpenAI, OpenRouter, or a local
-  Ollama.
+- An API key for [Anthropic](https://console.anthropic.com), a ChatGPT
+  Business or Enterprise plan, or the address of an OpenAI-compatible endpoint
+  such as OpenAI, OpenRouter, or a local Ollama.
 - App developer, maintainer, instance admin, or instance owner access in the
   app, to ask for an explanation.
 - A build that is `failed` or `timed_out`.
@@ -29,11 +29,14 @@ instance owner turns them on and adds a provider.
    - **Anthropic** calls the Claude API. The default model is
      `claude-opus-5-5`. You can also enter `claude-sonnet-5-5` or
      `claude-haiku-5-5` in **Model**, which are faster and cost less.
+   - **ChatGPT plan** uses your organization's ChatGPT Business or Enterprise
+     plan. It needs an access token and Codex. See
+     [Use your ChatGPT plan](#use-your-chatgpt-plan).
    - **OpenAI compatible** calls any `/chat/completions` endpoint. Enter its
      address with the version path in **Base URL**, such as
      `https://api.openai.com/v1`, `https://openrouter.ai/api/v1`, or
      `http://localhost:11434/v1` for Ollama, and the model name in **Model**.
-4. Enter the **API key**. A local server such as Ollama may not need one.
+4. Enter the **API key**, or the **Access token** of a ChatGPT plan. A local server such as Ollama may not need one.
 5. Select **Save**.
 
 To check the key without waiting for a failed build, select **Test the AI**
@@ -50,6 +53,49 @@ network. Use `https` for anything else.
 
 Only the instance owner can change these settings or run the test. The audit
 log records each change.
+
+### Use your ChatGPT plan
+
+One connection serves everyone in Oore, and explanations count toward your
+ChatGPT plan instead of an OpenAI API bill.
+
+1. In ChatGPT, ask a workspace owner to
+   [allow access tokens](https://learn.chatgpt.com/docs/enterprise/access-tokens)
+   for you.
+2. Open [Access tokens](https://chatgpt.com/admin/access-tokens), create a
+   token with the **Codex** scope, and copy it. Usage counts toward the plan of
+   whoever creates it. On a pay-as-you-go plan, create the token from a
+   [service account](https://learn.chatgpt.com/docs/enterprise/service-accounts)
+   instead, so it does not depend on one person.
+3. Install [Codex](https://learn.chatgpt.com/docs/cli) on the computer that
+   runs Oore, as the user that runs it:
+
+   ```bash
+   curl -fsSL https://chatgpt.com/codex/install.sh | sh
+   ```
+
+   With Docker, install it on the data volume so it survives updates:
+
+   ```bash
+   docker compose exec oore sh -c \
+     'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_HOME=/data/codex CODEX_INSTALL_DIR=/data/bin sh'
+   ```
+
+4. In **Settings > AI and agents**, choose **ChatGPT plan**, paste the token,
+   and select **Save**.
+5. Select **Test the AI**.
+
+You do not sign in to Codex. Oore gives it the token for each explanation.
+Oore also turns off everything Codex could act with, such as its shell, and
+deletes its files afterwards.
+
+Most tokens expire. When yours does, explanations fail with `ai_auth_failed`.
+Create a new token and paste it in the same place.
+
+Oore has no **Sign in with ChatGPT** button. OpenAI's
+[terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) do not allow
+one person's sign-in to answer other people's requests, and Oore keeps one
+explanation for everyone who can read the build.
 
 ## 2. Explain a build
 
@@ -170,11 +216,20 @@ the owner to check **Settings > AI and agents**.
 
 **The explanation failed with `ai_auth_failed`**
 
-The provider rejected the API key. The owner enters a new key and saves.
+The provider rejected the API key or access token, or it expired. The owner
+enters a new one and saves.
+
+**The explanation failed with `ai_codex_missing`**
+
+The provider is **ChatGPT plan**, and Oore did not find Codex on the computer
+it runs on. [Install it](#use-your-chatgpt-plan) as the user that runs Oore. Oore
+looks in `~/.local/bin`, in `bin` in its data folder, in Homebrew's folders and on
+its `PATH`.
 
 **The explanation failed with `ai_rate_limited` or `ai_timeout`**
 
-The provider was busy or slow. Try again in a minute.
+The provider was busy or slow. Try again in a minute. On a ChatGPT plan it can
+also mean that the plan's usage limit is reached.
 
 **The explanation failed with `ai_refused`**
 
