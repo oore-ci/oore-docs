@@ -17,6 +17,12 @@ and crashes from App Store Connect.
 
 ## 1. Let a service account read Crashlytics
 
+The account that [one command makes for Google Play](/build/distribute/send#get-the-keys)
+can read Crashlytics too, once you pick the Firebase projects it asks about. Run
+the command again to add more projects. Then go on with step 2.
+
+By hand:
+
 1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/firebasecrashlytics.googleapis.com),
    select the project the service account belongs to and turn on the **Firebase
    Crashlytics API**. It can take a few minutes to work.

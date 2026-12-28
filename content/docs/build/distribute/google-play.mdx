@@ -19,7 +19,8 @@ passes through the daemon.
   walks through that first upload.
 - A pipeline with a version 2 file that builds a release App Bundle and signs
   it with your upload key. See [Add Android signing](/build/sign/android).
-- A Google Cloud service account with a JSON key, invited in Play Console
+- A Google Cloud service account with a JSON key, which
+  [one command makes](/build/distribute/send#get-the-keys), invited in Play Console
   under **Users and permissions** with release permissions for the app.
 - Outbound HTTPS from the runner host to `oauth2.googleapis.com` and
   `androidpublisher.googleapis.com`. The daemon host needs the same for

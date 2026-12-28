@@ -3,7 +3,7 @@ title: 'Which setup do I need?'
 description: 'Choose between Local Only and External Access, local and connected repositories, browser clients, and one Mac or several.'
 ---
 
-Oore asks you to make four choices. They depend on each other, so it helps to
+Oore asks you to make five choices. They depend on each other, so it helps to
 see them together before you install. Most teams should start with the
 defaults and change one thing at a time when a real need appears.
 
@@ -12,6 +12,7 @@ defaults and change one thing at a time when a real need appears.
 | Who can sign in       | Local Only         | Anyone other than you, on another device, needs Oore          |
 | Where code comes from | Repository on disk | Pushes and pull requests should start builds                  |
 | Which browser client  | Installed web UI   | People reach Oore over HTTPS from their own devices           |
+| Where Oore runs       | On a Mac           | You have no Mac, or want Oore on a server                     |
 | How many Macs         | One Mac            | One Mac cannot keep up, or builds must run away from the data |
 
 ## Local Only or External Access
@@ -91,8 +92,12 @@ Change it only for a reason you can name:
 | Artifacts in object storage                | [S3 or R2 storage](/operate/storage/artifacts)                                                 |
 | Web UI on another machine                  | A [Web node](/operate/deploy/split-roles), on macOS or [Linux](/operate/deploy/linux-web-node) |
 
-The control plane always runs on macOS. Oore does not support a Linux control
-plane, or running repository commands inside the control plane itself.
+## A Mac or Docker
+
+`oore install` puts the control plane on a Mac. [In Docker](/start/docker) it runs
+on Linux too, with an Android builder beside it, and apps come from GitHub or
+GitLab instead of a folder. iOS builds need a Mac either way, which can join as a
+runner.
 
 ## What we recommend
 

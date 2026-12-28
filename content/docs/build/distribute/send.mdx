@@ -1,0 +1,88 @@
+---
+title: 'Send a build'
+description: 'Give any finished build to testers, Google Play, TestFlight or the App Store from its own page.'
+---
+
+Every finished build has a **Send to** section on its page. It lists each place
+the build can go, and what is missing when it cannot go there yet. Nothing has to
+be set up before: Oore asks for what it needs when you send.
+
+| Place            | What it does                                                       |
+| ---------------- | ------------------------------------------------------------------ |
+| **Testers**      | Emails a [tester group](/build/distribute/testers) an install link |
+| **Install link** | A link and a QR code that install the build on a phone             |
+| **Google Play**  | Uploads the `.aab` to the track you pick                           |
+| **App Store**    | Uploads the `.ipa` to TestFlight, or for a version to review       |
+
+## Send it to a store
+
+1. Open the build and select **Send** in the row of the store.
+2. If the app is not connected yet, add the store's key. The sheet says where
+   to get it. Oore checks the key with the store before it saves it.
+3. Pick where the build goes. The first choice is the one that reaches the
+   fewest people: internal testing on Google Play, TestFlight on the App Store.
+4. Select **Send**.
+
+Oore uploads the file the build already made; nothing is built again. The row shows
+**Sending**, then where the release is.
+
+Whoever can start a build of the app can send it. Adding the store's key needs the
+maintainer role in the app. If the track is part of the app's [path to production](/build/distribute/environments)
+and asks for an approval, the approval still applies.
+
+## When a store cannot take the build
+
+- **Needs an App Bundle, .aab.** Google Play does not take an `.apk`. **See
+  how** shows the line to change in the pipeline's file.
+- **Needs an app signed for the store.** Apple takes only an `.ipa` that is
+  signed with an App Store profile. **Add signing** starts there.
+
+## Get the keys
+
+**Google Play and Firebase** use one Google service account. In
+[Google Cloud Shell](https://shell.cloud.google.com), run:
+
+```bash
+curl -fsSL https://oore.build/google-key | bash
+```
+
+It asks which project to use and which Firebase projects to read, turns on the
+APIs, makes the account, and downloads its key as a `.json` file. Then invite the
+account's email in Play Console under
+[Users and permissions](https://play.google.com/console/users-and-permissions),
+with these rights:
+
+- View app information
+- Release apps to testing tracks
+- Release to production
+
+**The App Store** uses an API key from
+[App Store Connect](https://appstoreconnect.apple.com/access/integrations/api).
+Give it **App Manager** access and download the `.p8` file. Oore reads the Key ID
+from the file's name; copy the Issuer ID from the same page.
+
+## Send every build by itself
+
+Sending by hand is for one build. To upload each build that succeeds, add
+`publish` to the pipeline's file: see
+[Publish to Google Play](/build/distribute/google-play) and
+[Publish to TestFlight and the App Store](/build/distribute/app-store).
+
+## Troubleshooting
+
+**Your organization does not allow keys for service accounts**
+
+An Organization Policy Administrator can turn off
+`iam.disableServiceAccountKeyCreation` for one project. Or run the script again
+and pick a project outside the organization: the account does not have to be in
+the same project as your app.
+
+**Google Play says the caller does not have permission**
+
+The account is not invited in Play Console, or Google has not taken the
+invitation over yet. That can take a few minutes.
+
+**The version code is not higher**
+
+Each upload needs a higher version code than the last one. Raise the number
+after `+` in `pubspec.yaml` and build again.
