@@ -45,7 +45,13 @@ files always belong to one app.
 On the key's page, select **Remove** beside the app, or **Remove from** in the menu
 to take it from all of them. The app's Google Play, App Store or Firebase
 connection is disconnected, and pipelines that signed or published with the key
-stop doing so until you pick another. The key itself stays in Oore.
+stop doing so until you pick another. Then they publish again by themselves.
+
+A shared key stays in Oore. An app's own store account that nothing else uses is
+deleted with it, and Oore says so first.
+
+To move an app from its own Google account to the shared one, open the app's
+**Stores** tab and select **Use the shared account** in the store's menu.
 
 Someone who manages an app can take a shared key off that app.
 
@@ -60,13 +66,13 @@ brought back.
 
 ## From the API
 
-| Request                                     | What it does                                                       |
-| ------------------------------------------- | ------------------------------------------------------------------ |
-| `GET /v1/credentials?apps=true`             | Lists every key, never a value                                     |
-| `GET /v1/projects/{project_id}/credentials` | Lists what one app can use                                         |
-| `PATCH /v1/credentials/{id}`                | Renames it, shares it with `shared`, or moves it with `project_id` |
-| `POST /v1/credentials/{id}/detach`          | Removes it from the app in `project_id`, or from all without it    |
-| `DELETE /v1/credentials/{id}`               | Deletes it, or returns `409` with what still uses it               |
+| Request                                     | What it does                                                                                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /v1/credentials?apps=true`             | Lists every key, never a value                                                                                                        |
+| `GET /v1/projects/{project_id}/credentials` | Lists what one app can use                                                                                                            |
+| `PATCH /v1/credentials/{id}`                | Renames it, shares it with `shared`, or moves it with `project_id`                                                                    |
+| `POST /v1/credentials/{id}/detach`          | Removes it from the app in `project_id`, or from all without it. `delete_unused` also deletes an app's own key that nothing else uses |
+| `DELETE /v1/credentials/{id}`               | Deletes it, or returns `409` with what still uses it                                                                                  |
 
 Every change is written to the [audit log](/team/audit-log).
 
