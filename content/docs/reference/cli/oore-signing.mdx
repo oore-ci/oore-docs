@@ -4,10 +4,10 @@ description: "List, add and remove the signing identities in an app's library fr
 ---
 
 ```text
-oore signing list   --project <ID> [--json]
-oore signing add    --project <ID> --name <NAME> --keystore <PATH> --alias <ALIAS> [--json]
-oore signing add    --project <ID> --name <NAME> --p12 <PATH> --profile <PATH>... [--json]
-oore signing remove <IDENTITY_ID> --project <ID> [--yes] [--json]
+oore signing list   --app <NAME|ID> [--json]
+oore signing add    --app <NAME|ID> --name <NAME> --keystore <PATH> --alias <ALIAS> [--json]
+oore signing add    --app <NAME|ID> --name <NAME> --p12 <PATH> --profile <PATH>... [--json]
+oore signing remove <IDENTITY_ID> --app <NAME|ID> [--yes] [--json]
 ```
 
 Each app keeps one [signing library](/concepts/signing). A pipeline file names an
@@ -28,10 +28,10 @@ first, then key).
 
 ```bash
 OORE_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" oore signing add \
-  --project proj_123 --name upload --keystore upload.jks --alias upload
+  --app Coin --name upload --keystore upload.jks --alias upload
 
 OORE_P12_PASSWORD="$P12_PASSWORD" oore signing add \
-  --project proj_123 --name distribution --p12 dist.p12 \
+  --app Coin --name distribution --p12 dist.p12 \
   --profile AppStore.mobileprovision --profile Widget.mobileprovision
 ```
 

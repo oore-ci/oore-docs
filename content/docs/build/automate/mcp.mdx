@@ -197,8 +197,31 @@ nothing.
 
 ## Tools
 
-An argument with a `?` can be left out. `app` and `pipeline` take a name or an
-ID; add `app` when a pipeline's name is not unique.
+An argument with a `?` can be left out. Every tool takes names as people see
+them: `app` and `pipeline` a name or an ID (`Coin/Release` says both), and
+`build_id` a number such as `48` or `Coin#48`, `latest`, or an ID.
+
+Agents need no list of what Oore can do. They search for it:
+
+| Tool          | What it does                                                                                                                                | Arguments                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `find`        | Finds what does a job, in plain words: tools, everything else that can be read or changed, and guides. An exact name gives every field.     | `question`, `limit?` (5, up to 20)              |
+| `read_guide`  | Reads one short guide, such as how to sign an app or connect a store.                                                                       | `topic`                                         |
+| `read_data`   | Reads what has no tool of its own, such as insights, app sizes, members, runners, tester feedback and store vitals.                         | `operation`, `parameters?`, `path?`             |
+| `change_data` | Changes what has no tool of its own: adds an app or a pipeline, connects a store with a saved key, freezes releases. `dry_run` only checks. | `operation`, `parameters?`, `body?`, `dry_run?` |
+| `next_steps`  | Says what an app still needs, from its first build to testers and stores.                                                                   | `app?`                                          |
+
+`change_data` is listed only for an API token whose abilities were chosen when
+it was made and include `manage` or `release_manage`. Clients that ask you
+before a change ask here too. Some things stay with a person whatever the token: deleting
+for good, who may do what, keys, passwords and secrets, and settings of the
+instance. `find` still names those, and says which command or page a person
+uses.
+
+Reading admin data (people, settings, API tokens, names of secrets and the audit
+log) needs a token with the `read_admin` ability, which is never on unless you
+choose it, and a role that may see it. Values of secrets, signing files, install
+links and sign-in pages cannot be read with `read_data` at all.
 
 Read tools change nothing:
 
@@ -214,24 +237,11 @@ Read tools change nothing:
 | `list_artifacts`         | Files a build produced.                                                                                     | `build_id`                                                                                               |
 | `list_releases`          | Store releases, newest first, and what can be done with each now.                                           | `app?`, `build_id?`, `state?`, `limit?` (20, up to 200)                                                  |
 | `get_release`            | One release with its history and what can be done next.                                                     | `release_id`                                                                                             |
-| `get_store_readiness`    | Whether a pipeline can publish, and what blocks it.                                                         | `pipeline`, `app?`                                                                                       |
+| `get_store_readiness`    | Whether a pipeline can publish, and what blocks it.                                                         | `pipeline?`, `app?`                                                                                      |
 | `validate_pipeline_file` | Checks the text of an `.oore.yaml`.                                                                         | `yaml`, `workflow?`                                                                                      |
-| `list_workflows`         | Workflows a pipeline can run at a branch or commit.                                                         | `pipeline`, `app?`, `ref?`                                                                               |
+| `list_workflows`         | Workflows a pipeline can run at a branch or commit.                                                         | `pipeline?`, `app?`, `ref?`                                                                              |
 | `list_tester_groups`     | Tester groups a build can be sent to.                                                                       | None                                                                                                     |
 | `get_approval_request`   | Whether a call that [waits for a person](/team/api-tokens#ask-a-person-first) was approved, and its answer. | `approval_request_id`                                                                                    |
-
-Two more read tools reach the data that has no tool of its own, such as build
-insights, app sizes, members, runners, tester feedback and store vitals:
-
-| Tool        | What it does                                                           | Arguments                           |
-| ----------- | ---------------------------------------------------------------------- | ----------------------------------- |
-| `find_data` | Finds what can be read for a question, with the parameters each needs. | `question`, `limit?` (5, up to 20)  |
-| `read_data` | Reads one of them. Large answers are cut and say how to read the rest. | `operation`, `parameters?`, `path?` |
-
-They only read. Admin data (people, settings, API tokens, names of secrets and
-the audit log) also needs a token with the `read_admin` ability, which is
-never on unless you choose it, and a role that may see it. Values of secrets,
-signing files, install links and sign-in pages cannot be read over MCP at all.
 
 `get_install_link` gives a short-lived install link for a `build_id`, and takes a
 `platform` when the build made both. It is not
@@ -240,14 +250,14 @@ marked read-only, because anyone with the link can install the build.
 Build tools need a role that may run builds and a token with the `build`
 ability. Testers do not see them:
 
-| Tool                       | What it does                                                       | Arguments                                                                                                                 |
-| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.      | `pipeline`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
-| `cancel_build`             | Stops a queued or running build.                                   | `build_id`                                                                                                                |
-| `rerun_build`              | Builds the same commit and settings again.                         | `build_id`, `idempotency_key?`                                                                                            |
-| `retry_step`               | Runs an earlier build again from one step, such as a store upload. | `build_id`, `step`                                                                                                        |
-| `set_release_notes`        | Saves an app version's release notes.                              | `app`, `version_name`, `text`, `locales?`                                                                                 |
-| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    | `build_id`, `group`, `message?`, `idempotency_key?`                                                                       |
+| Tool                       | What it does                                                       | Arguments                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.      | `pipeline?`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
+| `cancel_build`             | Stops a queued or running build.                                   | `build_id`                                                                                                                 |
+| `rerun_build`              | Builds the same commit and settings again.                         | `build_id`, `idempotency_key?`                                                                                             |
+| `retry_step`               | Runs an earlier build again from one step, such as a store upload. | `build_id`, `step`                                                                                                         |
+| `set_release_notes`        | Saves an app version's release notes.                              | `app`, `version_name`, `text`, `locales?`                                                                                  |
+| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    | `build_id`, `group`, `message?`, `idempotency_key?`                                                                        |
 
 Release tools change what real users get, so they are listed only for an API
 token whose abilities were chosen when it was made and include the one named
@@ -292,7 +302,7 @@ its HTTP `status` and a `hint`. Arguments a tool does not know are refused, not
 ignored. Each token may make 240 tool calls a minute.
 
 The server also offers the [`.oore.yaml` version 2
-reference](/reference/config/oore-yaml-v2) as a resource, and a **Diagnose this
+reference](/reference/config/oore-yaml-v2) and the guides as resources, and a **Diagnose this
 build** prompt that walks the agent through `diagnose_build` and the logs.
 
 ## Verify the connection

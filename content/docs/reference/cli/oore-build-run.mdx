@@ -4,7 +4,7 @@ description: 'Queue a build of a pipeline, optionally naming the workflow to run
 ---
 
 ```text
-oore build run --pipeline <NAME|ID> [--project <NAME|ID>] [--workflow NAME]
+oore build run --pipeline <NAME|ID> [--app <NAME|ID>] [--workflow NAME]
                [--branch BRANCH] [--commit SHA] [--platform PLATFORM]... [--notes TEXT]
                [--rehearsal] [--wait [--store] [--interval SECONDS]]
                [--idempotency-key KEY] [--url <URL>] [--token <TOKEN>] [--json]
@@ -18,7 +18,7 @@ It needs a signed-in session (`oore login`, `--token`, or
 | Option                  | Effect                                                                                                                                                                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `--pipeline NAME`       | The pipeline to build, by name or ID. Required.                                                                                                                                                                                                        |
-| `--project NAME`        | The app the pipeline belongs to, by name or ID, when the pipeline's name is not unique.                                                                                                                                                                |
+| `--app NAME`            | The app the pipeline belongs to, by name or ID, when the pipeline's name is not unique.                                                                                                                                                                |
 | `--workflow NAME`       | The `.oore.yaml` version 2 workflow to run. Defaults to the pipeline's default workflow, then the only one.                                                                                                                                            |
 | `--branch BRANCH`       | The branch to build. Defaults to the project's default branch.                                                                                                                                                                                         |
 | `--commit SHA`          | The full hash of the commit to build, instead of the branch head.                                                                                                                                                                                      |
@@ -36,7 +36,7 @@ It needs a signed-in session (`oore login`, `--token`, or
 ```bash
 oore build run --pipeline pipe_123 --workflow release --branch main
 oore build run --pipeline pipe_123 --workflow adhoc --platform android
-oore build run --project Coin --pipeline Release --wait --store
+oore build run --app Coin --pipeline Release --wait --store
 ```
 
 ```text

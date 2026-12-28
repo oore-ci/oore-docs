@@ -74,6 +74,9 @@ The key and bundle ID come from the app's App Store connection: on the app's
 the key with App Store Connect when you save, and the row turns red with
 Apple's reason if it is refused.
 
+From the terminal, use
+[`oore store connect app-store`](/reference/cli/oore-store).
+
 Oore answers export compliance for you: the app uses no encryption beyond what
 iOS provides, such as HTTPS. If it does, set `uses_non_exempt_encryption: true`
 under `app_store`, for TestFlight uploads too. An answer in the app's
@@ -82,7 +85,7 @@ under `app_store`, for TestFlight uploads too. An answer in the app's
 Check the file before you commit it:
 
 ```bash
-oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+oore pipeline validate .oore.yaml --app Coin
 oore pipeline plan .oore.yaml
 ```
 

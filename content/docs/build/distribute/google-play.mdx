@@ -42,6 +42,14 @@ select **Save**. Connecting needs app maintainer, instance admin or
 instance owner access. Oore checks the
 key with Google Play; see [step 3](#3-test-the-credentials).
 
+From the terminal, [`oore store connect`](/reference/cli/oore-store) saves the key,
+connects the app and tests it:
+
+```bash
+oore store connect google-play --app Coin --key play-service-account.json \
+  --package com.example.coin
+```
+
 From the API, any scope works. An app secret is shared by all of the
 app's pipelines:
 
@@ -102,11 +110,11 @@ build's list of commits and their authors never goes to Play; see
 Check the file before you commit it:
 
 ```bash
-oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+oore pipeline validate .oore.yaml --app Coin
 oore pipeline plan .oore.yaml
 ```
 
-`validate --project` checks that the keystore and the secret exist in the app.
+`validate --app` checks that the keystore and the secret exist in the app.
 `plan` prints the track, identity and secret each workflow uses. Every field is
 in [Publish](/reference/config/oore-yaml-v2#publish).
 

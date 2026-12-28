@@ -5,7 +5,7 @@ description: 'Validate repository pipeline YAML with the same schema used by the
 
 ```text
 oore pipeline validate [PATH] [--json]
-oore pipeline validate [PATH] --project <PROJECT_ID> [--pipeline <PIPELINE_ID>]
+oore pipeline validate [PATH] --app <NAME|ID> [--pipeline <PIPELINE_ID>]
                        [--url <URL>] [--token <TOKEN>] [--json]
 ```
 
@@ -36,19 +36,19 @@ publishes to Google Play without an Android build that makes an App Bundle. It
 still exits successfully. `--json` prints `path`, `valid` and the same messages
 in `notices`.
 
-Without `--project`, the command validates only the selected file. It does
+Without `--app`, the command validates only the selected file. It does
 not contact the backend, create a pipeline, or verify whether every
 command-line tool used by the pipeline is installed.
 
-## Check against a project
+## Check against an app
 
-With `--project`, the command also checks the credentials and secrets the
+With `--app`, the command also checks the credentials and secrets the
 file names against that project, through the API, after the file itself is
 valid:
 
 | Option                   | Effect                                                                                                                                 |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `--project PROJECT_ID`   | The project whose signing library and secrets to check against.                                                                        |
+| `--app NAME`             | The project whose signing library and secrets to check against.                                                                        |
 | `--pipeline PIPELINE_ID` | Also count this pipeline's secrets. The pipeline must belong to the project.                                                           |
 | `--url`                  | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.                                                       |
 | `--token`                | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the session stored by [`oore login`](/reference/cli/oore-login). |
@@ -75,7 +75,7 @@ Each name that fails is an `error:` line on standard error, and the command
 exits non-zero:
 
 ```bash
-oore pipeline validate .oore.yaml --project proj_123
+oore pipeline validate .oore.yaml --app Coin
 ```
 
 ```text

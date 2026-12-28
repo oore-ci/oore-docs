@@ -60,11 +60,11 @@ curl -fsS "$OORE_URL/v1/users/me" -H "Authorization: Bearer $OORE_TOKEN"
 
 ## 3. Find the pipeline
 
-Builds start from a pipeline. List apps and their pipelines to find its ID:
+Builds start from a pipeline. List apps and their pipelines:
 
 ```bash
-oore project list
-oore pipeline list --project FlutterShop
+oore app list
+oore pipeline list --app FlutterShop
 ```
 
 ```bash
@@ -74,13 +74,13 @@ curl -fsS "$OORE_URL/v1/projects/$PROJECT_ID/pipelines" \
   -H "Authorization: Bearer $OORE_TOKEN"
 ```
 
-`--project` and `--pipeline` take a name or an ID. When a name matches more
+`--app` and `--pipeline` take a name or an ID. When a name matches more
 than one, the CLI stops and lists the matches with their IDs.
 
 ## 4. Run a build and wait for it
 
 ```bash
-oore build run --project FlutterShop --pipeline Release --branch main --wait
+oore build run --app FlutterShop --pipeline Release --branch main --wait
 ```
 
 `--wait` follows the build to its result and exits with the build's

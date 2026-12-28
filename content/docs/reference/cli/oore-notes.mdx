@@ -4,10 +4,10 @@ description: 'Read, write and draft the release notes of an app version.'
 ---
 
 ```text
-oore notes show  --project <ID> --version <VERSION> [--json]
-oore notes set   --project <ID> --version <VERSION> (--text TEXT | --file PATH)
+oore notes show  --app <NAME|ID> --version <VERSION> [--json]
+oore notes set   --app <NAME|ID> --version <VERSION> (--text TEXT | --file PATH)
                  [--locale LOCALE=PATH]... [--json]
-oore notes draft --project <ID> --version <VERSION> [--json]
+oore notes draft --app <NAME|ID> --version <VERSION> [--json]
 ```
 
 Release notes belong to an app version, such as `2.5.1` from `pubspec.yaml`,
@@ -23,8 +23,8 @@ and needs a signed-in session.
 | `draft`    | Print notes drafted from the commit titles since the last released version. Nothing is saved.                                        |
 
 | Option                 | Effect                                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------------------------- |
-| `--project ID`         | The app the version belongs to. `set` also takes its name. Required.                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `--app <NAME           | ID>`                                                                                            | The app the version belongs to, by name or ID. Required. |
 | `--version VERSION`    | The app version without the `+build` number. Required.                                          |
 | `--text TEXT`          | `set`: the notes in the default language.                                                       |
 | `--file PATH`          | `set`: read the notes from a file, or from standard input with `-`.                             |
@@ -32,9 +32,9 @@ and needs a signed-in session.
 | `--json`               | Print the daemon's response as JSON.                                                            |
 
 ```bash
-oore notes draft --project proj_123 --version 2.5.1 > notes.txt
+oore notes draft --app Coin --version 2.5.1 > notes.txt
 # edit notes.txt
-oore notes set --project proj_123 --version 2.5.1 --file notes.txt
+oore notes set --app Coin --version 2.5.1 --file notes.txt
 ```
 
 ```text

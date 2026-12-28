@@ -10,13 +10,27 @@ version installed on your host.
 oore <COMMAND>
 ```
 
+Not sure which command you need? Ask in your own words:
+
+```text
+$ oore find "add a keystore"
+```
+
+[`oore find` and `oore docs`](/reference/cli/oore-find) search the commands, the
+API and the guides built into the CLI. [`oore next`](/reference/cli/oore-next)
+says what an app still needs.
+
 | Command       | Purpose                                                            |
 | ------------- | ------------------------------------------------------------------ |
 | `install`     | Choose and install the role for this device                        |
 | `uninstall`   | Remove this Oore installation                                      |
 | `setup`       | Configure a new backend or mint a browser setup token              |
 | `frontend`    | Create a short-lived frontend pairing invitation                   |
+| `find`        | Find the command, API operation or guide for a job                 |
+| `docs`        | Read a short guide                                                 |
+| `next`        | Show what an app still needs                                       |
 | `login`       | Sign in on this device or from another, or import a token          |
+| `logout`      | Forget the saved session and end it on the server                  |
 | `recovery`    | Mint a single-use browser recovery link on the backend host        |
 | `status`      | Show public setup status and authenticated runtime details         |
 | `runner`      | Register, start, install, configure, list or remove a build runner |
@@ -25,7 +39,8 @@ oore <COMMAND>
 | `init`        | Write a starter `.oore.yaml`, or instructions for coding agents    |
 | `pipeline`    | Check pipeline files, list pipelines and their workflows           |
 | `build`       | List, start, follow, explain, cancel, re-run and share builds      |
-| `project`     | List apps                                                          |
+| `app`         | Add and list apps                                                  |
+| `store`       | Connect an app to Google Play, the App Store or Firebase           |
 | `artifact`    | Download a build file                                              |
 | `notes`       | Read and write the release notes of an app version                 |
 | `release`     | Read and drive store releases and release freezes                  |
@@ -80,14 +95,17 @@ and retires once `oore` has Linux builds; use `oore` where you can.
 - [`oore recovery`](/reference/cli/oore-recovery)
 - [`oore doctor`](/reference/cli/oore-doctor)
 - [`oore status`](/reference/cli/oore-status)
-- [`oore login`](/reference/cli/oore-login)
+- [`oore login` and `oore logout`](/reference/cli/oore-login)
+- [`oore find` and `oore docs`](/reference/cli/oore-find)
+- [`oore next`](/reference/cli/oore-next)
 - [`oore init`](/reference/cli/oore-init)
 - [`oore pipeline validate`](/reference/cli/oore-pipeline-validate)
 - [`oore pipeline plan`](/reference/cli/oore-pipeline-plan)
 - [`oore pipeline migrate`](/reference/cli/oore-pipeline-migrate)
 - [`oore pipeline workflows`](/reference/cli/oore-pipeline-workflows)
 - [`oore pipeline readiness`](/reference/cli/oore-pipeline-readiness)
-- [`oore project list` and `oore pipeline list`](/reference/cli/oore-project-list)
+- [`oore app` and `oore pipeline list`](/reference/cli/oore-app)
+- [`oore store`](/reference/cli/oore-store)
 - [`oore build run`](/reference/cli/oore-build-run)
 - [`oore build watch`](/reference/cli/oore-build-watch)
 - [`oore build list` and `oore build show`](/reference/cli/oore-build-list)

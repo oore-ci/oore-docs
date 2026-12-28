@@ -1,0 +1,29 @@
+---
+title: '`oore next`'
+description: 'See what an app still needs, from its first build to testers and stores.'
+---
+
+```text
+oore next [--app <NAME|ID>] [--json]
+```
+
+`oore next` checks an app from the runner to the store and says what comes
+next, how to do it and which guide helps:
+
+```text
+$ oore next --app Coin
+Coin
+
+done  A runner is online
+done  The app is in Oore
+done  It has a pipeline
+next  A build succeeded
+      See why the last one failed with `oore build why`.
+      oore docs fix-a-build
+      Release builds are signed
+      Builds reach testers
+      Builds go to a store
+```
+
+Leave `--app` out when Oore has one app. An agent reads the same list with the
+MCP tool `next_steps`.
