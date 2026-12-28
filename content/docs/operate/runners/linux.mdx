@@ -56,14 +56,15 @@ JDK behind the `java` on the `PATH` without `JAVA_HOME`.
 
 ## 2. Join it to Oore
 
-Open **Settings > Runners** and select **Add runner**. Copy the command and run it as
-the build account, in a shell where `flutter` and `ANDROID_HOME` are set:
+Open **Settings > Runners** and select **Add runner**, then **Linux**. Run its two
+commands as the build account, in a shell where `flutter` and `ANDROID_HOME` are set:
 
 ```bash
-curl -fsSL https://oore.build/install | bash && ~/.oore/bin/oore runner join https://oore.example.com oore_join_...
+curl -fsSL https://oore.build/install | bash
+~/.oore/bin/oore runner join https://oore.example.com oore_join_...
 ```
 
-It installs the `oore` CLI, registers the runner and starts it as a service. The
+They install the `oore` CLI, register the runner and start it as a service. The
 code works for one machine and for one hour. The runner is named after the host;
 add `--name` to choose another. For
 [custom labels](/operate/runners/labels), use `oore runner register --label` and

@@ -31,15 +31,16 @@ Oore resumes the recorded Complete profile. It keeps the existing access choice 
 
 ## Add a Runner profile
 
-Open **Settings > Runners** and select **Add runner**. Copy the command and run it
-on the new build Mac:
+Open **Settings > Runners** and select **Add runner**, then **Mac**. Run
+its two commands on the new build Mac:
 
 ```bash
-curl -fsSL https://oore.build/install | bash && ~/.oore/bin/oore runner join https://oore.example.com oore_join_...
+curl -fsSL https://oore.build/install | bash
+~/.oore/bin/oore runner join https://oore.example.com oore_join_...
 ```
 
-It installs the CLI and the Runner profile, registers the Runner with the code,
-starts the macOS service, and verifies it. The code works for one machine and for
+They install the CLI and the Runner profile, register the Runner with the code,
+start the macOS service, and verify it. The code works for one machine and for
 one hour. The page says when the Mac is there.
 
 From a terminal that is signed in, `oore runner invite` prints a code too.
@@ -74,7 +75,7 @@ Make sure that the new Runner claims the build.
 
 If registration fails, make sure that the control plane is ready and reachable through the protected path.
 
-Select **Add runner** again for a new code, and run the new command.
+Select **Add runner** again for a new code, and run the new **Connect** command.
 
 If work remains queued, inspect the Runner state in the UI. Make sure that **Pause builds on this Mac** is off in **Settings > General**.
 
