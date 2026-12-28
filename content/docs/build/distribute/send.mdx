@@ -26,9 +26,18 @@ be set up before: Oore asks for what it needs when you send.
 Oore uploads the file the build already made; nothing is built again. The row shows
 **Sending**, then where the release is.
 
-Whoever can start a build of the app can send it. Adding the store's key needs the
-maintainer role in the app. If the track is part of the app's [path to production](/build/distribute/environments)
+Whoever can start a build of the app can send it to testers and to test tracks.
+What reaches the public (production and open testing on Google Play, the App
+Store) needs the maintainer role in the app, and so does adding the store's key. If
+the track is part of the app's [path to production](/build/distribute/environments)
 and asks for an approval, the approval still applies.
+
+From a terminal, or from an agent over [MCP](/build/automate/mcp) with `send_build`:
+
+```bash
+oore build send 12 --to internal
+oore build send Kite#12 --to testflight --group QA
+```
 
 ## When a store cannot take the build
 
