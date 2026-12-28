@@ -52,13 +52,13 @@ the runners and how many builds wait.
   runner. Turn off **Pause builds on this Mac** in **Settings > General**.
 - **Source unavailable** (`repository_unavailable`): the build's repository is
   no longer connected, or the app now uses another one. Open the source in
-  **Settings > Sources** and select **Sync repositories**, or connect it again.
+  **Settings > Git sources** and select **Sync repositories**, or connect it again.
   To link the app to another repository, use the
   [Update project](/openapi/operations/update_project) operation, then start a
   new build.
 - **Home** says that a source's credential expired or was rejected: Oore holds
   that source's builds until the credential works. Open the source in
-  **Settings > Sources** and select **Replace token** or **Authorize GitLab**.
+  **Settings > Git sources** and select **Replace token** or **Authorize GitLab**.
 - **No runner is online**: inspect `~/.oore/logs/oore-runner.log` on the
   Runner Mac, or `journalctl -u oore-runner.service` on a Linux runner, and
   follow [Add a Direct macOS runner](/operate/runners/direct).
@@ -87,7 +87,7 @@ likely cause on the step. [`oore build why`](/reference/cli/oore-build-why)
 prints the cause with what usually fixes it.
 
 When a test fails and then passes on the same commit, it is flaky rather
-than broken. **Insights** lists those tests under **Trends**, with the steps
+than broken. **Health** lists those tests under **Flaky and slow**, with the steps
 whose middle time grew by a quarter or more, and by at least 30 seconds, over
 the period.
 

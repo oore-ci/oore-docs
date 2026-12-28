@@ -29,16 +29,16 @@ passes through the daemon.
 
 Store the whole JSON key file as a secret named `PLAY_SERVICE_ACCOUNT`. When
 all your apps are in one Play Console developer account, store it once as an
-instance secret: open **Settings > Secrets and credentials** and, under
-**Store accounts**, select **Add** and choose **Google** for **Store**.
+instance secret: open **Settings > Store accounts**, select
+**Add account** and choose **Google** for **Store**.
 An app or pipeline secret with the same name overrides it.
 
-Then connect the app: on the app's **Stores** tab, select **Connect** in
+Then connect the app: on the app's **Releases** tab, select **Connect** in
 the **Google Play** row. For **Service account**, choose one: the list has the
 app's own and the ones every app can use, marked **Shared**. Or choose
 **A new .json file** to add the key here, for this app or, as an instance admin,
 for every app. Enter the application ID in **Package**, and
-select **Save**. The **Stores** tab needs app maintainer, instance admin or
+select **Save**. Connecting needs app maintainer, instance admin or
 instance owner access. Oore checks the
 key with Google Play; see [step 3](#3-test-the-credentials).
 
@@ -83,7 +83,7 @@ targets:
 | `track`                  |         | `internal`, `closed`, `open`, `production`, or the name of a custom closed track. `closed` is Play's `alpha` and `open` is `beta`.                                          |
 | `rollout`                | `1`     | Share of users the release starts with, above 0 and up to 1. The internal track does not support staged rollouts.                                                           |
 | `draft`                  | `false` | Create a draft release instead of rolling out.                                                                                                                              |
-| `service_account`        |         | Name of the secret holding the service account JSON key. Left out, the account connected on the app's **Stores** tab is used.                                               |
+| `service_account`        |         | Name of the secret holding the service account JSON key. Left out, the account connected on the app's **Releases** tab is used.                                             |
 | `in_app_update_priority` |         | How urgent the update is for Google's in-app updates, from 0 to 5.                                                                                                          |
 | `upload_mapping`         | `true`  | Upload R8's `mapping.txt` when the build produced one.                                                                                                                      |
 | `listing_dir`            |         | Send the [store listing](#store-listing-from-the-repository) in this folder with the upload.                                                                                |
@@ -235,24 +235,24 @@ fastlane/metadata/android/
 A file you leave out keeps what Play Console has. A file over Play's limit fails
 the upload before anything is sent.
 
-## Store health on Insights
+## Crashes and ANRs
 
-The **Stores** tab of **Insights** lists every app that publishes to Google
+The **Crashes** tab of **Health** lists every app that publishes to Google
 Play: each package named in an app's Google Play connection or a pipeline's
 publish settings, and each package Oore has released. A pipeline that names
-none and has not released yet does not name an app, so Insights cannot list
+none and has not released yet does not name an app, so the tab cannot list
 it; fill in **Package** in the app's Google Play connection to add it.
 
 For each app, the daemon reads the user-perceived crash rate and ANR rate over
 the last 28 days from the Play Developer Reporting API, with the top crash and
-ANR clusters. Insights shows them against Google Play's bad-behavior thresholds of
+ANR clusters. The tab shows them against Google Play's bad-behavior thresholds of
 1.09% and 0.47%. The numbers refresh every six hours with the service account
 of the pipeline that made the newest release, or, before the first release,
 the pipeline whose Google Play settings were saved last.
 
 The service account needs **View app information** for the app in Play
 Console, and the daemon host needs outbound HTTPS to
-`playdeveloperreporting.googleapis.com`. Without them, Insights shows why the
+`playdeveloperreporting.googleapis.com`. Without them, the tab shows why the
 numbers could not be read. A failed read is retried after 15 minutes; after
 fixing access, the next read picks it up.
 
@@ -289,7 +289,7 @@ release's menu to attach the pipeline's rollout schedule.
 
 The row gives Google's reason. Invite the service account for this app in
 Play Console, wait a few minutes for Google to process the invitation, and
-select **Check now** on the app's **Stores** tab.
+select **Check now** on the app's **Releases** tab.
 
 ## Limits
 

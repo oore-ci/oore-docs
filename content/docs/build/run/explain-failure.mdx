@@ -23,7 +23,7 @@ instance owner turns them on and adds a provider.
 
 ## 1. Turn on AI explanations
 
-1. Open **Settings > General**.
+1. Open **Settings > AI and agents**.
 2. Under **AI explanations**, turn on **Explain failed builds**.
 3. For **Provider**, choose one:
    - **Anthropic** calls the Claude API. The default model is
@@ -125,7 +125,7 @@ server such as Ollama, nothing leaves your network.
 
 - The whole instance makes at most 200 model calls in 24 hours. That counts
   explanations people ask for, automatic ones, and tests.
-  **Settings > General** shows how many calls were made today, next to
+  **Settings > AI and agents** shows how many calls were made today, next to
   **AI explanations**.
 - Automatic explanations stop at 20 per hour.
 - Only `failed` and `timed_out` builds can be explained. A build that stopped
@@ -166,7 +166,7 @@ to turn them on, or ask an app maintainer for developer access.
 **Oore says AI explanations are off (`ai_not_enabled`)**
 
 The owner has not turned them on, or the provider has no key or address. Ask
-the owner to check **Settings > General**.
+the owner to check **Settings > AI and agents**.
 
 **The explanation failed with `ai_auth_failed`**
 

@@ -69,7 +69,7 @@ For an App Store release, set `destination: app_store` and the fields below:
 | `preflight`                  | What a failed check before the upload does. See [Pre-flight](#pre-flight).                                                                                            |
 
 The key and bundle ID come from the app's App Store connection: on the app's
-**Stores** tab, an app maintainer, instance admin or owner selects **Connect** in the
+**Releases** tab, an app maintainer, instance admin or owner selects **Connect** in the
 **App Store** row. Oore checks
 the key with App Store Connect when you save, and the row turns red with
 Apple's reason if it is refused.
@@ -273,12 +273,12 @@ workflows:
   [workflow settings](/reference/config/pipeline-settings#workflow-settings).
   `ios_identity_id` there picks another identity.
 
-## Store health on Insights
+## Hangs and launch time
 
 After the first release, the daemon reads the app's hang rate and launch time
 per version from App Store Connect power and performance metrics, using the
-App Store Connect key of the pipeline that made the newest release. **Insights** shows
-the latest version's numbers for a typical user on all iPhones. They refresh
+App Store Connect key of the pipeline that made the newest release. The **Crashes** tab of
+**Health** shows the latest version's numbers for a typical user on all iPhones. They refresh
 every six hours, and Apple only reports them once enough users have run a
 version.
 
