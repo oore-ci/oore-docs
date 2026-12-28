@@ -38,3 +38,5 @@
 /guides/artifacts/install-mobile-builds/ /build/distribute/testers 301
 /reference/cli/oore-external-access /team/access 301
 /reference/cli/oore-external-access/ /team/access 301
+/reference/cli/oore-project-list /reference/cli/oore-app 301
+/reference/cli/oore-project-list/ /reference/cli/oore-app 301

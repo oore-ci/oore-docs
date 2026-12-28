@@ -69,7 +69,7 @@ when it agrees and fails the build when it does not.
 Check the names before you commit:
 
 ```bash
-oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+oore pipeline validate .oore.yaml --app Coin
 ```
 
 The command reports every name the library does not hold, an identity of the
@@ -98,7 +98,7 @@ workflows:
           play: { track: internal, service_account: PLAY_SERVICE_ACCOUNT }
 ```
 
-`oore pipeline validate --project` also checks that this secret exists.
+`oore pipeline validate --app` also checks that this secret exists.
 
 ## Signing saved on a pipeline
 

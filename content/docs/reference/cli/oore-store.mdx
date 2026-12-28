@@ -1,0 +1,42 @@
+---
+title: '`oore store`'
+description: 'Connect an app to Google Play, the App Store or Firebase from the terminal, and see whether the store answers.'
+---
+
+```text
+oore store status     [--app <NAME|ID>] [--json]
+oore store connect    <google-play|app-store|firebase> [--app <NAME|ID>] [--key FILE [--shared] | --account NAME]
+                      [--package PACKAGE] [--key-id ID] [--issuer-id ID]
+                      [--android-app-id ID] [--ios-app-id ID] [--json]
+oore store disconnect <google-play|app-store|firebase> [--app <NAME|ID>] [--yes] [--json]
+```
+
+`connect` saves the key and asks Google Play or App Store Connect at once
+whether it works. In a clone of the app's repository, leave `--app` out.
+
+```bash
+oore store connect google-play --app Coin --key play.json --package com.example.coin
+oore store connect app-store --app Coin --key AuthKey_ABC123.p8 \
+  --issuer-id 69a6de70-0000-0000-0000-000000000000 --package com.example.coin
+oore store connect firebase --app Coin --android-app-id 1:123:android:abc
+```
+
+| Option                                   | Effect                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--key FILE`                             | A new key: the service account's `.json`, or the App Store Connect key's `.p8`. Without it, a key Oore has is used.            |
+| `--shared`                               | With `--key`, let every app use the key. Needs instance admin or owner access.                                                 |
+| `--account NAME`                         | Which saved key to use, by its name, email or key ID, when there are several.                                                  |
+| `--package PACKAGE`                      | The package name on Google Play, or the bundle ID on the App Store. Left out, the one already set or the last build's is used. |
+| `--key-id ID`                            | App Store: the key's ID. Read from a file named `AuthKey_<ID>.p8`.                                                             |
+| `--issuer-id ID`                         | App Store: the issuer ID, shown above the keys in App Store Connect. Needed with a new key.                                    |
+| `--android-app-id ID`, `--ios-app-id ID` | Firebase: the apps to read, from the Firebase console.                                                                         |
+
+A connected store gets no builds by itself. The pipeline file says which builds
+go where, under `publish`: see
+[Google Play](/build/distribute/google-play) and
+[App Store](/build/distribute/app-store). `oore docs store-google-play`,
+`store-app-store` and `store-firebase` have the steps for getting a key.
+
+`status` prints each connection with its account and what the store last said,
+with a link to the page that fixes a problem. `disconnect` stops uploads to that
+store.

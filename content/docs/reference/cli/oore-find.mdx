@@ -1,0 +1,32 @@
+---
+title: '`oore find` and `oore docs`'
+description: 'Find the command, API operation or guide for a job in your own words, and read a short guide in the terminal.'
+---
+
+```text
+oore find <WORDS>... [--limit N] [--json]
+oore docs [TOPIC] [--json]
+```
+
+`oore find` searches every command, every API operation and every guide, and
+prints the best five:
+
+```console
+$ oore find "connect google play"
+oore docs store-google-play                     Guide: Give Oore a service account, connect the app, and name a track in the pipeline file.
+oore store connect                              Connect an app to Google Play, the App Store or Firebase
+oore api update_project_google_play_connection  Connect Google Play
+```
+
+Then read how it is used: `--help` for a command, `--describe` for an
+[`oore api`](/reference/cli/oore-api) operation, which prints its fields and an
+example.
+
+`oore docs` prints a guide of one page: the steps, with the commands to run.
+Without a topic it lists the guides, from the first build to signing, stores,
+testers, releases and agents. The help of a command names the guides that go
+with it.
+
+Both work without a sign-in and without the internet: everything is built into
+the CLI and matches its version. Agents get the same search and guides over
+[MCP](/build/automate/mcp).

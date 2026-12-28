@@ -4,8 +4,9 @@ description: 'Call any Oore API operation from the terminal, by method and path 
 ---
 
 ```text
-oore api <METHOD> <PATH> [-q KEY=VALUE]... [-f KEY=VALUE]... [-F KEY=JSON]... [--input FILE] [--wait]
+oore api [METHOD] <PATH> [-q KEY=VALUE]... [-f KEY=VALUE]... [-F KEY=JSON]... [--input FILE] [--wait]
 oore api <OPERATION_ID> [-p KEY=VALUE]... [-q KEY=VALUE]... [-f KEY=VALUE]... [--paginate] [-o FILE]
+oore api <OPERATION_ID> --describe [--json]
 oore api --list [--tag TAG] [--json]
 ```
 
@@ -16,9 +17,9 @@ saved by `oore login`, or `--token` and `OORE_TOKEN` with an API token from
 
 | Option                | Effect                                                                                                                                          |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `METHOD PATH`         | An HTTP method and a path, such as `GET /v1/builds`. The path can carry a query string.                                                         |
+| `METHOD PATH`         | An HTTP method and a path, such as `POST /v1/builds/b_123/cancel`. A path alone is a `GET`. It can carry a query string.                        |
 | `OPERATION_ID`        | An operation ID from the API reference, such as `list_builds`. `oore api --list` prints them.                                                   |
-| `-p, --path-param`    | A path parameter of an operation ID, such as `-p build_id=b_123`.                                                                               |
+| `-p, --path-param`    | A path parameter of an operation ID, such as `-p build_id=Coin#48`. Apps, pipelines and builds go by name, number or ID.                        |
 | `-q, --query`         | A query parameter. Repeat for several.                                                                                                          |
 | `-f, --field`         | A string field of the JSON body. On `GET` it becomes a query parameter.                                                                         |
 | `-F, --typed-field`   | A field whose value is JSON: `true`, `3`, `null`, `["a"]` or `{"a": 1}`.                                                                        |
@@ -26,10 +27,12 @@ saved by `oore login`, or `--token` and `OORE_TOKEN` with an API token from
 | `--paginate`          | Follow `limit` and `offset` until `total` is reached, and print one merged answer.                                                              |
 | `-o, --output FILE`   | Write the answer to a file, for downloads.                                                                                                      |
 | `--wait`              | When the token must [ask a person first](/reference/cli/exit-codes#calls-that-wait-for-approval), wait for their answer instead of exiting `2`. |
+| `--describe`          | Say what the operation takes and answers with, and an example, instead of calling it.                                                           |
 | `--list`, `--tag TAG` | List the operations, optionally of one tag such as `Builds`.                                                                                    |
 
 ```bash
-oore api GET '/v1/builds?limit=5'
+oore api '/v1/builds?limit=5'
+oore api create_project --describe
 oore api list_builds -q limit=5 -q status=failed
 oore api get_build -p build_id=b_123
 oore api POST /v1/builds/b_123/cancel

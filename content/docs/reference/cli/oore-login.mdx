@@ -1,10 +1,11 @@
 ---
-title: '`oore login`'
+title: '`oore login` and `oore logout`'
 description: 'Sign in on the Oore host or from another device, or import a session or API token.'
 ---
 
 ```text
 oore login [--url <URL>] [--token <TOKEN> | --email <EMAIL> | --device] [--json]
+oore logout [--json]
 ```
 
 ## Local Only login
@@ -78,3 +79,9 @@ commands can read the token from the protected config file or
 `oore login` and set `OORE_URL` and `OORE_TOKEN` instead. Behind an access
 proxy such as Cloudflare Access, add its service token headers with
 `OORE_HTTP_HEADERS` or `--header`.
+
+## Sign out
+
+`oore logout` forgets the saved session and ends it on the server. A token in
+`OORE_TOKEN` keeps working; [`oore token revoke`](/reference/cli/oore-token)
+ends that.

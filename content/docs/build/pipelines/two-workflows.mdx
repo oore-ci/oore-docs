@@ -77,11 +77,11 @@ identity's profiles, so `coin-adhoc` exports ad hoc IPAs and
 ## 2. Check the file against the app
 
 ```bash
-oore pipeline validate .oore.yaml --project "$PROJECT_ID"
+oore pipeline validate .oore.yaml --app Coin
 oore pipeline plan .oore.yaml
 ```
 
-`validate --project` checks that `upload-key`, `coin-adhoc` and
+`validate --app` checks that `upload-key`, `coin-adhoc` and
 `coin-app-store` exist in the app's library with the right kind, that
 `coin-app-store` is not ad hoc, and that `PLAY_SERVICE_ACCOUNT` and every
 `${{ secrets.NAME }}` the file uses are secrets the app can see. Fix any `error:` it prints before you commit.
@@ -152,7 +152,7 @@ The file has several workflows and the pipeline has no default. Name one with
 The workflow names an identity the library does not hold, or of the wrong
 kind, or it uploads to App Store Connect with ad hoc profiles. The message
 names the field. A build started by a webhook fails at its signing step with
-the same message. `oore pipeline validate --project` finds these before you
+the same message. `oore pipeline validate --app` finds these before you
 push.
 
 **The App Store Connect upload fails because App Store Connect is not set up**

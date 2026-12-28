@@ -1,0 +1,72 @@
+---
+title: '`oore app` and `oore pipeline list`'
+description: 'Add an app, list apps and pipelines, and name apps, pipelines and builds the way people do.'
+---
+
+```text
+oore app add [REPOSITORY|PATH] [--name NAME] [--branch BRANCH] [--json]
+oore app list [--search TEXT] [--json]
+oore pipeline list [--app <NAME|ID>] [--search TEXT] [--json]
+```
+
+## Add an app
+
+`oore app add` adds a repository as an app, with a pipeline for each Oore file
+in it. In a clone it needs no argument; otherwise name the repository, or give
+the path of a Git folder on the Oore Mac:
+
+```text
+$ oore app add zerodha/coin
+Added coin from zerodha/coin.
+  coin/Release  .oore.yaml
+Next: `oore next --app coin`
+```
+
+When the file has mistakes, the command lists them. Fix them, commit and push,
+and Oore adds the pipeline.
+
+## List apps and pipelines
+
+Both lists print a table with the ID first, so a script can take it with `awk`, or
+JSON with `--json`.
+
+```text
+$ oore app list
+ID         APP   REPOSITORY      LAST BUILD
+prj_8f2c   Coin  zerodha/coin    2h ago
+prj_19ab   Kite  zerodha/kite    1d ago
+
+$ oore pipeline list --app Coin
+ID         PIPELINE          APP   WORKFLOW
+pl_31d0    Release           Coin  release
+pl_77e2    Pull requests     Coin  checks
+```
+
+`oore pipeline list` without `--app` lists the pipelines of every app you
+can see.
+
+## Names, numbers or IDs
+
+Every command takes what Oore shows on screen, as well as an ID:
+
+| For        | Pass                                                                        |
+| ---------- | --------------------------------------------------------------------------- |
+| An app     | Its name, such as `Coin`, or its repository, such as `zerodha/coin`         |
+| A pipeline | Its name, such as `Release`, or `Coin/Release` to say which app             |
+| A build    | Its number, such as `48`, `Coin#48` when several apps have one, or `latest` |
+
+Names match whole and ignore case. In a clone of an app's repository, commands
+that need an app use that one when you leave `--app` out.
+
+When a name matches more than one, the command fails with exit code `1` and
+code `ambiguous_name`, and lists the matches. Add `--app` to narrow it, or pass
+the ID. When nothing matches, it fails with exit code `5`.
+
+```bash
+oore build run --pipeline Coin/Release --wait
+oore build why latest
+oore build logs Coin#48 --step "Build Android"
+```
+
+`oore project` still works in place of `oore app`, and `--project` in place of
+`--app`.

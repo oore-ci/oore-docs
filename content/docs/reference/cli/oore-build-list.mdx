@@ -4,10 +4,10 @@ description: 'Find builds by app, pipeline, branch, status, workflow or commit, 
 ---
 
 ```text
-oore build list [--project <NAME|ID>] [--pipeline <NAME|ID>] [--branch BRANCH]
+oore build list [--app <NAME|ID>] [--pipeline <NAME|ID>] [--branch BRANCH]
                 [--status STATUS] [--workflow NAME] [--commit SHA] [--mine]
                 [--limit N] [--json]
-oore build show <BUILD_ID> [--json]
+oore build show <BUILD> [--json]
 ```
 
 `oore build list` prints the newest builds first, 20 by default and up to 200.
@@ -15,7 +15,7 @@ oore build show <BUILD_ID> [--json]
 started.
 
 ```text
-$ oore build list --project Coin --status failed --limit 3
+$ oore build list --app Coin --status failed --limit 3
 ID          BUILD  STATUS  PIPELINE  BRANCH  COMMIT    CREATED
 bld_9c1e    #48    failed  Release   main    3f9a2c1d  2h ago
 bld_70aa    #45    failed  Release   main    9e01b7f3  1d ago
@@ -26,7 +26,7 @@ With `--json`, it prints the API's answer, `{"builds": [...], "total": n}`.
 From an app name to its latest build's ID:
 
 ```bash
-oore build list --project Coin --limit 1 --json | jq -r '.builds[0].id'
+oore build list --app Coin --limit 1 --json | jq -r '.builds[0].id'
 ```
 
 `oore build show` prints the status, app, pipeline, workflow, branch, commit,

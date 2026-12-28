@@ -21,6 +21,7 @@ const REDIRECTS = {
   '/guides/artifacts/configure-storage': '/operate/storage/artifacts',
   '/guides/artifacts/install-mobile-builds': '/build/distribute/testers',
   '/reference/cli/oore-external-access': '/team/access',
+  '/reference/cli/oore-project-list': '/reference/cli/oore-app',
   '/start/first-build': '/start/android/first-build',
   '/operate/deploy': '/concepts/which-setup',
   '/operate/known-limitations': '/reference/known-limitations',

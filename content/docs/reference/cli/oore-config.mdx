@@ -6,6 +6,7 @@ description: 'Read and write persistent daemon URL and session-token defaults fo
 `oore config` stores defaults used by other CLI commands.
 
 ```text
+oore config list [--json]
 oore config set <KEY> <VALUE> [--json]
 oore config get <KEY> [--json]
 ```
@@ -17,7 +18,7 @@ oore config get <KEY> [--json]
 | `daemon_url`    | Backend base URL                                 |
 | `session_token` | Session or API token that signed-in commands use |
 
-Other keys are rejected.
+Other keys are rejected. `list` shows both, and only whether a token is saved.
 
 ```bash
 oore config set daemon_url https://ci.example.com
