@@ -29,7 +29,7 @@ an app is created and when its source or default branch changes.
 ## Add a pipeline for a file
 
 1. Open the app and select **Add pipeline**. When the app already has a
-   pipeline, the action is **Add** on the app's **Settings** tab.
+   pipeline, the action is **Add pipeline** on the app's **Builds** tab.
 2. In **Builds**, pick the file. The list holds the valid files Oore found.
 3. When the file defines more than one workflow, **Workflow** picks the one
    this pipeline builds. **Any** leaves the choice to each build.
@@ -45,8 +45,8 @@ for a file Oore has not read yet, pick **Another file** and enter its path in
 
 ## Add pipelines automatically
 
-Open the app's **Settings** tab, which app maintainers, instance admins and the
-instance owner see. Under **General**, turn on
+Open **App and access** on the app's **Settings** tab, which app maintainers,
+instance admins and the instance owner see. Under **General**, turn on
 **Add pipelines found in the repository** and save. Each time Oore reads the
 default branch, a valid file that was not there the last time, and that no
 pipeline uses, becomes a pipeline.
@@ -65,7 +65,7 @@ The pipeline's **Settings** tab shows its file under **File**, with **Open
 file** to read it, or what it builds under **Until there is a file** while the
 file is not on the default branch. When
 the file needs attention, the pipeline says so in red on its page, and the
-app's **Settings** tab marks it **Needs a fix**.
+app's **Builds** tab marks it **Needs a fix**.
 
 | The pipeline says                        | Meaning                                                                                  |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |

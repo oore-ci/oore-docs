@@ -27,7 +27,7 @@ missing tool with the command that fixes it.
 If `oore setup` asked which folder your app is in, Oore opened **Add app**
 with the path filled in: skip to the last step of this list.
 
-1. In the Oore web UI, open **Apps** and select **Add**.
+1. In the Oore web UI, open **Apps** and select **Add app**.
 2. In **Folder on this Mac**, enter the absolute path to the app's Git
    repository, such as `/Users/you/code/my_app`. **Name** follows the
    folder's name.
@@ -52,7 +52,7 @@ Oore opens the app and asks for its first pipeline.
 ## 2. Start the first build
 
 The **Add a pipeline** sheet is already open. If you closed it, open the app's
-**Settings** tab and select **Add**. Oore reads the repository, and
+**Builds** tab and select **Add pipeline**. Oore reads the repository, and
 **Builds** lists what it found. What it lists depends on whether the
 repository has an Oore file.
 
@@ -70,8 +70,8 @@ the pipeline a **Name**.
 ### With an `.oore.yaml`
 
 Oore adds a pipeline for each valid file by itself when you add the app. Select
-**Cancel** in the sheet, then open the app's **Settings** tab, where the
-pipeline is listed. If it is missing, select **Add** and pick the file
+**Cancel** in the sheet, then open the app's **Builds** tab, where the
+pipeline is listed. If it is missing, select **Add pipeline** and pick the file
 in **Builds**.
 
 Each build reads the file from the commit it builds, so later changes ride with

@@ -11,18 +11,24 @@ them quicker to reach, and the settings that belong to your browser alone.
 | **Home**      | What needs attention, and builds in progress or just finished                       |
 | **Apps**      | Every app you can open, with its pipelines, builds, releases and health             |
 | **Builds**    | Builds of all your apps, with **All**, **Failed**, **Mine** and **Filters**         |
-| **Releases**  | Versions on their way to the stores, stopped, and live, and a calendar of them      |
-| **Insights**  | [Success rates, flaky tests, slower steps and store health](/build/run/insights)    |
+| **Testers**   | [Tester groups](/build/distribute/testers), and what testers wrote lately           |
+| **Releases**  | Versions on their way to the stores, stopped, and live                              |
+| **Health**    | [Success rates, flaky tests, slower steps and crashes](/build/run/insights)         |
 | **Approvals** | Builds, releases and [calls from API tokens](/team/api-tokens) waiting for a person |
 | **Settings**  | The settings pages your role can open                                               |
 
-A tester sees **Install** in place of **Home**, and no **Releases**,
-**Insights** or **Approvals**. The bell at the top of a page lists
+An app's tabs have the same names in the same order: **Overview**, **Builds**,
+**Testers**, **Releases**, **Health** and **Settings**. What you set up is where
+you use it. Pipelines are on **Builds**, links that install the newest build on
+**Testers**, store accounts on **Releases**, and Firebase on **Health**.
+
+A tester sees **Install** in place of **Home**, and no **Testers**,
+**Releases**, **Health** or **Approvals**. The bell at the top of a page lists
 what **Needs attention** shows on **Home**, and what waits for your approval.
 
 ## Find or do anything
 
-Select **Quick open**, or press `⌘K` on a Mac and `Ctrl+K` elsewhere. Type a
+Select **Search**, or press `⌘K` on a Mac and `Ctrl+K` elsewhere. Type a
 few letters of an app, a pipeline, a build, a release, a runner, a person or a
 settings page, and press `Enter`. `⌘Enter` or `Ctrl+Enter` opens it in a new
 tab.
@@ -33,14 +39,15 @@ as `invite user` or `add runner`. You see only what your role allows.
 
 ## Use the keyboard
 
-| Keys                      | What they do                                 |
-| ------------------------- | -------------------------------------------- |
-| `/`                       | Open the command bar                         |
-| `j` and `k`               | Move to the next or previous row             |
-| `[` and `]`               | Open the previous or next build, on a build  |
-| `g`, then `h`, `a` or `b` | Go to **Home**, **Apps** or **Builds**       |
-| `g`, then `r`, `i` or `w` | Go to **Releases**, **Insights** or **Wall** |
-| `?`                       | Show this list                               |
+| Keys                      | What they do                                |
+| ------------------------- | ------------------------------------------- |
+| `/`                       | Open the command bar                        |
+| `j` and `k`               | Move to the next or previous row            |
+| `[` and `]`               | Open the previous or next build, on a build |
+| `g`, then `h`, `a` or `b` | Go to **Home**, **Apps** or **Builds**      |
+| `g`, then `t` or `r`      | Go to **Testers** or **Releases**           |
+| `g`, then `e` or `w`      | Go to **Health** or **Wall**                |
+| `?`                       | Show this list                              |
 
 To turn these keys off, select your name at the bottom of the sidebar, choose
 **Account**, and turn off **Single-key shortcuts**. `⌘K` and `Ctrl+K` keep

@@ -4,7 +4,7 @@ description: 'Connect Firebase so Oore shows the devices, crash-free rate and ne
 ---
 
 Connect an app to Firebase, and Oore reads Crashlytics for it twice an hour.
-Every release, every build and the app's **Stores** tab then say how many
+Every release, every build and the app's **Health** tab then say how many
 devices use that exact build, how its share grows, and which crashes are new
 in it. TestFlight builds need no Firebase: Oore reads their installs, sessions
 and crashes from App Store Connect.
@@ -27,7 +27,7 @@ and crashes from App Store Connect.
 
 ## 2. Connect the app
 
-1. In Oore, open the app's **Stores** tab. In the **Firebase** row, select
+1. In Oore, open the app's **Health** tab. In the **Firebase** row, select
    **Connect**.
 2. Choose the **Service account**. The list has the app's own and the ones every
    app can use, marked **Shared**. Or choose **A new .json file** to add one.
@@ -67,10 +67,11 @@ These numbers never pause or halt a rollout. For that, see
 
 ## Without Firebase
 
-The **Stores** tab works without Firebase too. It shows what the stores
+The **Health** tab works without Firebase too. It shows what the stores
 measure: crashes and ANRs from Google Play against its limits, and hangs and
-launch time from the App Store by version. Select **Check now** to read the
-stores again; the page updates by itself when each one is done. [Insights](/build/run/insights) compares all apps.
+launch time from the App Store by version. Select **Check now** on
+the **Releases** tab to read the stores again; the page updates by itself when
+each one is done. [Health](/build/run/insights) in the sidebar compares all apps.
 
 ## Use the API
 

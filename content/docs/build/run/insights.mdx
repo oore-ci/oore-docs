@@ -1,9 +1,9 @@
 ---
 title: 'See how builds go over time'
-description: 'Read success rates, build times, failing pipelines, flaky tests and slower steps on Insights.'
+description: 'Read success rates, build times, failing pipelines, flaky tests, slower steps and crashes on Health.'
 ---
 
-**Insights** in the sidebar shows how builds went over the last 7, 30 or 90
+**Health** in the sidebar shows how builds went over the last 7, 30 or 90
 days. Owners and admins see every app. Everyone else sees the apps they are a
 member of. Testers do not have the page.
 
@@ -29,7 +29,7 @@ build. **Build success** compares the apps, up to the 50 busiest.
 
 ## Find flaky tests and slower steps
 
-The **Trends** tab lists:
+The **Flaky and slow** tab lists:
 
 - **Flaky tests**: tests that failed and then passed on the same commit.
   Select one to open the build it failed in. Oore knows test names only from
@@ -40,15 +40,15 @@ The **Trends** tab lists:
 
 **Nothing got flaky or slower** means neither was found in that period.
 
-## Check store health
+## Check crashes
 
-The **Stores** tab compares crashes and ANRs on Android with hangs and launch
+The **Crashes** tab compares crashes and ANRs on Android with hangs and launch
 time on iPhone, for every app. What is over a limit comes first. Google
 Play measures 28 days and the App Store measures each version, so this tab has
 no period. See where the numbers
 come from for
-[Google Play](/build/distribute/google-play#store-health-on-insights) and the
-[App Store](/build/distribute/app-store#store-health-on-insights). For devices
+[Google Play](/build/distribute/google-play#crashes-and-anrs) and the
+[App Store](/build/distribute/app-store#hangs-and-launch-time). For devices
 and crashes of each version, [connect Firebase](/build/distribute/crashlytics).
 
 ## Use the API

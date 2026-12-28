@@ -12,7 +12,7 @@ get is exactly what testers checked.
 
 The API and the CLI call a track an **environment**
 (`/environments`, `environment_id`). In the web app, the tracks of an app are
-the steps of its **Path**, on the **Releases** tab.
+its **Release steps**, on the **Releases** tab.
 
 Apps without tracks keep working as before: each pipeline's
 publish settings decide where its uploads go.
@@ -23,11 +23,11 @@ publish settings decide where its uploads go.
   tracks and to promote. Developers can ask for a promotion into a
   track that requires approval. Who approves is set per track;
   by default it is any maintainer.
-- Google Play connected on the app's **Stores** tab. See
+- Google Play connected on the app's **Releases** tab. See
   [Publish to Google Play](/build/distribute/google-play). Promotion uses the
   same service account, from the daemon host.
 - A first upload of the build to a Play track, such as internal testing.
-- For the App Store: the App Store connected on the app's **Stores** tab,
+- For the App Store: the App Store connected on the app's **Releases** tab,
   and App Store publishing to TestFlight set up on the pipeline. See
   [Publish to the App Store](/build/distribute/app-store). The build needs a
   TestFlight release that testers already have.
@@ -35,7 +35,7 @@ publish settings decide where its uploads go.
 ## 1. Add tracks
 
 1. Open the app and its **Releases** tab.
-2. Under **Path**, select **Add**. **Path** shows once the app is
+2. Under **Release steps**, select **Add step**. They show once the app is
    connected to a store.
 3. Choose the **Store**. It is fixed once the step is saved.
 4. In **Goes to**, choose the store's track. For **TestFlight group**, enter
