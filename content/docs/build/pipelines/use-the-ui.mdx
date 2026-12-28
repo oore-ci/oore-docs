@@ -18,7 +18,7 @@ explains what happens if you add a `.oore.yaml` later.
 ## 1. Open Add pipeline
 
 Open the app and select **Add pipeline**. When the app already has a
-pipeline, the action is **Add** on the app's **Pipelines** tab.
+pipeline, the action is **Add** on the app's **Settings** tab.
 
 **Builds** lists what the pipeline can build from. If Oore finds a valid
 `.oore.yaml` or `.oore.yml` on the default branch, the file is listed first.
@@ -51,14 +51,14 @@ pull request and tag. To narrow that, change **Starts on** in the next step.
 ## 4. Change what it builds
 
 A pipeline from a starter builds from settings Oore keeps. Open the
-pipeline's **Setup** tab to change them:
+pipeline's **Settings** tab to change them:
 
 - **Builds** > **Change** for the build command of each platform and the
   **Files** each build keeps, as patterns separated by commas.
-- **Rules** > **Change** for what starts it, including schedules, who approves
-  its builds, how many run at once, and how large its files may get.
-- **Edit** in the pipeline's menu for its name and the minutes after which a
-  build stops.
+- **Starts on** for what starts it, including schedules.
+- **Limits** for who approves its builds, how many run at once, how long they
+  may take, and how large their files may get.
+- **General** for its name.
 
 Everything else, such as signing, store uploads, commands before and after the
 build, variables, the Flutter version, and runner labels, is set in a pipeline
@@ -82,7 +82,7 @@ The build ends as **Succeeded** with the files you expect under **Files**.
 A pipeline uses its file whenever the file exists at the commit being built.
 The pipeline's **Builds** row says until when its own settings apply, such as
 **Android, until .oore.yaml is on main**. Remove the file, or have this
-pipeline read a different path: select **Edit** and change **File**.
+pipeline read a different path: change **File** on the pipeline's **Settings** tab.
 
 **Oore reports that the repository workflow is invalid**
 

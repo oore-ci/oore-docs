@@ -69,14 +69,16 @@ instance admin or instance owner access.
 
 ## Verify the result
 
-The new app opens with the **Add a pipeline** sheet in front, and appears in
-**Apps**. Its **Pipelines** tab offers **Add** if you close the
-sheet.
+The new app appears in **Apps**. If the repository already has a valid Oore
+file, such as `.oore.yaml`, Oore adds its pipeline in the same step, and the app
+opens ready for **Run build**.
 
-If the repository already has a valid Oore file, such as `.oore.yaml`, Oore adds
-its pipeline by itself. Select **Cancel** in the sheet and find the pipeline on
-the **Pipelines** tab. To stop this for later files, turn off
-**Add pipelines found in the repository** on the app's **Settings** tab.
+Without such a file, the app opens with the **Add a pipeline** sheet in front.
+Its **Settings** tab offers **Add** if you close the sheet.
+
+To stop Oore adding pipelines for later files, turn off
+**Add pipelines found in the repository** on the app's **Settings** tab, under
+**App and access**.
 
 ## Troubleshooting
 

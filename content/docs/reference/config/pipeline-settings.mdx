@@ -4,33 +4,32 @@ description: 'Workflow, per-workflow settings, health, triggers, schedules, conc
 ---
 
 These settings live on the pipeline, not in the repository. The pipeline's
-**Edit** sheet sets the name, the file, the workflow and the timeout, and **Rules** on its
-**Setup** tab set the rest.
+**Settings** tab shows them on one page, and **Save** keeps what you changed.
 [Update a pipeline](/openapi/operations/update_pipeline) sets every field
 through the API, for example with [`oore api`](/reference/cli/oore-api). A
 commit cannot change them, except that a `.oore.yaml` version 2 file can
 replace the events, as described in
 [Triggers in version 2](/reference/config/oore-yaml-v2#triggers).
 
-| UI label                                                                  | API field                      |
-| ------------------------------------------------------------------------- | ------------------------------ |
-| **Edit** > **File**                                                       | `config_path`                  |
-| **Edit** > **Workflow**                                                   | `workflow`                     |
-| **Edit** > **Stop after**                                                 | `timeout_minutes`              |
-| **Starts on** > **Events**                                                | `trigger_config.events`        |
-| **Starts on** > **Branches**                                              | `trigger_config.branches`      |
-| **Starts on** > **Tags**                                                  | `trigger_config.tags`          |
-| **Starts on** > **Only when these files change**                          | `trigger_config.paths`         |
-| **Starts on** > **Not when only these change**                            | `trigger_config.paths_ignore`  |
-| **Starts on** > **On a schedule**                                         | `trigger_config.schedules`     |
-| **Approval** > **A maintainer approves builds first**                     | `approval.required`            |
-| **Approval** > **Only for these, or for every build**                     | `approval.events`              |
-| **Approval** > **Cancel when nobody answers in**                          | `approval.expires_after_hours` |
-| **Together** > **Cancel older builds of the same branch**                 | `concurrency.cancel_previous`  |
-| **Together** > **Builds at once**                                         | `concurrency.max_concurrent`   |
-| **App size** > **Android bundle up to**, **APK up to**, **iOS app up to** | `size_budget.rules`            |
-| **App size** > **Bigger than the last build by**                          | `size_budget.rules`            |
-| **App size** > **Fail the build when over**                               | `size_budget.mode`             |
+| UI label                                                                | API field                      |
+| ----------------------------------------------------------------------- | ------------------------------ |
+| **General** > **File**                                                  | `config_path`                  |
+| **General** > **Workflow**                                              | `workflow`                     |
+| **Limits** > **Stop after**                                             | `timeout_minutes`              |
+| **Starts on** > **Events**                                              | `trigger_config.events`        |
+| **Starts on** > **Branches**                                            | `trigger_config.branches`      |
+| **Starts on** > **Tags**                                                | `trigger_config.tags`          |
+| **Starts on** > **Only when these files change**                        | `trigger_config.paths`         |
+| **Starts on** > **Not when only these change**                          | `trigger_config.paths_ignore`  |
+| **Starts on** > **On a schedule**                                       | `trigger_config.schedules`     |
+| **Limits** > **A maintainer approves builds first**                     | `approval.required`            |
+| **Limits** > **Only for these, or for every build**                     | `approval.events`              |
+| **Limits** > **Cancel when nobody answers in**                          | `approval.expires_after_hours` |
+| **Limits** > **Cancel older builds of the same branch**                 | `concurrency.cancel_previous`  |
+| **Limits** > **Builds at once**                                         | `concurrency.max_concurrent`   |
+| **Limits** > **Android bundle up to**, **APK up to**, **iOS app up to** | `size_budget.rules`            |
+| **Limits** > **Bigger than the last build by**                          | `size_budget.rules`            |
+| **Limits** > **Fail the build when over**                               | `size_budget.mode`             |
 
 Growth limits in bytes (`max_increase_bytes`) are set through the API only.
 
