@@ -1,5 +1,5 @@
 ---
-title: 'Add a Direct macOS runner'
+title: 'Add a Mac runner'
 description: 'Use the Complete profile runner or add a Runner profile on another Mac.'
 ---
 
@@ -14,7 +14,7 @@ Repository commands use the Runner account's host permissions. A Direct runner i
 - A Mac that meets the [prerequisites](/start/prerequisites).
 - A ready Complete or Control plane profile.
 - A protected path to the control plane.
-- An Owner or Admin Oore API token.
+- An Owner or Admin account in Oore.
 - The required repository and platform tools on the Runner Mac.
 
 ## Use the Complete profile Runner
@@ -31,25 +31,18 @@ Oore resumes the recorded Complete profile. It keeps the existing access choice 
 
 ## Add a Runner profile
 
-On the new build Mac, install the CLI:
+Open **Settings > Runners** and select **Add runner**. Copy the command and run it
+on the new build Mac:
 
 ```bash
-curl -fsSL https://oore.build/install | bash
+curl -fsSL https://oore.build/install | bash && ~/.oore/bin/oore runner join https://oore.example.com oore_join_...
 ```
 
-Then select the Runner profile:
+It installs the CLI and the Runner profile, registers the Runner with the code,
+starts the macOS service, and verifies it. The code works for one machine and for
+one hour. The page says when the Mac is there.
 
-```bash
-~/.oore/bin/oore install --profile runner
-```
-
-For Complete, use its local web UI. For Control plane, connect a Web node or a configured [hosted UI](/operate/access/hosted-ui) first.
-
-Use that browser client to sign in to Oore. Open **Settings > API tokens** and create an Owner or Admin token.
-
-Copy the token when Oore shows it. Supply that token and the ready control-plane URL during Runner setup.
-
-Oore registers the Runner, stores its Runner credential, starts the macOS service, and verifies the service.
+From a terminal that is signed in, `oore runner invite` prints a code too.
 
 For headless setup, use a private setup file. See the [`oore setup` reference](/reference/cli/oore-setup).
 
@@ -81,7 +74,7 @@ Make sure that the new Runner claims the build.
 
 If registration fails, make sure that the control plane is ready and reachable through the protected path.
 
-Create a current Owner or Admin token under **Settings > API tokens**. Then run `oore setup` again.
+Select **Add runner** again for a new code, and run the new command.
 
 If work remains queued, inspect the Runner state in the UI. Make sure that **Pause builds on this Mac** is off in **Settings > General**.
 

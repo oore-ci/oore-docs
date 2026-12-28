@@ -1,0 +1,144 @@
+---
+title: 'Run Oore in Docker'
+description: 'Start Oore and an Android builder with one command, on Linux, a Mac or a server, and add a Mac later for iOS.'
+---
+
+One Compose file starts Oore with an Android builder beside it. Flutter, a JDK
+and the Android SDK come with the builder, so there is nothing to install but
+Docker.
+
+Docker covers the control plane, the web UI and Android builds. Apple only
+allows iOS builds on a Mac, so for iOS you
+[add a Mac as a runner](#add-a-mac-for-ios), or
+[install Oore on the Mac](/start/install) instead.
+
+## What you need
+
+- Docker with Compose, on a computer with 8 GB of memory and 30 GB of free disk.
+- An x86-64 processor for Android builds. Google makes no Android build tools for
+  Linux on Arm; on an Apple silicon Mac, Docker translates them and builds are
+  slow.
+- Your app's repository on GitHub or GitLab. A container cannot see the folders of
+  your computer.
+
+## 1. Start it
+
+```bash
+curl -fsSLO https://oore.build/compose.yaml
+docker compose up -d
+docker compose exec oore link
+```
+
+The last command prints a link. Open it on the same computer to set up Oore.
+
+The Compose file accepts the
+[Android SDK licences](https://developer.android.com/studio/terms) for you. Read
+them first, and remove the `android` service if you do not accept them.
+
+<Callout>
+  The images come with every release that has them. For an alpha, put
+  `OORE_VERSION=alpha` in a file named `.env` next to `compose.yaml`.
+</Callout>
+
+## 2. Choose who signs in
+
+Next to **Only me, on this computer**, select **Choose**. You are signed in,
+and **Home** lists what is left before the first build.
+
+The Android builder joins by itself. The first start downloads about 2 GB, so
+it can take a few minutes until **Settings > Runners** shows **Docker**.
+
+## 3. Add your app and build it
+
+1. On **Home**, select **Add app**. Oore first asks where the code is: choose
+   GitHub or GitLab. GitHub opens in your browser, asks which repositories Oore
+   may read, and brings you back to a list where each has **Add app**.
+2. Pick the repository and select **Add**.
+3. If the repository has no `.oore.yaml`, choose what to build, such as
+   **Android test app**, and select **Add and run build**.
+
+GitHub and GitLab cannot reach `localhost`, so pushes start no builds yet. Start
+builds yourself or on a [schedule](/build/run/trigger), or
+[give Oore a domain](#reach-it-from-other-computers).
+
+A pipeline that Oore makes for you here already asks for a Linux runner. A
+pipeline of your own needs `runs_on: linux` in its file, or its builds wait for a
+Mac.
+
+## Sign in again
+
+Without accounts there is no password. When your session ends, get a new
+link:
+
+```bash
+docker compose exec oore link
+```
+
+It works once, for whoever has it, so do not share it.
+
+## Reach it from other computers
+
+Point a domain at the machine, open ports 80 and 443, and put these lines in `.env`:
+
+```bash
+OORE_DOMAIN=ci.example.com
+COMPOSE_PROFILES=https
+```
+
+Then run `docker compose up -d`. Caddy gets a certificate and serves Oore on
+`https://ci.example.com`. Next, let your team sign in with
+[External Access](/team/access). A GitHub App that was made for `localhost` has no
+webhook: set it to `https://ci.example.com/v1/webhooks/github` in the app's
+settings on GitHub, or connect GitHub again.
+
+## Add a Mac for iOS
+
+The Mac has to reach Oore, so [give it a domain](#reach-it-from-other-computers)
+first, unless Docker runs on that same Mac.
+
+Open **Settings > Runners** and select **Add runner**. Copy the command and run
+it on the Mac. It installs the runner and joins it to this Oore, and the page says
+so when it is there. See
+[Add a Mac runner](/operate/runners/direct).
+
+## Update and back up
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+Everything Oore knows is in the `data` volume: the database, the key that
+encrypts your secrets, and build files. Stop Oore and copy the whole volume:
+
+```bash
+docker compose stop
+docker run --rm -v oore_data:/data -v "$PWD":/backup debian \
+  tar czf /backup/oore-data.tgz -C /data .
+docker compose start
+```
+
+Keep the copy as safe as the secrets in it.
+
+## Troubleshooting
+
+**The page says that the link no longer works**
+
+A link works once and for a short time. Run `docker compose exec oore link` for
+a new one.
+
+**The Android builder does not show up**
+
+```bash
+docker compose logs -f android
+```
+
+It is still downloading on a first start. It joins once Oore is set up.
+
+**The build stays queued**
+
+The pipeline waits for a Mac. Set `runs_on: linux` in its file.
+
+## Next step
+
+[Build your first Android app](/start/android/first-build), then
+[send a build to a store](/build/distribute/send).

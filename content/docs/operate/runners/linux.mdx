@@ -20,7 +20,7 @@ account's permissions. It is not a hostile-code sandbox. See
 - A 64-bit Linux machine (x86_64 or arm64) with systemd, such as Ubuntu 22.04
   or later. 8 GB of memory and 50 GB of free disk is a workable minimum.
 - A control plane that the Linux machine can reach over a protected path.
-- An Owner or Admin Oore API token from **Settings > API tokens**.
+- An Owner or Admin account in Oore.
 - A user account on the machine for builds. Don't use root.
 
 ## 1. Install the build tools
@@ -54,38 +54,26 @@ export PATH="$HOME/flutter/bin:$ANDROID_HOME/platform-tools:$PATH"
 Oore also finds the SDK in `~/Android/Sdk` without `ANDROID_HOME`, and the
 JDK behind the `java` on the `PATH` without `JAVA_HOME`.
 
-## 2. Install the Oore CLI
+## 2. Join it to Oore
+
+Open **Settings > Runners** and select **Add runner**. Copy the command and run it as
+the build account, in a shell where `flutter` and `ANDROID_HOME` are set:
 
 ```bash
-curl -fsSL https://oore.build/install | bash
+curl -fsSL https://oore.build/install | bash && ~/.oore/bin/oore runner join https://oore.example.com oore_join_...
 ```
 
-On Linux the installer adds the `oore` CLI only. The runner is part of it.
-
-## 3. Register the runner
-
-```bash
-~/.oore/bin/oore runner register \
-  --daemon-url https://oore.example.com \
-  --token <owner-or-admin-token>
-```
-
-The runner name defaults to the host name. Pass `--name` to choose another,
-and `--label` for [custom labels](/operate/runners/labels).
-
-## 4. Start it as a service
-
-Run this as the build account, in a shell where `flutter` and `ANDROID_HOME`
-are set:
-
-```bash
-~/.oore/bin/oore runner install-service
-```
+It installs the `oore` CLI, registers the runner and starts it as a service. The
+code works for one machine and for one hour. The runner is named after the host;
+add `--name` to choose another. For
+[custom labels](/operate/runners/labels), use `oore runner register --label` and
+`oore runner install-service` instead.
 
 Oore writes `/etc/systemd/system/oore-runner.service`, asks for `sudo` to
 install it, and starts the runner. The service runs as your account and keeps
 the `PATH`, `ANDROID_HOME`, `JAVA_HOME` and Gradle and pub cache settings of
-the shell you ran it from. Run the command again after you move a tool.
+the shell you ran it from. Run `oore runner install-service` again after you move
+a tool.
 
 ```bash
 systemctl status oore-runner.service
@@ -95,7 +83,7 @@ journalctl -u oore-runner.service -f
 Without systemd, for example in a container, keep `oore runner start` running
 under your own process supervisor instead.
 
-## 5. Send Android builds to it
+## 3. Send Android builds to it
 
 Open **Settings > Runners**. The runner shows its CPU and distribution, such as
 **x86_64 · Ubuntu 24.04 LTS**, and its labels: `linux`, `ubuntu`,
@@ -153,7 +141,7 @@ its tools every 15 minutes and at start. To run the same checks in a shell, use
 ### The build stays queued
 
 The pipeline has no `linux` label, so it waits for a Mac. Add the label as in
-step 5.
+step 3.
 
 ### The build or file is refused because it needs a Mac
 

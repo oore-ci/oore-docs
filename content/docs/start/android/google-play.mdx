@@ -15,7 +15,7 @@ Only. Nothing needs to reach your Mac from the internet.
 
 - A signed `app-release.aab` from [Sign an Android release](/start/android/release).
 - A Google Play Console developer account.
-- Access to a Google Cloud project, to create a service account.
+- A Google Cloud project where you are an owner or editor. Any one works.
 - A role that can change the app: instance owner or admin, or maintainer of the
   app.
 
@@ -31,12 +31,21 @@ stays the upload key, which Oore uses for every later bundle.
 
 ## 2. Create a service account
 
-1. In the [Google Cloud console](https://console.cloud.google.com), turn on
-   the **Google Play Android Developer API** for your app.
-2. Create a service account, then add a key of type **JSON** and download it.
-3. In Play Console, open **Users and permissions** and invite the service
-   account's email address. Give it the release permissions for this app, and
-   **View app information** so Oore can show the app's crash and ANR rates.
+1. Open [Google Cloud Shell](https://shell.cloud.google.com) and run:
+
+   ```bash
+   curl -fsSL https://oore.build/google-key | bash
+   ```
+
+   It asks which project to use, turns on the APIs, makes the service account
+   and downloads its key as a `.json` file. If you use Firebase, pick those projects
+   too, and the same key reads Crashlytics later.
+
+2. In Play Console, open
+   [Users and permissions](https://play.google.com/console/users-and-permissions)
+   and invite the account's email, which the script printed. Give it **View app
+   information**, **Release apps to testing tracks** and **Release to
+   production**.
 
 Google can take a few minutes to accept a newly invited service account.
 

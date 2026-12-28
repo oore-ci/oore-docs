@@ -250,14 +250,15 @@ marked read-only, because anyone with the link can install the build.
 Build tools need a role that may run builds and a token with the `build`
 ability. Testers do not see them:
 
-| Tool                       | What it does                                                       | Arguments                                                                                                                  |
-| -------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.      | `pipeline?`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
-| `cancel_build`             | Stops a queued or running build.                                   | `build_id`                                                                                                                 |
-| `rerun_build`              | Builds the same commit and settings again.                         | `build_id`, `idempotency_key?`                                                                                             |
-| `retry_step`               | Runs an earlier build again from one step, such as a store upload. | `build_id`, `step`                                                                                                         |
-| `set_release_notes`        | Saves an app version's release notes.                              | `app`, `version_name`, `text`, `locales?`                                                                                  |
-| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                    | `build_id`, `group`, `message?`, `idempotency_key?`                                                                        |
+| Tool                       | What it does                                                                                | Arguments                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.                               | `pipeline?`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
+| `cancel_build`             | Stops a queued or running build.                                                            | `build_id`                                                                                                                 |
+| `rerun_build`              | Builds the same commit and settings again.                                                  | `build_id`, `idempotency_key?`                                                                                             |
+| `retry_step`               | Runs an earlier build again from one step, such as a store upload.                          | `build_id`, `step`                                                                                                         |
+| `send_build`               | Sends a finished build to Google Play, TestFlight or the App Store. Nothing is built again. | `build_id`, `track`, `testflight_groups`, `rollout`, `draft`                                                               |
+| `set_release_notes`        | Saves an app version's release notes.                                                       | `app`, `version_name`, `text`, `locales?`                                                                                  |
+| `share_build_with_testers` | Sends a build to a tester group, by name or ID.                                             | `build_id`, `group`, `message?`, `idempotency_key?`                                                                        |
 
 Release tools change what real users get, so they are listed only for an API
 token whose abilities were chosen when it was made and include the one named
