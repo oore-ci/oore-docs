@@ -18,26 +18,30 @@ and crashes from App Store Connect.
 ## 1. Let a service account read Crashlytics
 
 1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/firebasecrashlytics.googleapis.com),
-   select the project of your Firebase app and turn on the **Firebase
+   select the project the service account belongs to and turn on the **Firebase
    Crashlytics API**. It can take a few minutes to work.
-2. Open **IAM**, select **Grant access**, and enter the email address of a
-   service account. The one Oore uses for Google Play works too.
+2. Select the project of your Firebase app, open **IAM**, select **Grant
+   access**, and enter the email address of the service account. The one Oore
+   uses for Google Play works too. Do this in every Firebase project it reads.
 3. Give it the role **Firebase Crashlytics Viewer**. It can only read.
 
 ## 2. Connect the app
 
-1. In the [Firebase console](https://console.firebase.google.com/project/_/settings/general),
-   open **Project settings** and copy the **App ID** of your Android app, your
-   iOS app, or both. It looks like `1:1234567890:android:321abc456def7890`.
-2. In Oore, open the app's **Stores** tab. In the **Firebase** row, select
+1. In Oore, open the app's **Stores** tab. In the **Firebase** row, select
    **Connect**.
-3. Choose the **Service account**. The list has the app's own and the ones every
-   app can use, marked **Shared**. Or choose **A new .json file** to add
-   one. Then paste the app IDs.
-4. Select **Connect**.
+2. Choose the **Service account**. The list has the app's own and the ones every
+   app can use, marked **Shared**. Or choose **A new .json file** to add one.
+3. Pick the **Android app**, the **iPhone app**, or both. If the account sees no
+   apps in Firebase, paste the app IDs instead. In the
+   [Firebase console](https://console.firebase.google.com/project/_/settings/general),
+   they are in **Project settings**, and look like
+   `1:1234567890:android:321abc456def7890`.
+4. Select **Save**.
 
-Oore reads Crashlytics once before it saves. If Google refuses, the message
-says what to change, such as an API that is off or a role that is missing.
+Oore reads Crashlytics at once. If Google refuses one of the apps, its row says
+why in one line, with a button that opens the page where you fix it. The other
+app keeps working. **Details** has the account's email to copy and Google's whole
+answer.
 
 ## What the numbers mean
 
@@ -66,7 +70,7 @@ These numbers never pause or halt a rollout. For that, see
 The **Health** tab works without Firebase too. It shows what the stores
 measure: crashes and ANRs from Google Play against its limits, and hangs and
 launch time from the App Store by version. Select **Check now** to read the
-stores again. [Insights](/build/run/insights) compares all apps.
+stores again; the page updates by itself when each one is done. [Insights](/build/run/insights) compares all apps.
 
 ## Use the API
 
