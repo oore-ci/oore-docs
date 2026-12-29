@@ -1,4 +1,4 @@
 {
   "title": "Ship an Android app",
-  "pages": ["first-build", "release", "google-play"]
+  "pages": ["first-build", "release", "google-play", "other-frameworks"]
 }

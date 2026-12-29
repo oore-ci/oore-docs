@@ -1,6 +1,6 @@
 ---
 title: '`oore init`'
-description: 'Write a starter .oore.yaml for the Flutter app in a folder, already validated.'
+description: 'Write a starter .oore.yaml for the app in a folder, already validated.'
 ---
 
 ```text
@@ -8,8 +8,11 @@ oore init [DIR] [--force] [--print] [--json]
 oore init [DIR] --agents [--print] [--json]
 ```
 
-Run it in a Flutter app's repository. It reads `pubspec.yaml` and the
-`android/`, `ios/` and `macos/` folders, then writes a
+Run it in an app's repository. For a Flutter app it reads `pubspec.yaml` and the
+`android/`, `ios/` and `macos/` folders. From v0.1.56 it also knows React Native,
+Expo, Capacitor and native Android apps, by `package.json` or the Gradle
+settings, and gives them an
+[Android target](/start/android/other-frameworks). Then it writes a
 [version 2 `.oore.yaml`](/reference/config/oore-yaml-v2) with one target per
 platform it found, and checks the file with the runner's schema before it
 says so.
@@ -23,7 +26,7 @@ says so.
 
 ```text
 $ oore init
-Wrote ./.oore.yaml for coin (Android and iOS). It is valid.
+Wrote ./.oore.yaml for coin (Flutter, Android and iOS). It is valid.
 Next: commit and push it, then add the app in Oore. Oore finds the file and builds from it.
 iOS builds need signing: add a certificate and profiles to the pipeline first.
 ```
@@ -80,7 +83,7 @@ the app on Oore. It writes:
 `--print` shows the text without writing anything. Commit both files. This is
 the text it writes:
 
-This app builds on [Oore](https://oore.build), a self-hosted CI for Flutter apps. The pipeline is defined in `.oore.yaml` at the repository root. Drive Oore with the `oore` CLI. Pass `--json` to any command to get JSON on standard output.
+This app builds on [Oore](https://oore.build), a self-hosted CI for mobile apps. The pipeline is defined in `.oore.yaml` at the repository root. Drive Oore with the `oore` CLI. Pass `--json` to any command to get JSON on standard output.
 
 #### Signing in
 
