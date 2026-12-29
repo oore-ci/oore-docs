@@ -11,25 +11,25 @@ commit cannot change them, except that a `.oore.yaml` version 2 file can
 replace the events, as described in
 [Triggers in version 2](/reference/config/oore-yaml-v2#triggers).
 
-| UI label                                                                | API field                      |
-| ----------------------------------------------------------------------- | ------------------------------ |
-| **General** > **Config file**                                                  | `config_path`                  |
-| **General** > **Workflow**                                              | `workflow`                     |
-| **Limits** > **Timeout**                                             | `timeout_minutes`              |
-| **Triggers** > **Events**                                              | `trigger_config.events`        |
-| **Triggers** > **Branches**                                            | `trigger_config.branches`      |
-| **Triggers** > **Tags**                                                | `trigger_config.tags`          |
-| **Triggers** > **Paths**                        | `trigger_config.paths`         |
-| **Triggers** > **Ignored paths**                          | `trigger_config.paths_ignore`  |
+| UI label                                                          | API field                      |
+| ----------------------------------------------------------------- | ------------------------------ |
+| **General** > **Config file**                                     | `config_path`                  |
+| **General** > **Workflow**                                        | `workflow`                     |
+| **Limits** > **Timeout**                                          | `timeout_minutes`              |
+| **Triggers** > **Events**                                         | `trigger_config.events`        |
+| **Triggers** > **Branches**                                       | `trigger_config.branches`      |
+| **Triggers** > **Tags**                                           | `trigger_config.tags`          |
+| **Triggers** > **Paths**                                          | `trigger_config.paths`         |
+| **Triggers** > **Ignored paths**                                  | `trigger_config.paths_ignore`  |
 | **Triggers** > **Schedule**                                       | `trigger_config.schedules`     |
-| **Limits** > **Require approval**                     | `approval.required`            |
-| **Limits** > **Require approval for**                     | `approval.events`              |
-| **Limits** > **Approval timeout**                          | `approval.expires_after_hours` |
-| **Limits** > **Auto-cancel redundant builds**                 | `concurrency.cancel_previous`  |
-| **Limits** > **Concurrency**                                         | `concurrency.max_concurrent`   |
+| **Limits** > **Require approval**                                 | `approval.required`            |
+| **Limits** > **Require approval for**                             | `approval.events`              |
+| **Limits** > **Approval timeout**                                 | `approval.expires_after_hours` |
+| **Limits** > **Auto-cancel redundant builds**                     | `concurrency.cancel_previous`  |
+| **Limits** > **Concurrency**                                      | `concurrency.max_concurrent`   |
 | **Limits** > **Max AAB size**, **Max APK size**, **Max IPA size** | `size_budget.rules`            |
-| **Limits** > **Max size increase**                          | `size_budget.rules`            |
-| **Limits** > **Fail build if exceeded**                               | `size_budget.mode`             |
+| **Limits** > **Max size increase**                                | `size_budget.rules`            |
+| **Limits** > **Fail build if exceeded**                           | `size_budget.mode`             |
 
 Growth limits in bytes (`max_increase_bytes`) are set through the API only.
 
