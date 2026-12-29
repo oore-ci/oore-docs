@@ -22,8 +22,10 @@ Added coin from zerodha/coin.
 Next: `oore next --app coin`
 ```
 
-When the file has mistakes, the command lists them. Fix them, commit and push,
-and Oore adds the pipeline.
+When the file has mistakes, the command lists them. Fix them, commit and push.
+If Oore does not find the change by itself, because GitHub or GitLab cannot reach
+it, run the command again. That reads the repository again, and does not add a
+second app unless you pass `--name`.
 
 ## List apps and pipelines
 
