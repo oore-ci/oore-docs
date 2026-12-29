@@ -61,11 +61,38 @@ answer.
 - **Versions** has a row for each version, with its channel and how far it is
   rolled out. A test build that no device reported yet has no share.
 - **Crashes and ANRs** lists the open ones from Crashlytics that reached the most
-  devices in 7 days, on both platforms. Select **Google Play** to see the ones
-  Google reports.
+  devices in 7 days, on both platforms. Select one to [open it](#open-a-crash).
+  Select **Google Play** to see the ones Google reports.
 
 Crashlytics lists up to 100 versions with the most events, so a test build that
 few people use can be missing.
+
+## Open a crash
+
+Select a crash on the **Health** tab, or on a release under **Crashes in** its
+version. The page asks Crashlytics as you open it, and shows:
+
+- **Report**: what one device sent, the newest first. The arrows step through up
+  to 50 reports. **Stack trace** marks the call Crashlytics blames in red and dims
+  the calls that are not your app's. **Device** has the model, the system, and
+  how much memory and storage was free.
+- **Keys** and **Logs**, when your app records them: its custom keys, and its log
+  lines and analytics events up to the crash.
+- **Last 7 days**: how often it happened each day, and on how many devices.
+- **Versions**, **Devices** and **Systems**: where it happens most. When it is in
+  more than one version, pick one at the top to see only its numbers and
+  reports.
+
+The user ID, keys and logs can say what one of your users did. Only people who
+can run builds in the app see them. Oore does not store reports.
+
+Crashlytics keeps reports for 90 days, and keeps a part of them when a crash is
+very frequent. Stack traces have the names of your own functions once you upload
+the app's symbols to Firebase.
+
+To have an AI say why the app crashes and how to fix it, select **Explain with
+AI**. It is off until the instance owner turns it on. See
+[Explain crashes](/build/run/explain-failure#explain-crashes) for what is sent.
 
 ## What the numbers mean
 
@@ -79,8 +106,9 @@ few people use can be missing.
   version before it is measured over the same days, and Oore says **Better** or
   **Worse** only when both have at least 100 devices and the difference is
   more than chance.
-- **New in** a version lists crashes and ANRs Crashlytics first saw in it, and
-  ones that were closed and came back. The 3 newest versions have this list.
+- **Crashes in** a version, on its release, lists every open crash and ANR of the
+  last 7 days. The ones Crashlytics first saw in it are marked **New**, and ones
+  that were closed **Came back**. The 3 newest versions have these marks.
 
 Crashes reach Crashlytics within minutes. Counts of the last hour or two are
 still filling. Crashlytics keeps 90 days, and Oore keeps the daily numbers it
@@ -101,5 +129,7 @@ each one is done. [Health](/build/run/insights) in the sidebar compares all apps
 ## Use the API
 
 `GET /v1/projects/{project_id}/version-use` returns the same numbers, and
-`PUT /v1/projects/{project_id}/firebase` connects an app. Both are in the
-[API reference](/reference/api).
+`PUT /v1/projects/{project_id}/firebase` connects an app.
+`GET /v1/projects/{project_id}/crashes` lists the crashes of a version, and
+`GET /v1/projects/{project_id}/crashes/{crash_id}` has one with its stack trace.
+All are in the [API reference](/reference/api).
