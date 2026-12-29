@@ -180,6 +180,10 @@ describe('MDX to Markdown', () => {
         '    Install Oore.',
         '  </Card>',
         '</Cards>',
+        '<video',
+        '  src="https://oore.build/media/tour.mp4"',
+        '  aria-label="A tour of Oore"',
+        '/>',
         '',
         '```mdx',
         '<Callout>kept in code</Callout>',
@@ -205,6 +209,9 @@ describe('MDX to Markdown', () => {
     )
     expect(markdown).toContain('<Callout>kept in code</Callout>')
     expect(markdown).not.toContain('<Cards>')
+    expect(markdown).toContain(
+      '[A tour of Oore](https://oore.build/media/tour.mp4)',
+    )
   })
 })
 
