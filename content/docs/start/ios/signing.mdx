@@ -68,8 +68,7 @@ Every app on this instance can now use the key without another upload.
 1. Export your Apple Distribution certificate as a `.p12` file, and download an
    **App Store** provisioning profile for each bundle ID, as in
    [Export iOS certificates and profiles](/build/sign/ios/certificates).
-2. Under **Signing and secrets** on the app's **Settings** tab, under **Signing files**, select
-   **Add signing**. For **Type**, choose **iOS certificate**.
+2. On the app's **Settings** tab, under **Signing files**, select **Add signing**. For **Type**, choose **iOS certificate**.
 3. Choose the `.p12` for **Certificate**, enter the **Certificate password**, and
    add the **Profiles**.
 4. In **Name**, enter `app-store`, then select **Save**.
@@ -146,7 +145,7 @@ the build again.
 **The build reports a missing profile for an extension**
 
 Create an App Store profile for the extension's bundle ID. In the identity's
-menu under **Signing and secrets** on the app's **Settings** tab, select **Edit**, and add it under
+menu under **Signing files** on the app's **Settings** tab, select **Edit**, and add it under
 **New profiles**. The others stay.
 
 ## Next step
