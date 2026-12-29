@@ -41,10 +41,19 @@ the pipeline schema and reference, error codes and webhook examples.
 
 Run `make validate` before submitting changes. It checks formatting, lint,
 tests, types, the static build and its Markdown and reference outputs.
-`make build` writes `dist/`. Core owns release selection and Pages deployment.
-Core releases use the docs commit in `tools/docs.commit` and the contracts
-from the release itself. After a successful push validation on `main`,
-core's sync workflow proposes a pin update for review.
+`make build` writes `dist/`.
+
+## Publishing
+
+Merge to `main`. Once CI passes, the change is live on docs.oore.build within
+about ten minutes. No Oore release is needed. The **Publish sites** workflow
+in core builds the newest validated commit with the contracts from core
+`master`. Dispatch that workflow to publish at once. To take a change back,
+revert it on `main`.
+
+The live docs can therefore be ahead of the newest stable release. When a page
+describes something that is not in a stable release yet, say which version it
+arrives in.
 
 ## Cross-repository previews
 
