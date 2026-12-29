@@ -44,7 +44,7 @@ can still change. Version 1 files keep working unchanged.
 ## 1. Generate the file
 
 For a pipeline that builds from settings in Oore, open the pipeline and select
-**Copy as a file** in its menu. Oore copies a version 2 file with the build
+**Export as YAML** in its menu. Oore copies a version 2 file with the build
 and trigger settings. Paste it into `.oore.yaml` in the repository root.
 
 To write the file from a terminal instead, use the API. The pipeline's ID is
@@ -93,7 +93,7 @@ runs, in order and by step name.
 Commit `.oore.yaml` to the branch Oore builds and push it. For an app that
 points at a repository on the Oore Mac, commit it in that repository.
 
-A pipeline whose **File** is `.oore.yaml` checks `.oore.yaml`, then
+A pipeline whose **Config file** is `.oore.yaml` checks `.oore.yaml`, then
 `.oore.yml`, at the commit it builds. From the next build on, every pipeline
 in the app that reads that path builds from the file, and its own settings
 for the build stop applying.
@@ -171,7 +171,7 @@ invalid.
 **The build still uses the settings in Oore**
 
 The file is not at the commit Oore built, or the pipeline reads another path.
-Check the branch, and **File** on the pipeline's **Settings** tab. To
+Check the branch, and **Config file** on the pipeline's **Settings** tab. To
 read a file outside the repository root, enter its path there.
 
 **A Google Play pipeline stops uploading after the move**

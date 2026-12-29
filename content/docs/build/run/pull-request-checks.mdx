@@ -30,7 +30,7 @@ The size budget fields, modes, and baseline rules are in
 ## 1. Point the check links at your web UI
 
 1. Open **Settings > General**.
-2. Under **External access**, open the menu of the **Address** row and select **Edit**.
+2. Under **External access**, select the pencil in the **Public URL** row.
 3. Add your web UI's origin under **Allowed origins**, such as
    `https://ci.example.com`.
 4. Select **Save**.
@@ -66,9 +66,9 @@ the build itself, and the artifacts and releases are unaffected.
 2. Find **Limits**.
 3. Enter the largest size of each kind of file in MB, such as **Android bundle
    up to**.
-4. In **Bigger than the last build by**, enter how much an app may grow, in
+4. In **Max size increase**, enter how much an app may grow, in
    percent.
-5. Turn on **Fail the build when over** to fail the check. Leave it off to
+5. Turn on **Fail build if exceeded** to fail the check. Leave it off to
    only warn, for example to try a budget out first.
 6. Select **Save**.
 

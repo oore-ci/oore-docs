@@ -16,9 +16,9 @@ change, a hotfix when something must, and a record of uploads made by hand.
 
 ## Freeze releases
 
-On the app's **Releases** tab, select **Freeze releases**, write why in
-**Why**, such as "Sale weekend", and select **Freeze**. An instance admin or owner can turn
-on **Every app**. Everyone who opens the app sees the reason under its name,
+On the app's **Releases** tab, select **Freeze releases**, enter a **Reason**, such
+as "Sale weekend", and select **Freeze**. An instance admin or owner freezes every
+app with **Freeze all** on the **Releases** page. Everyone who opens the app sees the reason under its name,
 and while the freeze holds:
 
 - builds still run and testers can still install them;
@@ -30,7 +30,7 @@ and while the freeze holds:
 - **Pause** and **Halt** still work, so a bad release can always be
   stopped.
 
-Choose **Lift freeze** in the app's menu to end it. An instance admin or owner
+Select **Lift freeze** in the same place to end it. An instance admin or owner
 lifts a freeze of every app. From a terminal, use `oore release freeze set`,
 `list` and `clear`; see [`oore release`](/reference/cli/oore-release). The API
 is `PUT /v1/release-freezes` and `DELETE /v1/release-freezes/{freeze_id}`.

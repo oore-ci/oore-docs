@@ -22,8 +22,8 @@ You need the Owner, Admin or Developer role. Testers cannot create tokens.
    needs the **Owner** or **Admin** role to open apps they were not added to.
 4. Choose when it **Expires**. 90 days is suggested. No expiry has to be
    chosen on purpose, and a token that never expires is easy to forget.
-5. Under **Can**, tick [what the token may do](#what-a-token-may-do), and
-   under **Only these apps** the apps it is limited to.
+5. Under **Permissions**, tick [what the token may do](#what-a-token-may-do), and
+   under **Apps** the apps it is limited to.
 6. Select **Create** and copy the token, then select **Done**. Oore shows it
    once and keeps only a hash, so a lost token cannot be shown again: create
    a new one.
@@ -45,8 +45,7 @@ to **/device** in the web app, and waits.
    signing in. Approve only a code you started yourself: the device gets a
    token that acts as you.
 3. Choose what it can do, its apps and when it expires (90 days unless you
-   pick another, and a year at most), then select **Approve**, or **Deny** in
-   the page's menu.
+   pick another, and a year at most), then select **Approve**, or **Deny**.
 
 The CLI receives an API token named after the device, such as
 `oore CLI on build-box`, with your role at most and the abilities you chose.
@@ -75,9 +74,9 @@ its Maintainer. Approving, raising, resuming and completing releases takes an
 Admin token. So does promoting a build, unless its track requires approval.
 
 A list of apps and a set of abilities narrow a token further. The API names are
-on the left, the names under **Can** in the middle:
+on the left, the names under **Permissions** in the middle:
 
-| Ability           | Under **Can**               | Allows                                                                                                         |
+| Ability           | Under **Permissions**       | Allows                                                                                                         |
 | ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `read`            | **Read**                    | Reading anything the token can see. Always included                                                            |
 | `read_admin`      | **Read admin data**         | Read people, settings, API tokens, names of secrets and the audit log over MCP                                 |
@@ -105,7 +104,7 @@ A service account has a name, a role and app access like a person, but it cannot
 
 1. In **Settings > Users**, select **Add service account**. Give it a name, such as `deploy-bot`, and a role. Owners and admins can do this; only the owner can make an admin.
 2. Add it to the apps it works on: on each app's **Settings** tab, select **Add person** under **Access**.
-3. In **Settings > API tokens**, select **Create** and pick the account under **Acts as**.
+3. In **Settings > API tokens**, select **Create** and pick the account under **Owner**.
 
 The token acts as the service account. It can do no more than the account's role and apps, its own abilities and apps, and your own rights. The audit log names the account rather than a person.
 
@@ -120,7 +119,7 @@ it. Use it for an agent you want to prepare a rollout or a promotion, but
 not ship one on its own.
 
 In the create dialog, or when you approve a sign-in from another device, turn
-on the ability under **Asks first**. From
+on the ability under **Require approval for**. From
 a terminal, add `--ask-first`, such as
 `oore token create --name release-agent --ask-first release-manage`. The
 API field is `approval_abilities`. Any ability but `read` and `read_admin`

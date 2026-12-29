@@ -46,16 +46,16 @@ Select **Add and run build**. Oore adds the pipeline, starts its first build,
 and opens the build page.
 
 With an app connected to GitHub or GitLab, the new pipeline builds every push,
-pull request and tag. To narrow that, change **Starts on** in the next step.
+pull request and tag. To narrow that, change **Triggers** in the next step.
 
 ## 4. Change what it builds
 
 A pipeline from a starter builds from settings Oore keeps. Open the
 pipeline's **Settings** tab to change them:
 
-- **Builds** > **Change** for the build command of each platform and the
+- **Build settings** for the build command of each platform and the
   **Files** each build keeps, as patterns separated by commas.
-- **Starts on** for what starts it, including schedules.
+- **Triggers** for what starts it, including schedules.
 - **Limits** for who approves its builds, how many run at once, how long they
   may take, and how large their files may get.
 - **General** for its name.
@@ -73,7 +73,7 @@ schedule.
 
 ## Check the result
 
-The build ends as **Succeeded** with the files you expect under **Files**.
+The build ends as **Succeeded** with the files you expect under **Artifacts**.
 
 ## Troubleshooting
 
@@ -82,7 +82,7 @@ The build ends as **Succeeded** with the files you expect under **Files**.
 A pipeline uses its file whenever the file exists at the commit being built.
 The pipeline's **Builds** row says until when its own settings apply, such as
 **Android, until .oore.yaml is on main**. Remove the file, or have this
-pipeline read a different path: change **File** on the pipeline's **Settings** tab.
+pipeline read a different path: change **Config file** on the pipeline's **Settings** tab.
 
 **Oore reports that the repository workflow is invalid**
 

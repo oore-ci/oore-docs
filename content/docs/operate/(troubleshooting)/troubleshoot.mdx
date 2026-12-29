@@ -48,8 +48,8 @@ tail -n 200 "$HOME/.oore/logs/oored.log"
 Open the build. Its state says why it waits, and **Settings > Runners** shows
 the runners and how many builds wait.
 
-- **Direct runner paused** (`instance_paused`): builds are paused on every
-  runner. Turn off **Pause builds on this Mac** in **Settings > General**.
+- **Builds are paused** (`instance_paused`): builds are paused on every
+  runner. Select **Resume builds** in **Settings > Runners**.
 - **Source unavailable** (`repository_unavailable`): the build's repository is
   no longer connected, or the app now uses another one. Open the source in
   **Settings > Git sources** and select **Sync repositories**, or connect it again.

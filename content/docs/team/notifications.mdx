@@ -23,10 +23,10 @@ Oore sends every request from the backend host. Slack never calls back into Oore
 ## 2. Add the channel in Oore
 
 1. Open **Settings > Notifications** and select **Add channel**.
-2. Keep **Kind** on **Slack** and enter a **Name**.
+2. Keep **Type** on **Slack** and enter a **Name**.
 3. Paste the webhook URL into **URL** and, if you have one, the bot token into **Bot token**. To mention people without a bot token, or to mention people who push to Git, map them to Slack member IDs (see [Mentions](#mentions)).
-4. Choose an **App** to post only that app's events, or keep **Every app**. Runner alerts only go to channels for every app.
-5. For **Sends**, keep **Every event**, or choose **Chosen events** and tick the ones to send under **Events**.
+4. Choose an **App** to post only that app's events, or keep **All apps**. Runner alerts only go to channels for every app.
+5. For **Events**, keep **All events**, or choose **Chosen events** and tick the ones to send.
 6. Select **Save**.
 7. Open the channel and select **Send test**.
 
@@ -57,7 +57,7 @@ The test message says whether mentions work for the email you signed in with, so
 | Agent waiting for approval | An [API token that asks first](/team/api-tokens#ask-a-person-first) makes a call that waits for a person   |
 | Runner offline             | A runner stops reporting (channels for every app)                                                          |
 
-**Every event** also sends events added in later releases.
+**All events** also sends events added in later releases.
 
 Expiry reminders cover the certificates and profiles in pipeline signing
 settings and in the app's signing library. Each file sends one reminder at 30
@@ -85,7 +85,7 @@ Anyone who can install the build can send feedback. Each person can send 10 note
 
 ## Mattermost, webhook and email channels
 
-**Kind** also offers three other channels. They send the same events, without
+**Type** also offers three other channels. They send the same events, without
 Slack mentions and release threads.
 
 - **Mattermost**: enter the **URL** of an incoming webhook.
@@ -98,7 +98,7 @@ Slack mentions and release threads.
   by commas. The first email channel that is on also sends each person's
   [own notifications](/team/your-notifications).
 
-To stop a channel without losing its settings, select **Turn off** in its menu.
+To stop a channel without losing its settings, select **Disable** in its menu.
 
 ## Mentions
 
@@ -144,7 +144,7 @@ entry for the Git username, because the bot token can look up only emails.
 
 ### Runner alerts do not arrive
 
-Runner offline alerts go only to channels set to **Every app**.
+Runner offline alerts go only to channels set to **All apps**.
 
 ### A delivery stays pending
 
@@ -154,5 +154,5 @@ eight minutes. After that, the delivery shows its last error.
 ## Next step
 
 [Require approval for builds](/build/pipelines/triggers#approval) and keep
-**Every event** on, or tick **Build approval needed**, so maintainers hear
+**All events** on, or tick **Build approval needed**, so maintainers hear
 when a build waits for them.
