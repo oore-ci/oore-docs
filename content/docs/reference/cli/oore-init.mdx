@@ -119,6 +119,20 @@ From v0.1.56, the file runs `flutter test` only when the app's own CI does
 Otherwise the step is written as a comment, so that tests nobody runs do not
 fail the first build. Take the `#` away to run them.
 
+### Generated code
+
+From v0.1.56, when the app depends on `build_runner` and the repository leaves
+out a file it generates (a `part 'user.g.dart'` or `.freezed.dart` under `lib`
+with no such file), the file gets one more step after "Get packages":
+
+```yaml
+- name: Generate code
+  run: dart run build_runner build --delete-conflicting-outputs
+```
+
+Without it the app does not compile on a runner, because the files only exist
+on the machines that generated them.
+
 It refuses a folder with no `pubspec.yaml`, a `pubspec.yaml` that does not
 depend on Flutter, or no platform folder with an app in it, such as
 `android/app/build.gradle` or `ios/Podfile`. Change the file as the app needs,
