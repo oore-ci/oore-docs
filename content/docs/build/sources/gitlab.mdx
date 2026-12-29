@@ -18,7 +18,7 @@ GitLab can reach Oore.
 
 ## 1. Open GitLab setup
 
-Open **Settings > Git sources** and select **Connect**. For **Kind**,
+Open **Settings > Git sources** and select **Connect**. For **Provider**,
 choose **GitLab**.
 
 **Host** starts as `https://gitlab.com`. For a self-managed host, enter only
@@ -26,7 +26,7 @@ its HTTPS origin, such as `https://gitlab.example.com`. Do not append `/api/v4` 
 
 ## 2. Use a personal access token
 
-For **Sign in with**, choose **Access token**.
+For **Authentication**, choose **Access token**.
 
 Select **Open GitLab** for a page where the token is filled in, or create one
 with:
@@ -65,7 +65,7 @@ previous token.
 
 ## OAuth application alternative
 
-For **Sign in with**, choose **OAuth app** when GitLab should own user
+For **Authentication**, choose **OAuth app** when GitLab should own user
 authorization. Register the exact **Callback URL** shown by Oore, request
 only `read_api` and `read_repository`, then enter **Application ID** and
 **Secret**. Select **Connect**, then **Authorize GitLab** on the saved
@@ -88,7 +88,7 @@ repository-specific URL without an authentication error.
 **Token verification fails**
 
 Confirm the token belongs to the selected GitLab origin and includes the scopes
-above. **Check token** in the source's menu asks GitLab again,
+above. **Check token** on the source's page asks GitLab again,
 and **Replace token** stores a new one.
 
 **OAuth returns to the wrong place**

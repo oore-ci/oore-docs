@@ -47,7 +47,7 @@ Choose the provider-specific instructions for the remaining registration:
 
 1. In Oore, open **Settings > General**. While the instance is Local Only, use a
    browser on the backend Mac: Oore refuses these changes from anywhere else.
-2. Under **External access**, open the menu of the **Address** row and select **Edit**.
+2. Under **External access**, select the pencil in the **Public URL** row.
 3. Set **Public URL** to the browser-reachable backend URL.
 4. Add each exact client origin under **Allowed origins**. An origin contains the scheme, host, and optional port, but no path.
 5. Select **Save**.
@@ -56,13 +56,13 @@ The hosted client is UI-only. Setting `https://ci.oore.build` as an allowed orig
 
 ## 3. Configure the identity provider
 
-1. Under **External access**, open the menu of the **Sign-in** row and select **Edit**.
-2. Keep **People sign in with** on **OIDC**.
+1. Under **External access**, select the pencil in the **Sign-in** row.
+2. Keep **Method** on **OIDC**.
 3. Enter the provider's exact **Issuer URL** and **Client ID**.
 4. Enter the **Client secret** when the provider created a confidential web client. Leave it blank only for a public client.
 5. Select **Save**.
 
-Oore runs discovery immediately. After a successful save, the **Sign-in** row reads **OIDC** with the issuer's host. **Check** in the row's menu asks the provider again at
+Oore runs discovery immediately. After a successful save, the **Sign-in** row reads **OIDC** with the issuer's host. **Test** in the row asks the provider again at
 any time.
 
 ## 4. Enable External Access

@@ -29,13 +29,13 @@ Every field, pattern rule, and limit is in
 
 If the pipeline builds a workflow from a `.oore.yaml` version 2 file whose
 workflow or file sets `on`, that `on` decides which events start builds
-instead of **Starts on** and the patterns below. Schedules, the timeout, and
+instead of **Triggers** and the patterns below. Schedules, the timeout, and
 approval still come from the pipeline. See
 [Triggers in version 2](/reference/config/oore-yaml-v2#triggers).
 
 ## 2. Choose the events and branches
 
-1. Find **Starts on**.
+1. Find **Triggers**.
 2. Under **Events**, select **Pushes**, **Pull requests**, **Tags**, or a
    combination. With none selected, every one of them starts builds.
 3. In **Branches**, enter comma-separated globs such as `main, release/*`.
@@ -46,12 +46,12 @@ nothing sends it events.
 
 ## 3. Filter tags and changed paths
 
-Also under **Starts on**, with commas between patterns:
+Also under **Triggers**, with commas between patterns:
 
 - **Tags** builds only matching tags, such as `v*`.
-- **Only when these files change** builds only when a changed file matches,
+- **Paths** builds only when a changed file matches,
   such as `lib/**, pubspec.*`.
-- **Not when only these change** skips changes that touch only matching
+- **Ignored paths** skips changes that touch only matching
   files, such as `*.md, docs/`.
 
 Filling in only one of **Branches** and **Tags** turns off the other kind of
@@ -63,15 +63,15 @@ tell which files changed, it builds.
 
 ## 4. Add a schedule
 
-1. Choose how often under **On a schedule**: every day,
+1. Choose how often under **Schedule**: every day,
    every weekday or every Monday.
-2. In **At, in your time**, choose the hour.
-3. In **Branch to build**, enter a branch, or leave it empty for the app's
+2. In **Time**, choose the hour.
+3. In **Branch**, enter a branch, or leave it empty for the app's
    default branch.
 4. Select **Save**.
 
 Oore stores the schedule in UTC, so its local hour moves when your clocks
-change. For other times, choose **As written in cron** and write one cron
+change. For other times, choose **Custom (cron)** and write one cron
 line each in UTC, with a branch after it if needed. This one runs at 02:00 on
 weekdays:
 
@@ -83,7 +83,7 @@ A pipeline can have up to 10 schedules.
 
 ## 5. Set the timeout
 
-1. Under **Limits**, find **Stop after**.
+1. Under **Limits**, find **Timeout**.
 2. Enter the minutes a build may run, up to 1440 (24
    hours). The default is 60.
 3. Select **Save**.
@@ -94,11 +94,11 @@ to new builds and re-runs, not to builds that already exist.
 ## 6. Require approval [#approval]
 
 1. Find **Limits**.
-2. Turn on **A maintainer approves builds first**.
-3. Under **Only for these, or for every build**, select the starts that need
+2. Turn on **Require approval**.
+3. Under **Require approval for**, select the starts that need
    approval, such as **Tags** for release builds. With none selected, every
    build waits.
-4. In **Cancel when nobody answers in**, enter how many hours a build may
+4. In **Approval timeout**, enter how many hours a build may
    wait.
 5. Select **Save**.
 
@@ -151,8 +151,7 @@ oore api update_pipeline -p pipeline_id=<PIPELINE_ID> \
 
 Check the delivery first: [Troubleshoot source webhooks](/build/sources/webhooks/troubleshoot)
 shows whether GitHub or GitLab sent it and why Oore skipped it. Then compare
-the branch with **Branches**, and the changed files with **Only when these
-files change** and **Not when only these change**.
+the branch with **Branches**, and the changed files with **Paths** and **Ignored paths**.
 
 ### Tags do not start builds
 
@@ -162,7 +161,7 @@ the webhook.
 
 ### A version 2 file ignores the trigger settings
 
-The file's `on` replaces **Starts on** and the patterns. Change `on` in the file,
+The file's `on` replaces **Triggers** and the patterns. Change `on` in the file,
 or remove it to fall back to the pipeline's settings.
 
 ### A scheduled run did not start

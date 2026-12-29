@@ -90,7 +90,7 @@ Oore uses the email only to find or activate an Oore user. It does not import pr
 Sign in through the protected proxy as the Owner, then:
 
 1. Open **Settings > General**.
-2. Under **External access**, open the menu of the **Address** row and select **Edit**.
+2. Under **External access**, select the pencil in the **Public URL** row.
 3. Set **Public URL** to the browser-visible Oore URL.
 4. Add the exact browser origin under **Allowed origins**.
 5. Select **Save**.
@@ -102,11 +102,10 @@ web app. The email the proxy sends for the Owner must be the Owner's email in
 Oore, or the Owner cannot sign in afterwards. While the instance is Local Only,
 do this in a browser on the backend Mac.
 
-1. Do steps 1, 2 and 4 above, and set the **Address** row as in step 5.
-2. Under **External access**, open the menu of the **Sign-in** row and select
-   **Edit**.
-3. Set **People sign in with** to **Trusted proxy**.
-4. Enter the **Email header**, the **Proxy addresses** as CIDRs, and the
+1. Do steps 1, 2 and 4 above, and set the **Public URL** row as in step 5.
+2. Under **External access**, select the pencil in the **Sign-in** row.
+3. Set **Method** to **Trusted proxy**.
+4. Enter the **Email header**, the **Trusted proxy IPs** as CIDRs, and the
    backend proof as the **Shared secret**. Select **Save**.
    Changing the mode signs everyone out.
 5. If External Access was already on, sign in through the proxy. If it was off,
@@ -118,7 +117,7 @@ do this in a browser on the backend Mac.
 2. Authenticate as the exact Owner email used during initialization.
 3. Confirm Oore opens as Owner.
 4. Open **Settings > General** and confirm the **Sign-in** row under **External access** reads **Trusted proxy**.
-5. Confirm the **Address** row shows the intended host, and its **Edit** sheet the HTTPS Public URL and browser origin.
+5. Confirm the **Public URL** row shows the intended host, and its **Edit** sheet the HTTPS Public URL and browser origin.
 6. Invite a non-owner email, authenticate through the proxy as that person, and confirm the invitation becomes **Active** with its assigned Oore role.
 
 Also verify that a request fails when any one trust input is wrong: the peer is outside the allowlist, the identity header is missing, or the proof does not match.

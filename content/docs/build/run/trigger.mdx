@@ -35,7 +35,7 @@ build. Select **More options** for the rest:
   builds more than one.
 - **What is new, for testers and stores** sets the release notes of the app
   version this build makes.
-- **Rehearse, and send nothing to the stores** makes the build a
+- **Dry run (no store upload)** makes the build a
   [release rehearsal](/build/distribute/rehearse).
 
 The terminal has the same choices:
@@ -80,10 +80,10 @@ workflow, start a new build with **Run build**.
 
 ## Troubleshooting
 
-**The build waits because the Direct macOS runner is paused**
+**The build waits because builds are paused**
 
-An instance owner or admin can open **Settings > General** and turn off
-**Pause builds on this Mac**. This resumes new claims; it does not create a
+An instance owner or admin can open **Settings > Runners** and select
+**Resume builds**. This resumes new claims; it does not create a
 second repository approval step.
 
 **The build reports that the source is unavailable**

@@ -22,7 +22,7 @@ The build waits in the queue until:
 - the linked source is still available
 - a compatible Direct macOS runner can claim it
 
-Turning on **Pause builds on this Mac** is an operational pause. Active
+**Pause builds** in **Settings > Runners** is an operational pause. Active
 work drains, while eligible queued work waits. The control does not revoke
 repository trust.
 
@@ -70,7 +70,7 @@ still downloadable.
 
 Retention never removes a build that a release still needs: one with a
 release in progress, or the version that is live on a store track. Anyone
-who can share a build's files can also select **Keep files** in the build's
+who can share a build's files can also select **Keep artifacts** in the build's
 menu, or use the [Keep build](/openapi/operations/keep_build) operation.
 Retention then leaves the build alone until someone selects **Stop keeping
 files**.

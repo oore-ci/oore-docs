@@ -25,7 +25,7 @@ within minutes, including Android debug builds and iOS ad hoc builds.
 - [External Access](/team/access) with OIDC or Trusted Proxy, so testers can
   sign in from their phones. For iOS installs, the address must use HTTPS.
   [How External Access works](/concepts/external-access) explains the change
-  from Local Only. When a **Downloads URL** is set under **Settings >
+  from Local Only. When an **Artifact download URL** is set under **Settings >
   General**, files, install links and iPhone registration use it instead of
   the Public URL, so phones must reach it too.
 - Instance owner or admin access, to invite testers, and app maintainer
@@ -169,7 +169,7 @@ of sending a new link for each build.
 
 1. Open the app and its **Testers** tab. Making links needs developer
    access or higher to the app.
-2. Under **Links to the newest build**, select **New link**.
+2. Under **Latest build links**, select **New link**.
 3. Choose the **Pipeline**, if the app has several, and the **Platform**. In **Branch**, enter a branch if only its builds
    should be offered, or leave it empty for any branch.
 4. Select **Make link**, then copy the link or save its QR code. Oore shows
@@ -211,21 +211,21 @@ Screenshots can be PNG, JPEG or WebP, up to 5 MiB. Each person can send up to
 For someone who has no Oore account, such as a client checking an Android
 build, a developer can create a link that works without sign-in:
 
-1. Open the build and select **Make install link** in its menu.
+1. Open the build and select **Create install link** in its menu.
 2. If the build has several files, choose the **File**.
-3. In **Works for**, choose 1 hour, 1 day or 7 days. Turn on **Works once** to
+3. In **Expires in**, choose 1 hour, 1 day or 7 days. Turn on **Single use** to
    end the link after the first download.
 4. Select **Make link**, then copy the link or show its QR code. Oore shows
    the link only this once.
 
-The same sheet lists the **Links that still work**. Select **Turn off** to
-stop one early. The menu shows **Make install link** only when the build has a
+The same sheet lists the **Active links**. Select **Turn off** to
+stop one early. The menu shows **Create install link** only when the build has a
 file that installs. For other files, use the
 [Create scoped download token](/openapi/operations/create_scoped_download_token)
 operation.
 
 Anyone who has the link can download the file until it expires, so send it
-only to the intended person. It uses the **Downloads URL**, or the **Public
+only to the intended person. It uses the **Artifact download URL**, or the **Public
 URL** when no Downloads URL is set, so it does not work from another device in
 Local Only.
 

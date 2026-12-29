@@ -15,7 +15,7 @@ policy.
   is decided by that track's approvers instead.
 - A build that shows **Waiting for approval**.
 
-Notification channels that send **Every event**, or with
+Notification channels that send **All events**, or with
 **Build approval needed** ticked, announce each build that starts waiting.
 The build also shows on **Approvals** and under the bell.
 
@@ -31,7 +31,7 @@ instead, select **Reject**. You can give a **Reason**, which appears in the
 audit log.
 
 Oore cancels a build that nobody decides on in time: after 7 days, unless the
-pipeline's **Cancel when nobody answers in** says otherwise.
+pipeline's **Approval timeout** says otherwise.
 
 The same decisions are available through
 [Approve build](/openapi/operations/approve_build) and
