@@ -11,7 +11,7 @@ from the same pipeline.
 ## What you need
 
 - App developer or maintainer, instance admin, or instance owner access, for
-  **Signing and secrets** on the app's **Settings** tab.
+  **Signing files** on the app's **Settings** tab.
 - The signing files: an Android keystore (`.jks`) with its alias and
   passwords, or an iOS distribution certificate (`.p12`) with its password
   and one ad hoc or App Store provisioning profile per bundle ID. See
@@ -20,7 +20,7 @@ from the same pipeline.
 
 ## 1. Add identities to the library
 
-1. Open **Signing and secrets** on the app's **Settings** tab and find **Signing files**.
+1. Open the app's **Settings** tab and find **Signing files**.
 2. Select **Add signing**.
 3. Choose the **Type**:
    - **Android keystore**: choose the **Keystore** and enter the
@@ -86,7 +86,7 @@ pipeline's builds of the workflow. See
 ## 4. Move the Google Play key too
 
 Store the Google Play service account key as an app secret, such as
-`PLAY_SERVICE_ACCOUNT`, under **Signing and secrets** on the app's **Settings** tab, then name it in
+`PLAY_SERVICE_ACCOUNT`, under **Secrets** on the app's **Settings** tab, then name it in
 the Android target that publishes:
 
 ```yaml
@@ -122,8 +122,7 @@ changed there:
 
 **A build is refused with `invalid_signing`**
 
-The message names the workflow and field. Add the identity under **Signing and secrets** on the app's
-**Settings** tab, fix the name in the file, or pick an identity of the
+The message names the workflow and field. Add the identity under **Signing files** on the app's **Settings** tab, fix the name in the file, or pick an identity of the
 right kind. An App Store Connect upload needs an identity with App Store
 profiles.
 
