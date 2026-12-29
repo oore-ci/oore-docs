@@ -201,19 +201,29 @@ pipeline. A test that failed, passed, and then failed again within the last 20
 builds that reported tests is marked flaky. `--file-reporter` needs Flutter
 3.10 or later.
 
-Compound commands (`&&`, pipes, redirects) and commands that already pass
-`--file-reporter` are left unchanged. For those, or for other test tools, write
-a JUnit XML file or a `dart test` JSON report into `$OORE_TEST_REPORTS_DIR`:
+Other tools that report without configuration, from v0.1.56:
+
+- **Gradle.** Oore reads the JUnit files that unit tests and connected device
+  tests leave in each module's `build` folder, whatever command ran them.
+- **Jest and Vitest.** A plain `npm test`, `npm run <script>` or the same with
+  `yarn` or `pnpm`, whose script in the root `package.json` runs one of them,
+  gets its JSON report added. So does `npx jest`. The log keeps the usual output.
+
+Compound commands (`&&`, pipes, redirects) and commands that already choose a
+report are left unchanged. For those, or for other test tools, write a JUnit XML
+file or a JSON report of `dart test`, Jest or Vitest into
+`$OORE_TEST_REPORTS_DIR`:
 
 ```yaml
 commands:
   pre_build:
     - cd packages/core && flutter test --file-reporter=json:$OORE_TEST_REPORTS_DIR/core.json
-    - ./gradlew test && cp app/build/test-results/test/*.xml "$OORE_TEST_REPORTS_DIR"
+    - cd web && npx jest --json --outputFile=$OORE_TEST_REPORTS_DIR/web.json
 ```
 
 The runner reads and clears that directory after every command, including a
-command that failed.
+command that failed. When a command writes there, its Gradle results are not
+read as well.
 
 ## Analyzer
 
