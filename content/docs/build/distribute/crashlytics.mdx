@@ -1,6 +1,6 @@
 ---
 title: 'See who has a build and how it does'
-description: 'Connect Firebase so Oore shows the devices, crash-free rate and new crashes of every build, from Crashlytics.'
+description: 'Connect Firebase so Oore shows the devices, crash-free rate and crashes of an app and every build, from Crashlytics.'
 ---
 
 Connect an app to Firebase, and Oore reads Crashlytics for it twice an hour.
@@ -48,6 +48,24 @@ Oore reads Crashlytics at once. If Google refuses one of the apps, its row says
 why in one line, with a button that opens the page where you fix it. The other
 app keeps working. **Details** has the account's email to copy and Google's whole
 answer.
+
+## Read the Health tab
+
+- **Adoption** draws the newest version of each channel, and every other version
+  together as **Others**. On Google Play, production is **Stable**, open testing
+  is **Beta**, closed testing is **Alpha** and internal testing is **Internal**.
+  On iPhone, the App Store is **Stable** and TestFlight is **Beta**. A version on
+  several channels is drawn once, for the first of them in this order, because
+  Crashlytics does not say which one a device got it from.
+- **Crash-free** is the part of all the app's devices without a crash, day by day.
+- **Versions** has a row for each version, with its channel and how far it is
+  rolled out. A test build that no device reported yet has no share.
+- **Crashes and ANRs** lists the open ones from Crashlytics that reached the most
+  devices in 7 days, on both platforms. Select **Google Play** to see the ones
+  Google reports.
+
+Crashlytics lists up to 100 versions with the most events, so a test build that
+few people use can be missing.
 
 ## What the numbers mean
 
