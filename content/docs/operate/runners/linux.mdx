@@ -33,11 +33,12 @@ sudo apt-get update
 sudo apt-get install -y git curl unzip xz-utils openjdk-17-jdk-headless
 ```
 
-Install Flutter from the
+For Flutter apps, install Flutter from the
 [Flutter Linux install guide](https://docs.flutter.dev/get-started/install/linux),
 and the Android SDK command-line tools from
 [Android Studio's downloads](https://developer.android.com/studio#command-line-tools-only).
-Then install the SDK packages your apps need:
+For React Native, Expo and Capacitor apps, install [Node](https://nodejs.org)
+with the package manager they use. Then install the SDK packages your apps need:
 
 ```bash
 sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
@@ -91,8 +92,9 @@ Open **Settings > Runners**. The runner shows its CPU and distribution, such as
 `ubuntu-24` and `x86_64`. **Can build** says **Android** when the tools are
 there. Otherwise **Build tools** on the runner's page lists what is missing.
 
-Pipelines without runner labels still go to macOS runners. To build an
-Android pipeline on Linux, give it the `linux` label:
+When no Mac is joined, Android-only builds without runner labels go to Linux by
+themselves. When one is, they go to the Mac. To build an Android pipeline on
+Linux then, give it the `linux` label:
 
 - In `.oore.yaml`, set `runs_on: linux` and push it to the default branch.
   Pipelines that build from the file take the label from it.
@@ -141,8 +143,8 @@ its tools every 15 minutes and at start. To run the same checks in a shell, use
 
 ### The build stays queued
 
-The pipeline has no `linux` label, so it waits for a Mac. Add the label as in
-step 3.
+A Mac is joined and the pipeline has no `linux` label, so it waits for the Mac.
+Add the label as in step 3.
 
 ### The build or file is refused because it needs a Mac
 

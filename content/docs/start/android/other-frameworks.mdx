@@ -1,0 +1,129 @@
+---
+title: 'Build a React Native, Expo, Capacitor or Kotlin app'
+description: 'Give an Android app that is not a Flutter one its first pipeline, sign it with a key Oore keeps, and send it to Google Play.'
+---
+
+Oore builds, signs and publishes the Android app of any framework: your command
+makes the app, and the files you name as `artifacts` are what Oore signs, reads
+the version from and uploads. You need no Mac for this, only a
+[Linux runner](/operate/runners/linux) or [Docker](/start/docker).
+
+<Callout>
+  This arrives with v0.1.56. Earlier versions sign and publish Flutter builds
+  only.
+</Callout>
+
+## What you need
+
+- The app in a Git repository, with its lock file and `gradlew` committed.
+- A runner with a JDK and the Android SDK, plus Node for the JavaScript
+  frameworks. The Docker image has all of them.
+
+## 1. Write the pipeline file
+
+In the folder that has the app's `package.json` or `settings.gradle`, run:
+
+```bash
+oore init
+```
+
+It recognises React Native, Expo, Capacitor and Gradle projects, Kotlin
+Multiplatform included, and writes a `.oore.yaml` that builds a test APK. For a
+React Native app with a `yarn.lock` it holds:
+
+```yaml
+version: 2
+
+targets:
+  android:
+    build: cd android && ./gradlew app:assembleRelease
+    artifacts: [android/app/build/outputs/apk/**/*.apk]
+
+steps:
+  - name: Install packages
+    run: yarn install --frozen-lockfile
+  - name: Tests
+    run: npm test
+  - build
+```
+
+Commit and push the file, then [add the app](/build/projects/create). Without a
+file, **Add pipeline** in the web app offers the same first build.
+
+## 2. Sign a release
+
+[Add your keystore](/build/sign/android) to the app, name it under `signing`,
+and build the App Bundle that Google Play takes. Name every file that leaves the
+build under `artifacts`:
+
+| App                  | `build`                                                                                                                 | `artifacts`                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| React Native         | `cd android && ./gradlew app:bundleRelease`                                                                             | `android/app/build/outputs/bundle/**/*.aab` |
+| Expo                 | `cd android && ./gradlew app:bundleRelease`, after a step that runs `npx expo prebuild --platform android --no-install` | `android/app/build/outputs/bundle/**/*.aab` |
+| Capacitor            | `cd android && ./gradlew app:bundleRelease`, after a step that runs `npx cap sync android`                              | `android/app/build/outputs/bundle/**/*.aab` |
+| Kotlin               | `./gradlew :app:bundleRelease`                                                                                          | `app/build/outputs/bundle/**/*.aab`         |
+| Kotlin Multiplatform | `./gradlew :composeApp:bundleRelease`, with your Android module's name                                                  | `composeApp/build/outputs/bundle/**/*.aab`  |
+
+```yaml
+version: 2
+signing:
+  android: upload-key
+
+targets:
+  android:
+    build: ./gradlew :app:bundleRelease
+    artifacts: [app/build/outputs/bundle/**/*.aab]
+```
+
+The project needs no signing setup of its own. After the build, **Verify Android
+signing** checks each file and signs those that Gradle did not sign with your
+key. A build that names a keystore and makes no file to sign fails and says so.
+
+## 3. Raise the version code
+
+Google Play takes each version code once. Oore gives every build a new number
+in `OORE_VERSION_CODE`. Use it in the module's `build.gradle.kts`:
+
+```kotlin
+versionCode = System.getenv("OORE_VERSION_CODE")?.toInt() ?: 1
+```
+
+In an Expo app, set `android.versionCode` in `app.config.js` from
+`process.env.OORE_VERSION_CODE`.
+
+## 4. Send it to Google Play
+
+[Connect Google Play](/build/distribute/google-play) and add `publish` to the
+target, as for a Flutter app.
+
+## If something goes wrong
+
+**The build fails with "artifact patterns matched no files"**
+
+The message lists the apps the build made. Copy the right path into `artifacts`.
+
+**`gradlew: Permission denied`**
+
+Git on Windows does not keep the file runnable. Run
+`git update-index --chmod=+x gradlew` in its folder, commit and push.
+
+**`invalid source release: 21`**
+
+Capacitor 8 and some other projects need Java 21. In Docker, point the build at
+the one in the image:
+
+```yaml
+env:
+  JAVA_HOME: /opt/java/21
+```
+
+**Your iOS app**
+
+iOS builds need a Mac. Signing and publishing for iOS cover Flutter apps for
+now; for other frameworks a target's own `build` command runs as written.
+
+## Next step
+
+[Add testers](/build/distribute/testers), or
+[run two workflows from one file](/build/pipelines/two-workflows) for test builds
+and releases.

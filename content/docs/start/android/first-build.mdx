@@ -121,10 +121,11 @@ Check that the path is still a Git repository and has a default branch, then
 open **Add pipeline** again. When Oore cannot read it, the sheet asks only for
 a **File**.
 
-**Oore found no Flutter app**
+**Oore found no app**
 
-The repository has no `pubspec.yaml` that depends on Flutter at its root, so
-Oore offers no starter and asks for a **File**. Commit an `.oore.yaml` that says
+The root of the repository has no `pubspec.yaml` that depends on Flutter, and no
+[other app Oore knows](/start/android/other-frameworks), so Oore offers no starter
+and asks for a **File**. Commit an `.oore.yaml` that says
 how to build, as in [Use an Oore file from the repository](/build/pipelines/from-the-repository).
 
 **The app form rejects the path**

@@ -50,8 +50,9 @@ its `execution_config` through the
 [Update pipeline](/openapi/operations/update_pipeline) operation; the web
 app has no field for it yet.
 
-No labels means `macos`. Use `linux` to build an Android-only pipeline
-on a Linux runner. A pipeline that builds iOS or macOS, or uses
+No labels means `macos`. On an Oore with Linux runners and no Mac, a build for
+Android alone goes to Linux by itself. Where there are both, use `linux` to build
+an Android-only pipeline on a Linux runner. A pipeline that builds iOS or macOS, or uses
 `isolation: vm`, always needs a Mac.
 
 The copy happens after each push to the default branch. The

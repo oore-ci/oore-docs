@@ -158,7 +158,8 @@ behind its secret name changes.
 After the build, signing and artifact steps succeed, the runner adds a
 **Upload to Google Play** step (`publish-play`) that:
 
-1. Picks the release App Bundle under `build/app/outputs/bundle` and reads its
+1. Picks the release App Bundle under `build/app/outputs/bundle`, or for
+   [another framework](/start/android/other-frameworks) the one that `artifacts` name, and reads its
    package name, `versionCode` and `versionName`.
 2. Exchanges the service account key for an access token.
 3. Reads the version codes Play already holds and stops if the bundle's

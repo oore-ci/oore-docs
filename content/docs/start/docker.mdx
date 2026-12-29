@@ -3,8 +3,8 @@ title: 'Run Oore in Docker'
 description: 'Start Oore and an Android builder with one command, on Linux, a Mac or a server, and add a Mac later for iOS.'
 ---
 
-One Compose file starts Oore with an Android builder beside it. Flutter, a JDK
-and the Android SDK come with the builder, so there is nothing to install but
+One Compose file starts Oore with an Android builder beside it. Flutter, Node, a
+JDK and the Android SDK come with the builder, so there is nothing to install but
 Docker.
 
 Docker covers the control plane, the web UI and Android builds. Apple only
@@ -62,9 +62,8 @@ GitHub and GitLab cannot reach `localhost`, so pushes start no builds yet. Start
 builds yourself or on a [schedule](/build/run/trigger), or
 [give Oore a domain](#reach-it-from-other-computers).
 
-A pipeline that Oore makes for you here already asks for a Linux runner. A
-pipeline of your own needs `runs_on: linux` in its file, or its builds wait for a
-Mac.
+Android builds go to the builder by themselves. Once you add a Mac, they go to the
+Mac unless the pipeline's file says `runs_on: linux`.
 
 ## Sign in again
 
@@ -137,7 +136,8 @@ It is still downloading on a first start. It joins once Oore is set up.
 
 **The build stays queued**
 
-The pipeline waits for a Mac. Set `runs_on: linux` in its file.
+The pipeline also builds iOS or macOS, or you added a Mac that is busy or off. Set
+`runs_on: linux` in the file of a pipeline that builds Android alone.
 
 ## Next step
 
