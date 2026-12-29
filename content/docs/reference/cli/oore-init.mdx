@@ -17,12 +17,12 @@ settings, and gives them an
 platform it found, and checks the file with the runner's schema before it
 says so.
 
-| Option     | Effect                                                    |
-| ---------- | --------------------------------------------------------- |
-| `DIR`      | The app's folder. Defaults to the current folder.         |
-| `--force`  | Replace an existing `.oore.yaml` or `.oore.yml`.          |
-| `--print`  | Print the file instead of writing it, such as to compare. |
-| `--agents` | Write instructions for coding agents instead. See below.  |
+| Option     | Effect                                                               |
+| ---------- | -------------------------------------------------------------------- |
+| `DIR`      | The app's folder, or its repository. Defaults to the current folder. |
+| `--force`  | Replace an existing `.oore.yaml` or `.oore.yml`.                     |
+| `--print`  | Print the file instead of writing it, such as to compare.            |
+| `--agents` | Write instructions for coding agents instead. See below.             |
 
 ```text
 $ oore init
@@ -58,6 +58,66 @@ steps:
     run: flutter test
   - build
 ```
+
+### An app in a subfolder
+
+From v0.1.56, the app does not have to be at the top of the repository. Run
+`oore init` at the top, in the app's folder or anywhere inside it. Oore reads
+`.oore.yaml` at the top of the repository and runs every step there, so the
+file is written there and its commands enter the app's folder:
+
+```text
+$ oore init
+Wrote /code/immich/.oore.yaml for immich_mobile in mobile (Flutter, Android and iOS). It is valid.
+The file is at the top of the repository, where Oore looks for it. Its commands start with `cd mobile`.
+```
+
+```yaml
+targets:
+  android:
+    build: cd mobile && flutter build apk --debug
+    artifacts: [mobile/build/app/outputs/flutter-apk/*.apk]
+
+steps:
+  - name: Get packages
+    run: cd mobile && flutter pub get
+  - build
+```
+
+When the repository holds several apps, `oore init` lists them with the command
+for each and writes nothing. Run the one for the app this pipeline builds.
+
+### The Flutter version
+
+From v0.1.56, `oore init` pins the Flutter version the repository names, under
+`app.flutter`, and says which file it took it from. It looks in this order:
+
+1. `.fvmrc` in the app's folder. Oore reads a `.fvmrc` at the top of the
+   repository by itself, so that one is not copied.
+2. `.fvm/fvm_config.json`, from FVM 2.
+3. `.tool-versions`, from asdf and mise.
+4. `flutter-version` in the app's GitHub Actions workflows.
+5. An exact `environment: flutter:` in `pubspec.yaml`. A range such as
+   `>=3.24.0` is not a version.
+
+```yaml
+app:
+  # The version .github/workflows/ci.yml names. Runners build with this Flutter.
+  flutter: '3.22.2'
+```
+
+The Docker builder fetches that version. A runner installed on a Mac or on
+Linux builds only if its own Flutter is that version, see
+[Runner prerequisites](/start/prerequisites). Without a version, a runner
+builds with the Flutter it has, and an app that is a few months old often does
+not build with the newest one.
+
+### The tests
+
+From v0.1.56, the file runs `flutter test` only when the app's own CI does
+(GitHub Actions, GitLab CI, Codemagic, Bitrise, CircleCI or Azure Pipelines).
+Otherwise the step is written as a comment, so that tests nobody runs do not
+fail the first build. Take the `#` away to run them.
 
 It refuses a folder with no `pubspec.yaml`, a `pubspec.yaml` that does not
 depend on Flutter, or no platform folder with an app in it, such as
