@@ -71,6 +71,14 @@ function convertCards(markdown: string) {
   return withCards.replace(/^[ \t]*<\/?Cards\b[^>]*>[ \t]*\n?/gm, '')
 }
 
+function convertVideos(markdown: string) {
+  return markdown.replace(/<video\b([\s\S]*?)\/>/g, (_, attributes: string) => {
+    const label = attribute(attributes, 'aria-label') ?? 'Video'
+    const source = attribute(attributes, 'src')
+    return source ? `[${label}](${source})` : label
+  })
+}
+
 function stripModuleLines(markdown: string) {
   return markdown.replace(/^(?:import|export)\s.*$\n?/gm, '')
 }
@@ -90,7 +98,9 @@ export function mdxToMarkdown(input: {
       segment.startsWith('```')
         ? segment
         : absoluteLinks(
-            convertCards(convertCallouts(stripModuleLines(segment))),
+            convertCards(
+              convertVideos(convertCallouts(stripModuleLines(segment))),
+            ),
           ),
     )
     .join('')
