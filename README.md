@@ -45,8 +45,8 @@ tests, types, the static build and its Markdown and reference outputs.
 
 ## Publishing
 
-Merge to `main`. Once CI passes, the change is live on docs.oore.build within
-about ten minutes. No Oore release is needed. The **Publish sites** workflow
+Merge to `main`. Once CI passes, the change is live on docs.oore.build a few
+minutes later. No Oore release is needed. The **Publish sites** workflow
 in core builds the newest validated commit with the contracts from core
 `master`. Dispatch that workflow to publish at once. To take a change back,
 revert it on `main`.
