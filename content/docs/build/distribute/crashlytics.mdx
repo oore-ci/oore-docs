@@ -60,17 +60,28 @@ answer.
 - **Crash-free** is the part of all the app's devices without a crash, day by day.
 - **Versions** has a row for each version, with its channel and how far it is
   rolled out. A test build that no device reported yet has no share.
-- **Crashes and ANRs** lists the open ones from Crashlytics that reached the most
-  devices in 7 days, on both platforms. Select one to [open it](#open-a-crash).
-  Select **Google Play** to see the ones Google reports.
+- **Errors** lists the open crashes, ANRs and non-fatal errors from Crashlytics
+  that reached the most devices in 7 days, on both platforms. Select one to
+  [open it](#open-a-crash). Select **Google Play** to see the ones Google reports.
+
+### Pick which errors you see
+
+Teams report errors in different ways: some record almost everything as a
+non-fatal, so that it does not count as a crash. Press **Crashes**, **ANRs** and
+**Non-fatals** above the list to show any of them together. Crashes and ANRs are
+on at first. Your browser remembers the choice for each app, and the app's
+releases use it too.
+
+Up to 25 crashes and ANRs and up to 25 non-fatals are listed for each platform.
+Non-fatals never change the crash-free rate.
 
 Crashlytics lists up to 100 versions with the most events, so a test build that
 few people use can be missing.
 
 ## Open a crash
 
-Select a crash on the **Health** tab, or on a release under **Crashes in** its
-version. The page asks Crashlytics as you open it, and shows:
+Select a crash or another error on the **Health** tab, or on a release under
+**Errors in** its version. The page asks Crashlytics as you open it, and shows:
 
 - **Report**: what one device sent, the newest first. The arrows step through up
   to 50 reports. **Stack trace** marks the call Crashlytics blames in red and dims
@@ -106,8 +117,9 @@ AI**. It is off until the instance owner turns it on. See
   version before it is measured over the same days, and Oore says **Better** or
   **Worse** only when both have at least 100 devices and the difference is
   more than chance.
-- **Crashes in** a version, on its release, lists every open crash and ANR of the
-  last 7 days. The ones Crashlytics first saw in it are marked **New**, and ones
+- **Errors in** a version, on its release, lists every open crash, ANR and
+  non-fatal error of the last 7 days. It says **Crashes in** when there are no
+  non-fatals. The crashes and ANRs Crashlytics first saw in it are marked **New**, and ones
   that were closed **Came back**. The 3 newest versions have these marks.
 
 Crashes reach Crashlytics within minutes. Counts of the last hour or two are
@@ -130,6 +142,7 @@ each one is done. [Health](/build/run/insights) in the sidebar compares all apps
 
 `GET /v1/projects/{project_id}/version-use` returns the same numbers, and
 `PUT /v1/projects/{project_id}/firebase` connects an app.
-`GET /v1/projects/{project_id}/crashes` lists the crashes of a version, and
+`GET /v1/projects/{project_id}/crashes` lists the crashes of a version, or its
+non-fatal errors with `non_fatal=true`, and
 `GET /v1/projects/{project_id}/crashes/{crash_id}` has one with its stack trace.
 All are in the [API reference](/reference/api).
