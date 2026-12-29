@@ -140,13 +140,39 @@ and a link.
 
 ## Explain failures automatically
 
-Turn on **Explain automatically** in the same settings to explain
+Turn on **Explain failed builds automatically** in the same settings to explain
 each new failure as it happens, without anyone asking. It starts from the
 moment you turn it on and does not go back to earlier failures. It explains at
 most 20 builds per hour. If the provider rejects the key or is busy, it waits
 10 minutes before it tries again.
 
-## What is sent, and to whom
+## Explain crashes
+
+An AI can also explain a crash or ANR that Oore read
+[from Firebase](/build/distribute/crashlytics#open-a-crash). This has a switch of
+its own, which is off until the owner turns it on:
+
+1. In **Settings > AI and agents**, turn on **Explain crashes from Firebase**.
+2. Select **Save**, and confirm what may be sent.
+
+Then open a crash and select **Explain with AI**. The answer has the cause, the
+steps to fix it, a short example, and the lines of the stack trace it rests on.
+The model has not seen your code, so read the example as a sketch.
+
+A crash is never explained automatically. It is sent only when someone who can
+run builds in the app asks. For a crash, Oore sends:
+
+- The app's name, and the crash's title and error.
+- How many reports and devices it had in 7 days, in which versions, and on which
+  device models and systems.
+- The stack trace of the newest report.
+
+Oore never sends user IDs, custom keys, logs, analytics events or your source
+code. It takes email addresses, long numbers, tokens and what follows `?` in
+links out of error messages first. It cannot recognise a name in plain words, so
+a message such as `No cart for Jane` is sent as it is.
+
+## What is sent for a build, and to whom
 
 Oore sends the build data only to the provider the owner chose, and only when
 someone asks for an explanation or automatic explanations are on. It sends:
@@ -187,6 +213,10 @@ server such as Ollama, nothing leaves your network.
 | `POST /v1/builds/{build_id}/explanation` | Ask for an explanation                       |
 | `GET /v1/builds/{build_id}/explanation`  | Read the stored explanation                  |
 
+For a crash, the same two requests are at
+`/v1/projects/{project_id}/crashes/{crash_id}/explanation`, with `?store=google_play`
+or `?store=app_store`.
+
 A new explanation answers `202` with `status: "pending"`. Poll the `GET` until
 `status` is `ready` or `failed`. Send `{"refresh": true}` to write a new one.
 
@@ -197,7 +227,8 @@ curl -fsS "$OORE_URL/v1/builds/$build_id/explanation" \
   -H "Authorization: Bearer $OORE_TOKEN"
 ```
 
-When explanations are on, `GET /v1/meta` lists `ai_explain` in `features`.
+When explanations are on, `GET /v1/meta` lists `ai_explain` in `features`,
+and `ai_explain_crashes` when crashes may be explained too.
 The full contract is in [Explain a build](/openapi/operations/explain_build)
 and [Update AI settings](/openapi/operations/update_ai_settings).
 
