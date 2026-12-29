@@ -65,6 +65,15 @@ builds yourself or on a [schedule](/build/run/trigger), or
 Android builds go to the builder by themselves. Once you add a Mac, they go to the
 Mac unless the pipeline's file says `runs_on: linux`.
 
+From v0.1.56, a pipeline that also builds iOS, as `oore init` writes for a
+Flutter app with an `ios` folder, builds Android alone while no Mac is
+connected. The build's log and its first event say that iOS was left out.
+
+The builder fetches the Flutter version the app asks for: the one in `.fvmrc`,
+then `app.flutter` in the pipeline file (from v0.1.56), then `FLUTTER_VERSION`
+in `.env`, then the newest stable release. An app that does not build with the
+newest Flutter needs one of the first two.
+
 ## Sign in again
 
 Without accounts there is no password. When your session ends, get a new
@@ -136,8 +145,15 @@ It is still downloading on a first start. It joins once Oore is set up.
 
 **The build stays queued**
 
-The pipeline also builds iOS or macOS, or you added a Mac that is busy or off. Set
-`runs_on: linux` in the file of a pipeline that builds Android alone.
+You added a Mac that is busy or off, or the build asks for iOS or macOS alone.
+Set `runs_on: linux` in the file of a pipeline that builds Android alone. Before
+v0.1.56, a pipeline that also builds iOS waited for a Mac even where none was
+connected.
+
+**"Your project's Gradle version is lower than Flutter's minimum supported version"**
+
+The builder used a newer Flutter than the app is built with. Pin the app's
+version: `flutter: '3.22.2'` under `app:` in the pipeline file, or a `.fvmrc`.
 
 ## Next step
 
