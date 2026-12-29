@@ -73,7 +73,7 @@ Messages post within a few seconds of the change. If Slack does not accept a mes
 By default every release change is a new post. To keep one message per release that Oore edits as it moves (uploaded, in review, approved, rolling at 20%, complete), with each change in the message's thread:
 
 1. Give the Slack app's bot token the `chat:write` scope and invite the app to the channel.
-2. Open the channel in Oore, select **Edit** in its menu, and enter the **Bot token** and the **Release channel ID**. The channel ID is under the channel's name in Slack, then **About**, for example `C0123ABCD`.
+2. Open the channel in Oore, select **Edit**, and enter the **Bot token** and the **Release channel ID**. The channel ID is under the channel's name in Slack, then **About**, for example `C0123ABCD`.
 
 Mentions go in the thread replies, so the person who acted is still notified. Build and runner messages keep posting through the incoming webhook. If someone deletes a release's message in Slack, Oore posts a new one on the next change.
 
@@ -128,7 +128,7 @@ The test message checks the mapping for your own sign-in email first, then the b
 
 The webhook URL is wrong, or the Slack app was removed from the channel. Open
 **Deliveries** for the error, then add a new incoming webhook in Slack
-and enter it as the **URL**: select **Edit** in the channel's menu.
+and enter it as the **URL**: select **Edit** on the channel's page.
 
 ### Messages have no link to Oore
 
