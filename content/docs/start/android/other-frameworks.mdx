@@ -88,10 +88,39 @@ in `OORE_VERSION_CODE`. Use it in the module's `build.gradle.kts`:
 versionCode = System.getenv("OORE_VERSION_CODE")?.toInt() ?: 1
 ```
 
-In an Expo app, set `android.versionCode` in `app.config.js` from
-`process.env.OORE_VERSION_CODE`.
+In a `build.gradle` file, such as the one of a React Native app, write
+`versionCode System.getenv("OORE_VERSION_CODE")?.toInteger() ?: 1`.
 
-## 4. Send it to Google Play
+In an Expo app, keep `app.json` and add an `app.config.js` next to it:
+
+```js
+module.exports = ({ config }) => {
+  const build = Number(process.env.OORE_VERSION_CODE)
+  if (build) config.android = { ...config.android, versionCode: build }
+  return config
+}
+```
+
+If the app is on Google Play already, set
+[`build_number_offset`](/reference/config/oore-yaml#version-codes) so the numbers start above
+the last one you sent.
+
+## 4. See the test results
+
+A step that runs your unit tests is enough. The results of `./gradlew test`, and
+of an `npm test` that runs Jest or Vitest, show on the build's **Tests** tab:
+
+```yaml
+steps:
+  - name: Tests
+    run: ./gradlew testDebugUnitTest
+  - build
+```
+
+For another tool, name its JUnit files with
+[`reports.tests`](/reference/config/oore-yaml-v2#steps).
+
+## 5. Send it to Google Play
 
 [Connect Google Play](/build/distribute/google-play) and add `publish` to the
 target, as for a Flutter app.
