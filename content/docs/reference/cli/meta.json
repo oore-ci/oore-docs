@@ -19,6 +19,7 @@
     "oore-find",
     "oore-next",
     "oore-init",
+    "oore-import",
     "oore-pipeline-validate",
     "oore-pipeline-plan",
     "oore-pipeline-migrate",

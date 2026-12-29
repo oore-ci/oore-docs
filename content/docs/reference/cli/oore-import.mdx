@@ -1,0 +1,112 @@
+---
+title: '`oore import`'
+description: 'Write .oore.yaml from a Codemagic, Bitrise, GitHub Actions or fastlane setup, and list what is left to do.'
+---
+
+```text
+oore import [DIR] [--from codemagic|bitrise|github|fastlane] [--app NAME] [--force] [--print] [--json]
+```
+
+Run it in the repository of an app that already builds on another CI. It
+reads that CI's files, writes a
+[version 2 `.oore.yaml`](/reference/config/oore-yaml-v2) that does the same,
+checks the file with the runner's schema, and prints what it could not carry
+over. It reads files only: nothing is sent anywhere, it needs no sign-in, and
+the old setup is left as it is.
+
+| Option    | Effect                                                           |
+| --------- | ---------------------------------------------------------------- |
+| `DIR`     | The app's folder. Defaults to the current folder.                |
+| `--from`  | The CI to read, when the folder has the setup of more than one.  |
+| `--app`   | The app's name in Oore, put into the commands the report prints. |
+| `--force` | Replace an existing `.oore.yaml` or `.oore.yml`.                 |
+| `--print` | Print the file instead of writing it. The report goes to stderr. |
+| `--json`  | Print the file, the workflows and every note as JSON.            |
+
+## What it reads
+
+| CI             | Files                                                                              |
+| -------------- | ---------------------------------------------------------------------------------- |
+| Codemagic      | `codemagic.yaml`                                                                   |
+| Bitrise        | `bitrise.yml` and the local files it includes                                      |
+| GitHub Actions | `.github/workflows/*.yml`, and the repository's own actions and reusable workflows |
+| fastlane       | `fastlane/Fastfile`, also under `android/` and `ios/`                              |
+
+Without `--from` it reads the first of these it finds, in that order, and
+says which others the folder has. A step of another CI that calls a fastlane
+lane is followed into the `Fastfile`.
+
+## What it carries over
+
+- The build commands, as [targets](/reference/config/oore-yaml-v2) for
+  Android, iOS and macOS, with the files each build keeps.
+- The steps before and after the build, in their order, with their names.
+- When builds start: branches, tags and paths.
+- Variables. A value that was a secret in the old CI becomes
+  `${{ secrets.NAME }}`, and the report lists the names to save.
+- Tests on an emulator or simulator, as steps with
+  [`device`](/build/pipelines/ui-tests-on-devices).
+- Uploads to Google Play and TestFlight, as `publish`.
+- Signing. Steps that set up keychains and keystores are left out, because
+  Oore signs Android builds and the iOS builds of Flutter apps itself. The
+  file names the key, and the report gives the command that saves it.
+
+A workflow that only tests or checks the code is kept as a workflow without a
+build. Workflows that are not about the app, such as a docs site, are left
+out.
+
+## The report
+
+```text
+$ oore import --app Demo
+Read codemagic.yaml (Codemagic).
+Wrote ./.oore.yaml. It is valid.
+
+  flutter-android  builds Android, 1 step, sends it to Google Play (internal)
+  flutter-ios      builds iOS, 3 steps, sends it to TestFlight
+
+Before the first build
+  1. Connect the app to Google Play with a service account key. The key your old CI used works.
+       oore store connect google-play --app Demo --key <play.json> --package <package name>
+  2. Save the Android keystore in Oore as "codemagic_keystore". Use your own copy of the file; Oore then signs every release build with it.
+       oore signing add --app Demo --name codemagic_keystore --keystore <upload.jks> --alias <alias>
+
+Changed on the way, worth a look
+  - No triggers are set in the file. If Codemagic's settings started builds on pushes, set that on the pipeline's Settings tab.
+
+Not carried over
+  - Build messages by Slack are not in the file. Set them once for the app in Oore (oore docs notifications).
+
+Left out because Oore does it itself: signing setup (keychains, keystore files, key.properties).
+
+Next: see the steps of each workflow with oore pipeline plan, commit the file, and add the app with oore app add.
+```
+
+- **Before the first build** is what Oore cannot copy from the old CI:
+  secrets, signing files and store keys. Each has its command.
+- **Changed on the way** is what works differently here, such as tool
+  versions that the runner must have.
+- **Not carried over** is what has no twin in Oore.
+- **Left out** is what Oore does itself: the checkout, caches, signing setup.
+
+A step the import could not translate stays in the file as a comment at the
+place where it ran, with the reason. Write its command or delete it.
+
+## Limits
+
+- The file must build an Android, iOS or macOS app. For a Flutter app whose
+  setup only tests, the import adds a debug Android build that starts by
+  hand; for other apps it stops and says so.
+- An iOS build that is not a Flutter build keeps the signing commands it
+  had, and its upload to App Store Connect is not carried over.
+- Bitrise steps and GitHub actions are programs of their own. The import
+  knows the common ones for mobile builds and lists the rest by name.
+- A fastlane lane made of plain actions becomes commands. A lane with Ruby
+  logic keeps running through fastlane.
+- A file holds 32 workflows. A larger setup keeps the ones that build and
+  have triggers, and the report names the rest.
+
+Then check the result with
+[`oore pipeline validate`](/reference/cli/oore-pipeline-validate) and
+[`oore pipeline plan`](/reference/cli/oore-pipeline-plan). For an app with no
+CI yet, use [`oore init`](/reference/cli/oore-init).
