@@ -65,6 +65,8 @@ equivalent.
 
 For a fresh file instead, run [`oore init`](/reference/cli/oore-init) in the
 repository. It writes a starter `.oore.yaml` for the app it finds.
+For an app that builds on Codemagic, Bitrise, GitHub Actions or fastlane today,
+[`oore import`](/reference/cli/oore-import) writes the file from that setup.
 
 The file never contains secret values or store credentials. Env values are
 copied as written, so a value that should be secret belongs in
