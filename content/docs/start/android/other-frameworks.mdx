@@ -50,6 +50,11 @@ steps:
 Commit and push the file, then [add the app](/build/projects/create). Without a
 file, **Add pipeline** in the web app offers the same first build.
 
+Oore looks for the app at the top of the repository first, and then in its
+folders, such as `apps/mobile`. When it finds one app there, **Add pipeline**
+offers steps that run in that folder. When it finds several, commit an Oore file
+that names the folder of the app you want.
+
 ## 2. Sign a release
 
 [Add your keystore](/build/sign/android) to the app, name it under `signing`,
