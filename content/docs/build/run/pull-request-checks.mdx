@@ -20,8 +20,8 @@ The size budget fields, modes, and baseline rules are in
   permission.
 - **GitLab:** a personal access token with the `api` scope. A token with only
   `read_api` still builds, but GitLab refuses the status and Oore skips it. An
-  OAuth application source requests read-only scopes, so it does not report
-  statuses.
+  OAuth application source asks for `api` as well. One authorized before
+  Oore asked for it reports statuses once it is authorized again.
 - Owner access to set **Allowed origins**, so the check links point at
   your web UI.
 - App developer, maintainer, instance admin, or instance owner access to
