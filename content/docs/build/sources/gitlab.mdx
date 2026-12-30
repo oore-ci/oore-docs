@@ -66,9 +66,11 @@ previous token.
 ## OAuth application alternative
 
 For **Authentication**, choose **OAuth app** when GitLab should own user
-authorization. Register the exact **Callback URL** shown by Oore, request
-only `read_api` and `read_repository`, then enter **Application ID** and
-**Secret**. Select **Connect**, then **Authorize GitLab** on the saved
+authorization. Register the exact **Callback URL** shown by Oore, select the
+scopes `api` and `read_repository`, then enter **Application ID** and
+**Secret**. Oore asks for `api` because GitLab has no narrower scope that can
+set a commit status. An application registered earlier with `read_api` needs
+`api` added before anyone authorizes again. Select **Connect**, then **Authorize GitLab** on the saved
 source's page.
 
 Then [add the repository webhook](#4-add-a-repository-webhook) as for an access
