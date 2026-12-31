@@ -40,7 +40,17 @@ install_browser
 # The guided install needs a terminal and a person at the browser.
 # Oore opens the setup link, which works once, in Safari. Leave it to web.mjs.
 mkdir -p /tmp/no-safari && ln -sf /usr/bin/true /tmp/no-safari/open
-PATH="/tmp/no-safari:$PATH" expect "$here/guided-install.exp" "$here/web.mjs" | tee /tmp/install.txt
+guided() { PATH="/tmp/no-safari:$PATH" expect "$here/guided-install.exp" "$here/web.mjs" "$@"; }
+if [[ -n "${OORE_CLI:-}" ]]; then
+  # A CLI built from a branch, to check a fix before its release. It takes over
+  # where the released one stops, as after an update.
+  guided || echo "The released CLI stopped with $?"
+  rm ~/.oore/bin/oore
+  cp "$OORE_CLI" ~/.oore/bin/oore
+  guided oore setup | tee /tmp/install.txt
+else
+  guided | tee /tmp/install.txt
+fi
 grep -q 'Complete setup is ready' /tmp/install.txt
 oore version
 oore status | tee /tmp/status.txt
