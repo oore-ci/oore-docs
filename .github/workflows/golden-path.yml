@@ -1,0 +1,80 @@
+# Runs the commands of "Get started" on machines that have never had Oore,
+# against the released Oore, so a page that stops being true fails here.
+name: Golden path
+on:
+  pull_request:
+    paths:
+      - content/docs/start/**
+      - content/docs/operate/runners/linux.mdx
+      - tools/golden-path/**
+      - .github/workflows/golden-path.yml
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: Check a CLI built from this oore commit, before its release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-path-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Fresh Mac to a signed build
+    # GitHub's own Mac, thrown away afterwards. Never one of ours: this
+    # installs Oore as a system service.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No release after v0.1.55 is out yet, and up to there the first run on a
+      # new Mac stops at the runner (oore-ci/oore#1327). Once one is, remove the
+      # commit below, so that this checks what readers install.
+      - name: Build the CLI
+        env:
+          CORE_REF: ${{ inputs.core_ref || '49e0fb44e9a46010e3cd2403d0df2ac8a07ef9b4' }}
+        run: |
+          git init -q "$RUNNER_TEMP/oore" && cd "$RUNNER_TEMP/oore"
+          git fetch -q --depth 1 https://github.com/oore-ci/oore.git "$CORE_REF"
+          git checkout -q FETCH_HEAD
+          # The CLI only works with a daemon of its own version, which here is
+          # the newest release's.
+          latest="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
+          perl -pi -e "s/^version = .*/version = \"${latest##*/v}\"/" Cargo.toml
+          cargo build -q -p oore --bin oore
+          echo "OORE_CLI=$PWD/target/debug/oore" >>"$GITHUB_ENV"
+      - name: Follow the pages
+        run: tools/golden-path/mac.sh
+      - name: What went wrong
+        if: failure()
+        run: |
+          ~/.oore/bin/oore doctor --all || true
+          tail -n 100 ~/.oore/logs/*.log || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: golden-path-screens
+          path: /tmp/golden-path-*.png
+          if-no-files-found: ignore
+          retention-days: 3
+
+  linux:
+    name: Docker and a Linux runner
+    # GitHub's own machine too, for the same reason.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Follow the pages
+        run: tools/golden-path/linux.sh
+      - name: What went wrong
+        if: failure()
+        run: |
+          (cd ~/oore && docker compose logs --tail 100) || true
+          journalctl -u oore-runner.service -n 100 --no-pager || true

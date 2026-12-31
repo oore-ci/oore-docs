@@ -96,6 +96,7 @@ targets:
 | `in_app_update_priority` |         | How urgent the update is for Google's in-app updates, from 0 to 5.                                                                                                          |
 | `upload_mapping`         | `true`  | Upload R8's `mapping.txt` when the build produced one.                                                                                                                      |
 | `listing_dir`            |         | Send the [store listing](#store-listing-from-the-repository) in this folder with the upload.                                                                                |
+| `screenshots`            | `false` | `true` also sends the [pictures](#screenshots-and-graphics) in the repository.                                                                                              |
 | `preflight`              | `auto`  | What a failed `edits.validate` check does before the commit: `auto`, `block`, `warn` or `off`. `auto` blocks once the app has had a release on Play, and warns before that. |
 
 The upload sends the app version's release notes and uploads `mapping.txt` when
@@ -245,6 +246,49 @@ fastlane/metadata/android/
 A file you leave out keeps what Play Console has. A file over Play's limit fails
 the upload before anything is sent.
 
+### Screenshots and graphics
+
+Pictures are off until you ask for them. Add `screenshots: true`, and each
+release to production also sends the screenshots, icon and graphics in the repository:
+
+```yaml
+publish:
+  play:
+    track: production
+    listing_dir: fastlane/metadata/android
+    screenshots: true
+```
+
+<Callout type="warning" title="The first release replaces what the store has">
+  The first release after you add it replaces the pictures Google Play has, for
+  every language and device size with a picture in the repository.
+</Callout>
+
+```text
+fastlane/metadata/android/
+  en-US/
+    images/
+      icon.png             # 512 x 512
+      featureGraphic.png   # 1024 x 500
+      tvBanner.png         # 1280 x 720
+      phoneScreenshots/    # at most 8 pictures in each folder
+      sevenInchScreenshots/
+      tenInchScreenshots/
+      tvScreenshots/
+      wearScreenshots/
+```
+
+An app has one store listing for all its tracks, so Oore sends pictures only with
+`track: production` and never with a draft: a test upload would change what
+everyone sees. With a staged rollout, everyone sees the new pictures at once,
+whatever share of users gets the build. Setting `screenshots` on another track is an error.
+
+Pictures are PNG or JPEG. If `screenshots` is on and Oore finds no picture, the
+upload stops and says which folder it looked in. Google Play shows screenshots in the order of their
+file names. After an upload, a folder that has pictures is exactly what the
+store shows for that language and device; an empty or missing folder keeps what
+Play Console has. A folder that has not changed is not sent again.
+
 ## Crashes and ANRs
 
 The **Crashes** tab of **Health** lists every app that publishes to Google
@@ -265,6 +309,35 @@ Console, and the daemon host needs outbound HTTPS to
 `playdeveloperreporting.googleapis.com`. Without them, the tab shows why the
 numbers could not be read. A failed read is retried after 15 minutes; after
 fixing access, the next read picks it up.
+
+## Devices on each version
+
+Google says how many devices have each version installed only in its monthly
+reports, which come 3 to 7 days late. From v0.1.56, Oore reads them from a
+Google Cloud Storage bucket of your developer account. No Firebase is needed.
+
+1. In Play Console, open **Users and permissions**, select the service account,
+   and under **Account permissions** give it **View app information and download
+   bulk reports**. The permission for one app is not enough.
+2. Open **Download reports**, then **Statistics**, and select **Copy Cloud
+   Storage URI**. It starts with `gs://pubsite_prod_`.
+3. In Oore, open the app's **Releases** tab. In the **Google Play** row's menu,
+   select **Change**, paste it in **Reports bucket**, and select **Save**.
+
+Or from a terminal:
+
+```bash
+oore store connect google-play --app Kite --reports-bucket gs://pubsite_prod_rev_0123
+```
+
+The release's page, its build and the app's **Health** tab then show the
+installed devices of each version, with the day Google counted them. An app
+that also reports to Crashlytics keeps [its newer numbers](/build/distribute/crashlytics)
+for adoption, and gets the installed devices beside them.
+
+Oore reads the reports of this month and the last one when it reads the crash
+rates. The daemon host needs outbound HTTPS to `storage.googleapis.com`. If a
+read fails, the last numbers stay and the app's Google Play row says why.
 
 ## Troubleshooting
 

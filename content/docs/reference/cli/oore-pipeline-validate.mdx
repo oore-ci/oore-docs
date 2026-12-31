@@ -68,6 +68,10 @@ target it builds, the command checks:
   `publish.environment`, has an account to use: the app's Google Play
   connection, or one the pipeline saved before files could publish. Without
   `--pipeline`, an app where only some pipelines saved one gets a `note:` line;
+- that an App Store Connect upload has a key to use: the app's App Store
+  Connect connection, or the key in the pipeline's iOS signing. It is a `note:`
+  line where a build can succeed without it: no Mac runner is known and the
+  file also builds Android, or a pipeline turns the workflow's uploads off;
 - each `publish.play.service_account`, and each `${{ secrets.NAME }}`
   reference in a step command, target build command or env value, against
   the secrets the build could see: the project's

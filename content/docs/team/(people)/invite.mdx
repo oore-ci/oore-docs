@@ -25,6 +25,13 @@ The invitation sets an instance role and, for a Developer or a Tester, the first
 5. For a Developer or a Tester, tick the **Apps** they need. A Developer joins them as Developer, a Tester as Viewer.
 6. Select **Invite**.
 
+From a terminal, [`oore user invite`](/reference/cli/oore-user) does the same
+for one person, from version 0.1.56:
+
+```bash
+oore user invite dana@example.com --role developer --app Coin
+```
+
 ## 2. Share the instance URL
 
 After you select **Invite**, Oore shows the sign-in link under **Send them this

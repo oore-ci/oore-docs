@@ -102,7 +102,7 @@ A token you make acts as you. If you leave or lose access, every job that uses i
 
 A service account has a name, a role and app access like a person, but it cannot sign in and has no email or password.
 
-1. In **Settings > Users**, select **Add service account**. Give it a name, such as `deploy-bot`, and a role. Owners and admins can do this; only the owner can make an admin.
+1. In **Settings > Users**, select **Add service account**. Give it a name, such as `deploy-bot`, and a role. From a terminal: `oore user create-service-account deploy-bot --role developer`. Owners and admins can do this; only the owner can make an admin.
 2. Add it to the apps it works on: on each app's **Settings** tab, select **Add person** under **Access**.
 3. In **Settings > API tokens**, select **Create** and pick the account under **Owner**.
 
@@ -135,6 +135,7 @@ approval** notification to your channels, and the request shows under
   make the call themselves approves or denies it. On approval the call runs
   once, as the token and with no more rights than the person who approved it,
   and the answer is kept on the request.
+- [`oore approval`](/reference/cli/oore-approval) does the same from a terminal.
 - Poll `GET /v1/approval-requests/{id}`: `pending`, `running` for a moment,
   then `approved` with the call's answer in `result`, or `denied`, `failed`
   (the call could not run, for example because the token was revoked) or
@@ -167,6 +168,12 @@ stay at the end of the list, marked **Expired** or **Revoked**, so the record of
 what they did keeps its name.
 
 Revoke a token as soon as you think it leaked, then create a new one.
+
+## Replace a token before it expires
+
+[`oore token rotate`](/reference/cli/oore-token) makes a new token that may do
+what the old one may, and revokes the old one. With `--keep-old` the old one
+keeps working until you revoke it. It comes with version 0.1.56.
 
 ## Keep tokens out of repositories
 

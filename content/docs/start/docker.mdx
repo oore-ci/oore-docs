@@ -35,28 +35,34 @@ The Compose file accepts the
 [Android SDK licences](https://developer.android.com/studio/terms) for you. Read
 them first, and remove the `android` service if you do not accept them.
 
-<Callout>
-  The images start with v0.1.54. Until that release is stable, and for any later
-  alpha, put `OORE_VERSION=alpha` in a file named `.env` next to `compose.yaml`
-  before you start.
-</Callout>
+This starts the newest stable release. For an alpha, put `OORE_VERSION=alpha` in
+a file named `.env` next to `compose.yaml` before you start.
 
 ## 2. Choose who signs in
 
 Next to **Only me, on this computer**, select **Choose**. You are signed in,
 and **Home** lists what is left before the first build.
 
-The Android builder joins by itself. The first start downloads about 2 GB, so
-it can take a few minutes until **Settings > Runners** shows **Docker**.
+The Android builder joins by itself. On the first start it downloads the Android
+command-line tools before that, so it can take a few minutes until
+**Settings > Runners** shows **Docker**.
 
 ## 3. Add your app and build it
 
-1. On **Home**, select **Add app**. Oore first asks where the code is: choose
-   GitHub or GitLab. GitHub opens in your browser, asks which repositories Oore
-   may read, and brings you back to a list where each has **Add app**.
-2. Pick the repository and select **Add**.
-3. If the repository has no `.oore.yaml`, choose what to build, such as
-   **Android test app**, and select **Add and run build**.
+1. On **Home**, select **Add app**. Oore first asks where the code is. For
+   **Provider**, choose one:
+   - **GitHub** opens in your browser, asks which repositories Oore may read, and
+     brings you back to a list where each has **Add app**.
+   - **GitLab** needs an access token. **Open GitLab** leads to a page that fills
+     in what the token may do. Enter it in **Access token** and select
+     **Connect**.
+2. Pick the **Repository** and select **Add**.
+3. If the repository has no `.oore.yaml`, choose what to build under **Builds**,
+   such as **Android test app**, and select **Add and run build**.
+
+The first build fetches Flutter, the Android platform and the NDK, several
+gigabytes in all. They stay in the `android` volume, so later builds start at
+once. When the build ends as **Succeeded**, its **Artifacts** tab has the `.apk`.
 
 GitHub and GitLab cannot reach `localhost`, so pushes start no builds yet. Start
 builds yourself or on a [schedule](/build/run/trigger), or
@@ -73,6 +79,25 @@ The builder fetches the Flutter version the app asks for: the one in `.fvmrc`,
 then `app.flutter` in the pipeline file (from v0.1.56), then `FLUTTER_VERSION`
 in `.env`, then the newest stable release. An app that does not build with the
 newest Flutter needs one of the first two.
+
+## Sign a release and send it to Google Play
+
+[Sign an Android release](/start/android/release) and
+[Deliver to testers on Google Play](/start/android/google-play) work the same
+here, with two differences. You need no Android Studio, because the builder has
+the Java tools: that page has the command. And commit the pipeline file to the
+repository on GitHub or GitLab, because Oore reads it from there.
+
+## Use the command line
+
+The `oore` command is in the container. Sign it in first: it prints a link, where
+you approve the code it shows. Up to v0.1.55 an update signs it out, so sign in
+again after one. From v0.1.56 it stays signed in.
+
+```bash
+docker compose exec oore oore login
+docker compose exec oore oore build list
+```
 
 ## Sign in again
 
@@ -126,7 +151,16 @@ docker run --rm -v oore_data:/data -v "$PWD":/backup debian \
 docker compose start
 ```
 
-Keep the copy as safe as the secrets in it.
+Keep the copy as safe as the secrets in it. To go back to it, in the folder that
+has `compose.yaml` and the copy, run the lines below. They replace what Oore
+knows now. On a new computer, run `docker compose create` first.
+
+```bash
+docker compose stop
+docker run --rm -v oore_data:/data -v "$PWD":/backup debian \
+  sh -c 'rm -rf /data/* && tar xzf /backup/oore-data.tgz -C /data'
+docker compose start
+```
 
 ## Troubleshooting
 
@@ -157,5 +191,5 @@ version: `flutter: '3.22.2'` under `app:` in the pipeline file, or a `.fvmrc`.
 
 ## Next step
 
-[Build your first Android app](/start/android/first-build), then
-[send a build to a store](/build/distribute/send).
+[Sign an Android release](/start/android/release), then
+[deliver it to testers on Google Play](/start/android/google-play).

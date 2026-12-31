@@ -6,6 +6,8 @@ description: 'Low-level runner commands for registration, service management, se
 Profile installations manage their runner through `oore install` and `oore setup`. Use these commands only where this page says so.
 
 ```text
+oore runner join <SERVER> <CODE> [--name <NAME>] [--json]
+oore runner invite [--ttl <TTL>] [--json]
 oore runner register --token <TOKEN> [--daemon-url <URL>] [--name <NAME>] [--label <LABEL>]... [--json]
 oore runner start [--daemon-url <URL>] [--config <PATH>]
 oore runner install-service [--config <PATH> | --managed-local [--daemon-url <URL>] [--state-file <PATH>] [--name <NAME>]]
@@ -30,16 +32,28 @@ run_123   office-mac-1  online  macos,arm64,xcode-26 2026-11-16 20:44 UTC
 1 of 1 online.
 ```
 
+## `oore runner join`
+
+Registers this machine with a join code, then installs and starts its service. On
+a Mac it installs the Runner profile first. **Settings > Runners > Add runner**
+shows the whole command. On Linux without systemd it registers the runner and
+stops with an error; run `oore runner start` yourself.
+
+## `oore runner invite`
+
+Prints a join code, on the computer or in the container where Oore runs. The code
+works for one machine.
+
 ## `oore runner register`
 
 Registers this machine as a build runner and writes its config.
 
-| Option         | Purpose                                                                               |
-| -------------- | ------------------------------------------------------------------------------------- |
-| `--token`      | Owner or Admin session token. Also reads `OORE_SESSION_TOKEN`.                        |
-| `--daemon-url` | Control-plane URL. Also reads `OORE_DAEMON_URL`. Defaults to `http://127.0.0.1:8787`. |
-| `--name`       | Runner name. Defaults to the host name.                                               |
-| `--label`      | Extra label that pipelines can select with `runs_on`. Repeat it for more labels.      |
+| Option         | Purpose                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `--token`      | A join code, or an Owner's or Admin's API or session token. Also reads `OORE_SESSION_TOKEN`. |
+| `--daemon-url` | Control-plane URL. Also reads `OORE_DAEMON_URL`. Defaults to `http://127.0.0.1:8787`.        |
+| `--name`       | Runner name. Defaults to the host name.                                                      |
+| `--label`      | Extra label that pipelines can select with `runs_on`. Repeat it for more labels.             |
 
 Oore adds detected labels such as `macos-15` and `xcode-16`. See [Runner labels](/operate/runners/labels).
 

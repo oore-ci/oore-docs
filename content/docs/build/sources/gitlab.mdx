@@ -7,12 +7,14 @@ Connect GitLab.com or one self-managed GitLab origin. A personal access token
 is the shortest path; an OAuth application is available when your organization
 manages shared source authorization.
 
-Connecting a source needs [External Access](/concepts/external-access), so
-GitLab can reach Oore.
+On a Mac, connecting a source needs
+[External Access](/concepts/external-access), so GitLab can reach Oore. Oore in
+[Docker](/start/docker) can connect without it, but pushes start no builds until
+GitLab can reach it.
 
 ## What you need
 
-- External Access configured for the Oore instance.
+- External Access configured for the Oore instance, or Oore in Docker.
 - An Oore instance owner or admin account.
 - A GitLab account that can read the apps you want Oore to discover.
 
@@ -75,9 +77,6 @@ source's page.
 
 Then [add the repository webhook](#4-add-a-repository-webhook) as for an access
 token.
-
-The answer holds `webhook_secret`, shown once. The webhook URL is your Oore
-address followed by `/v1/webhooks/gitlab`.
 
 ## Verify the result
 
