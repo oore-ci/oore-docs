@@ -223,7 +223,8 @@ The runner checks the pictures before anything is uploaded. They must be PNG or
 JPEG without transparency, in one of
 [Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
 with at most 10 for each device size. A size that App Store Connect's API does
-not take yet stops the build; keep those pictures out of the folder. Oore sets them on the version before it
+not take yet stops the build; keep those pictures out of the folder. The build
+also stops if there are no pictures at all. Oore sets them on the version before it
 attaches the build. If Apple refuses one, the release is **Blocked** with
 Apple's reason, and nothing is sent to review until it is fixed. Meanwhile,
 do not submit the version by hand in App Store Connect: it may show half of the

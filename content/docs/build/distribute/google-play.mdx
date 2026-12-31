@@ -261,7 +261,9 @@ publish:
 
 <Callout type="warning" title="The first release replaces what the store has">
   The first release after you add it replaces the pictures Google Play has, for
-  every language and device size with a picture in the repository.
+  every language and device size with a picture in the repository. An app has
+  one store listing for all tracks, so an upload to internal testing or as a
+  draft changes the public pictures too.
 </Callout>
 
 ```text
@@ -278,7 +280,8 @@ fastlane/metadata/android/
       wearScreenshots/
 ```
 
-Pictures are PNG or JPEG. Google Play shows screenshots in the order of their
+Pictures are PNG or JPEG. If `screenshots` is on and Oore finds no picture, the
+upload stops and says which folder it looked in. Google Play shows screenshots in the order of their
 file names. After an upload, a folder that has pictures is exactly what the
 store shows for that language and device; an empty or missing folder keeps what
 Play Console has. A folder that has not changed is not sent again.
