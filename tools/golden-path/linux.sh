@@ -45,7 +45,10 @@ web runners-online 2
 step 'Update, and remove the runner again'
 run operate/runners/linux.mdx 'oore update'
 systemctl is-active oore-runner.service
-run operate/runners/linux.mdx 'uninstall-service'
+# A person confirms `oore uninstall`; without a terminal it wants --yes.
+remove="$(block operate/runners/linux.mdx 'uninstall-service')"
+run operate/runners/linux.mdx 'uninstall-service' \
+  "${remove/%oore uninstall/oore uninstall --yes}"
 
 step 'start/docker: sign in again, update and back up'
 run start/docker.mdx 'docker compose exec oore link' | grep http
