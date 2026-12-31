@@ -86,6 +86,12 @@ Then choose one way:
   `app_store: { destination: app_store, submit_for_review: true }`. The
   next build is attached to the App Store version and submitted.
 
+When the app is already on the App Store, Apple refuses an update without
+**What's New** text. Oore drafts it from the commits since the previous version it
+built. The first version Oore builds has none to compare with, so write the text
+under **What is new** on the build before you promote it, or
+[keep it in the repository](/concepts/release-notes#keep-a-changelog-in-the-repository).
+
 The release shows **In review** while Apple reviews it. Once the version is
 live, a phased release shows **Rolling out** until it is **Live**.
 
