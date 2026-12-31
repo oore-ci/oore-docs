@@ -5,7 +5,7 @@ description: 'List, approve and deny the calls that API tokens may make only onc
 
 ```text
 oore approval list    [--all] [--json]
-oore approval approve <APPROVAL_REQUEST_ID> [--yes] [--json]
+oore approval approve <APPROVAL_REQUEST_ID> [--json]
 oore approval deny    <APPROVAL_REQUEST_ID> [--yes] [--json]
 ```
 
@@ -24,7 +24,8 @@ Only a person can answer, so sign in with
 | `approve`  | Show the call, ask, and run it once as the token that asked. Fails when the call itself fails. |
 | `deny`     | Show the call, ask, and refuse it.                                                             |
 
-`approve` and `deny` need `--yes` when no terminal is attached.
+`approve` always asks, and works only in a terminal. `deny` needs `--yes` when
+no terminal is attached.
 
 <Callout type="warning" title="Keep your sign-in away from the agent">
   A token cannot approve its own request, but an agent that can use your sign-in
