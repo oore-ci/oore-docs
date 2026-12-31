@@ -16,7 +16,7 @@ source "$here/common.sh"
 
 step 'start/docker'
 mkdir -p ~/oore && cd ~/oore
-run start/docker.mdx 'docker compose up -d' | tee /tmp/up.txt
+run start/docker.mdx '-fsSLO https://oore.build/compose.yaml' | tee /tmp/up.txt
 install_browser
 web setup "$(grep -o 'http://localhost:4173/setup#[^ ]*' /tmp/up.txt | tail -1 | tr -d '\r')"
 
