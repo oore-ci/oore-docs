@@ -51,6 +51,7 @@ run operate/runners/linux.mdx 'uninstall-service' \
   "${remove/%oore uninstall/oore uninstall --yes}"
 
 step 'start/docker: sign in again, update and back up'
+cd ~/oore
 run start/docker.mdx 'docker compose exec oore link' | grep http
 run start/docker.mdx 'docker compose pull'
 run start/docker.mdx 'tar czf'
