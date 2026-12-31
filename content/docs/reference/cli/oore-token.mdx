@@ -83,6 +83,18 @@ token ends only after the new one is printed. A token cannot replace itself, bec
 makes ends when it does. Tokens that a chat app got by signing in, and tokens
 from before abilities existed, are made anew instead.
 
+Without `--expires` the new token lives as long as the old one was made for,
+counted from now. An expired token can be rotated too. A machine that saved the
+old token with `oore login` must sign in again.
+
+If the connection breaks half way, the error code says what is left to do. Do
+not rotate again before that:
+
+| Code                    | What happened                                 | Do this                                        |
+| ----------------------- | --------------------------------------------- | ---------------------------------------------- |
+| `old_token_not_revoked` | You have the new token; the old one may work. | `oore token revoke` with the old ID.           |
+| `new_token_unknown`     | A new token that nobody has may exist.        | Find it with `oore token list`, and revoke it. |
+
 [`oore whoami`](/reference/cli/oore-whoami) says what the token in use may do and
 when it ends.
 
