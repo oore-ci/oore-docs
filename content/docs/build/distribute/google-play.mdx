@@ -266,6 +266,35 @@ Console, and the daemon host needs outbound HTTPS to
 numbers could not be read. A failed read is retried after 15 minutes; after
 fixing access, the next read picks it up.
 
+## Devices on each version
+
+Google says how many devices have each version installed only in its monthly
+reports, which come 3 to 7 days late. Oore reads them from a Google Cloud
+Storage bucket of your developer account. No Firebase is needed.
+
+1. In Play Console, open **Users and permissions**, select the service account,
+   and under **Account permissions** give it **View app information and download
+   bulk reports**. The permission for one app is not enough.
+2. Open **Download reports**, then **Statistics**, and select **Copy Cloud
+   Storage URI**. It starts with `gs://pubsite_prod_`.
+3. In Oore, open the app's **Releases** tab. In the **Google Play** row's menu,
+   select **Change**, paste it in **Reports bucket**, and select **Save**.
+
+Or from a terminal:
+
+```bash
+oore store connect google-play --app Kite --reports-bucket gs://pubsite_prod_rev_0123
+```
+
+The release's page, its build and the app's **Health** tab then show the
+installed devices of each version, with the day Google counted them. An app
+that also reports to Crashlytics keeps [its newer numbers](/build/distribute/crashlytics)
+for adoption, and gets the installed devices beside them.
+
+Oore reads the reports of this month and the last one when it reads the crash
+rates. The daemon host needs outbound HTTPS to `storage.googleapis.com`. If a
+read fails, the last numbers stay and the app's Google Play row says why.
+
 ## Troubleshooting
 
 **The Google Play upload fails because the version code is not higher**
