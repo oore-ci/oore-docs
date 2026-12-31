@@ -169,12 +169,6 @@ what they did keeps its name.
 
 Revoke a token as soon as you think it leaked, then create a new one.
 
-## Replace a token before it expires
-
-[`oore token rotate`](/reference/cli/oore-token) makes a new token that may do
-what the old one may, and revokes the old one. With `--keep-old` the old one
-keeps working until you revoke it. It comes with version 0.1.56.
-
 ## Keep tokens out of repositories
 
 - Store the token in your CI system's secret store, a password manager or the

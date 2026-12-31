@@ -170,8 +170,8 @@ revision `2026-07-28`:
   authorization response carries `iss`.
 - Scopes are the token abilities: `read`, `read_admin`, `build`, `release_operate`,
   `release_manage` and `manage`. They only suggest what to tick; the person
-  approving decides. A call that needs an ability the token does not have
-  answers `403` with `insufficient_scope` and the scopes to sign in again with,
+  approving decides. A call to a tool that needs an ability the token does
+  not have answers `403` with `insufficient_scope` and the scopes to sign in again with,
   when the person's role can give it. Up to version 0.1.55, only `read_admin`
   does.
 
@@ -212,7 +212,6 @@ Agents need no list of what Oore can do. They search for it:
 | `read_data`   | Reads what has no tool of its own, such as insights, app sizes, members, runners, tester feedback and store vitals.                         | `operation`, `parameters?`, `path?`                                 |
 | `change_data` | Changes what has no tool of its own: adds an app or a pipeline, connects a store with a saved key, freezes releases. `dry_run` only checks. | `operation`, `parameters?`, `body?`, `dry_run?`, `idempotency_key?` |
 | `next_steps`  | Says what an app still needs, from its first build to testers and stores.                                                                   | `app?`                                                              |
-| `whoami`      | Says who the agent acts as, what its token may do, which apps it reaches and when it ends. From version 0.1.56.                             | None                                                                |
 
 `change_data` is listed only for an API token whose abilities were chosen when
 it was made and include `manage` or `release_manage`. Clients that ask you
@@ -308,10 +307,9 @@ Results are kept small: builds
 leave out their full configuration, and log tools say when lines were left
 out and how to read more. A failed call answers with the API's error `code`,
 its HTTP `status` and a `hint`. From version 0.1.56 it also says whether the
-same call may work later (`retryable`), which fields were wrong, and, when the
-person's role is enough and only the token is not, the ability the token lacks
-(`needs_ability`). A tool that is not in the list for want of an ability answers
-`tool_not_allowed` the same way. Arguments a tool does not know are refused, not
+same call may work later (`retryable`) and which fields were wrong. A tool that
+is not in the list for want of an ability answers `tool_not_allowed` and names
+the ability (`needs_ability`). Arguments a tool does not know are refused, not
 ignored. Each token may make 240 tool calls a minute.
 
 The server also offers the [`.oore.yaml` version 2
@@ -366,7 +364,7 @@ The request came from a web page on another address. Browsers may only call
 computer. Desktop agents send no `Origin`
 and are not affected.
 
-**`tool_not_allowed`, or `403` with `needs_ability`**
+**`tool_not_allowed`**
 
 The token was not given that ability. A token's abilities cannot be changed, so
 make one that has it, such as `oore token create --name agent --ability build
@@ -376,8 +374,7 @@ make one that has it, such as `oore token create --name agent --ability build
 
 The token's owner is not a member of that app. Add them under **Access** on
 the app's **Settings** tab, or use a token of someone who is. A token limited
-to chosen apps answers `404` for the others too. `whoami` lists the apps it
-reaches.
+to chosen apps answers `404` for the others too.
 
 ## Next step
 

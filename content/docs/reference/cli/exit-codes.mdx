@@ -51,9 +51,8 @@ error:
 
 `retryable` is there when the API said so, or when nothing was sent because the
 daemon did not answer. An answer that got lost on the way leaves it out: the
-daemon may have done the work. `needs_ability` is there when your role is enough
-and the token lacks this [ability](/team/api-tokens#what-a-token-may-do).
-Both, and the code `daemon_unreachable`, come with version 0.1.56.
+daemon may have done the work. `retryable` and the code `daemon_unreachable`
+come with version 0.1.56.
 
 ```bash
 if ! out=$(oore build show "$id" --json 2>err.json); then
@@ -79,5 +78,5 @@ When it needs one, it fails at once with exit code `64` and names the flag
 that answers it, such as `--profile` for `oore install`. Commands that delete
 or replace state need `--yes` there: `oore uninstall`, `oore backup restore`,
 `oore secret delete`, `oore signing remove`, `oore tester group delete` and
-`oore token revoke`. `oore token rotate` does too, unless you pass `--keep-old`. So do `oore promote` and the `oore release` commands that
+`oore token revoke`. So do `oore promote` and the `oore release` commands that
 change something, unless you pass `--dry-run`.
