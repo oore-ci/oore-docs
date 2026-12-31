@@ -90,6 +90,11 @@ abilities only for a tool you trust to ship to users. With an app list, the
 token sees only those apps: others answer `404`, and it cannot read the
 instance audit log. An empty list means every app its creator can reach.
 
+From v0.1.56, a token with an app list also cannot change anything that
+belongs to the whole instance, such as runners, people, instance secrets,
+settings and freezes of every app. A token with only `read` changes nothing,
+its creator's notification settings included.
+
 What a token may do is the least of its creator's own rights, its role, its
 abilities and its app list. A token created with another token can only
 narrow it, and expires no later than it. Tokens made before abilities existed keep what their role implied:

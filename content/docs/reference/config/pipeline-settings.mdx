@@ -89,6 +89,14 @@ with what it builds and where it publishes.
 - An identity a workflow's settings pick cannot be deleted from the library.
 - Settings stay when a workflow is removed from the file. They apply again if
   the workflow comes back.
+- Settings belong to a workflow's name, which the file decides. A workflow
+  that is renamed or added in the file has none. To hold every build, whatever
+  the file says, use the pipeline's [approval](#approval) and leave
+  `approval_required` unset or `true` on its workflows.
+- If Oore cannot read the file and the pipeline picks no workflow, it does not
+  know which settings are meant. The build then waits for approval if any
+  workflow of the pipeline requires it, and uploads nothing if any has
+  publishing off.
 
 Each build records the workflow settings it was created with, so
 a later change applies to new builds only.
