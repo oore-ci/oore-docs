@@ -1,0 +1,43 @@
+# Runs the commands of "Get started" on a Mac that has never had Oore, against
+# the released Oore, so a page that stops being true fails here.
+name: Golden path
+on:
+  pull_request:
+    paths:
+      - content/docs/start/**
+      - tools/golden-path/**
+      - .github/workflows/golden-path.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-path-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Fresh Mac to a signed build
+    # GitHub's own Mac, thrown away afterwards. Never one of ours: this
+    # installs Oore as a system service.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Follow the pages
+        run: tools/golden-path/mac.sh
+      - name: What went wrong
+        if: failure()
+        run: |
+          ~/.oore/bin/oore doctor --all || true
+          tail -n 100 ~/.oore/logs/*.log || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: golden-path-screens
+          path: /tmp/golden-path-*.png
+          if-no-files-found: ignore
+          retention-days: 3

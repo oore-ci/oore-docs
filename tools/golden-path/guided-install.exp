@@ -1,0 +1,26 @@
+# Answers `oore install` as start/install and start/first-run describe: the
+# default role, then "Only me, on this computer" in the browser, then no folder.
+set timeout 600
+set web [lindex $argv 0]
+spawn oore install
+proc stop {why} { puts "\nStopped: $why"; exit 1 }
+expect {
+  "What will this device do" { sleep 1; send "\r" }
+  timeout { stop "no role question" }
+  eof { stop "ended before the role question" }
+}
+expect {
+  -re {(http://[^ \r\n\x1b]*/setup#bootstrap_token=[0-9a-f]+)} {
+    puts [exec node $web setup $expect_out(1,string)]
+  }
+  timeout { stop "no setup link" }
+  eof { stop "ended before the setup link" }
+}
+expect {
+  "Which folder is your Flutter app in" { sleep 1; send "\r" }
+  timeout { stop "no folder question" }
+  eof { stop "ended before the folder question" }
+}
+expect eof
+lassign [wait] pid spawn_id os_error status
+exit $status
