@@ -249,7 +249,7 @@ the upload before anything is sent.
 ### Screenshots and graphics
 
 Pictures are off until you ask for them. Add `screenshots: true`, and each
-upload also sends the screenshots, icon and graphics in the repository:
+release to production also sends the screenshots, icon and graphics in the repository:
 
 ```yaml
 publish:
@@ -261,9 +261,7 @@ publish:
 
 <Callout type="warning" title="The first release replaces what the store has">
   The first release after you add it replaces the pictures Google Play has, for
-  every language and device size with a picture in the repository. An app has
-  one store listing for all tracks, so an upload to internal testing or as a
-  draft changes the public pictures too.
+  every language and device size with a picture in the repository.
 </Callout>
 
 ```text
@@ -279,6 +277,10 @@ fastlane/metadata/android/
       tvScreenshots/
       wearScreenshots/
 ```
+
+An app has one store listing for all its tracks, so Oore sends pictures only with
+`track: production` and never with a draft: a test upload would change what
+everyone sees. Setting `screenshots` on another track is an error.
 
 Pictures are PNG or JPEG. If `screenshots` is on and Oore finds no picture, the
 upload stops and says which folder it looked in. Google Play shows screenshots in the order of their
