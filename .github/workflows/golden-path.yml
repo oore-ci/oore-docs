@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       # No release after v0.1.55 is out yet, and up to there the first run on a
-      # new Mac stops at the runner (oore-ci/oore#1327). Once one is, remove the
+      # new Mac stops at the runner (karyalabs/oore#1327). Once one is, remove the
       # commit below, so that this checks what readers install.
       - name: Build the CLI
         if: ${{ !inputs.channel }}
@@ -47,13 +47,13 @@ jobs:
           CORE_REF: ${{ inputs.core_ref || '49e0fb44e9a46010e3cd2403d0df2ac8a07ef9b4' }}
         run: |
           git init -q "$RUNNER_TEMP/oore" && cd "$RUNNER_TEMP/oore"
-          git fetch -q --depth 1 https://github.com/oore-ci/oore.git "$CORE_REF"
+          git fetch -q --depth 1 https://github.com/karyalabs/oore.git "$CORE_REF"
           git checkout -q FETCH_HEAD
           # The CLI only works with a daemon of its own version, which here is
           # the newest release's.
           version="$FROM_VERSION"
           [[ -n "$version" ]] ||
-            version="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
+            version="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/karyalabs/oore/releases/latest)"
           # A prerelease is built with the version it leads up to.
           version="${version##*v}"
           perl -pi -e "s/^version = .*/version = \"${version%%-*}\"/" Cargo.toml

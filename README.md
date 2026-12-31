@@ -13,7 +13,7 @@ make dev           # http://localhost:3001
 ```
 
 `make setup` installs the locked dependencies and stages the six reference
-files from the [core](https://github.com/oore-ci/oore) revision in
+files from the [core](https://github.com/karyalabs/oore) revision in
 `tools/core.commit`. This works without Rust or a sibling checkout.
 Run it again after switching branches or changing the pin.
 
@@ -57,7 +57,7 @@ arrives in.
 
 ## Cross-repository previews
 
-PRs and pushes build against the current `oore-ci/oore` master contracts.
+PRs and pushes build against the current `karyalabs/oore` master contracts.
 CI checks the CLI usage blocks in the reference guides and compares the
 rendered API pages with the OpenAPI operations. Download the seven-day
 `docs-preview-<docs-sha>-<core-sha>` artifact to inspect the static site.
@@ -77,8 +77,8 @@ without overrides to return to the development pin. Previews never deploy.
 
 ## History
 
-The [import](https://github.com/oore-ci/oore-docs/commit/92186a2263eef35ec04af08e140bd1b46a4f5a17)
-preserves 336 commits from [core through #1141](https://github.com/oore-ci/oore/commit/9130d4cc85788eaab1b7aff1507250ef81ed5e3f).
+The [import](https://github.com/karyalabs/oore-docs/commit/92186a2263eef35ec04af08e140bd1b46a4f5a17)
+preserves 336 commits from [core through #1141](https://github.com/karyalabs/oore/commit/9130d4cc85788eaab1b7aff1507250ef81ed5e3f).
 The filtered commits have new IDs. They retain the original paths before
 the site moves to the repository root. Use `git log -- apps/docs-site`
 for the early site, `git log -- apps/docs` for its successor and

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       core_sha:
-        description: Optional full oore-ci/oore commit for a paired preview
+        description: Optional full karyalabs/oore commit for a paired preview
         type: string
         required: false
 
@@ -35,7 +35,7 @@ jobs:
         id: core
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: oore-ci/oore
+          repository: karyalabs/oore
           ref: ${{ inputs.core_sha || 'master' }}
           path: core
           sparse-checkout: contracts

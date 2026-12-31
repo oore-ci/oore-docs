@@ -16,7 +16,7 @@ else
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
   git init -q "$tmp"
-  git -C "$tmp" fetch --quiet --depth=1 --no-tags https://github.com/oore-ci/oore.git "$sha"
+  git -C "$tmp" fetch --quiet --depth=1 --no-tags https://github.com/karyalabs/oore.git "$sha"
   test "$(git -C "$tmp" rev-parse FETCH_HEAD)" = "$sha"
   git -C "$tmp" checkout --quiet FETCH_HEAD -- contracts
   contracts="$tmp/contracts"

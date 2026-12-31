@@ -17,7 +17,7 @@ Use Bun 1.4.4, Node 24 and the root Makefile.
 
 - Preserve public routes, Markdown twins, search and the API reference.
 - Generated reference files are ignored by Git. Change them in `contracts/` in
-  oore-ci/oore. Keep deployment there too.
+  karyalabs/oore. Keep deployment there too.
 - Merging to `main` puts a page live without a release. If a page describes
   something that is not in a stable release yet, say which version it arrives in.
 - Run a command you document, or say in the pull request that you did not.

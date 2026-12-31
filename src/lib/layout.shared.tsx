@@ -43,7 +43,7 @@ export function baseOptions(): BaseLayoutProps {
       ),
       url: '/',
     },
-    githubUrl: 'https://github.com/oore-ci/oore.build',
+    githubUrl: 'https://github.com/karyalabs/oore',
     themeSwitch: {
       mode: 'light-dark-system',
     },
