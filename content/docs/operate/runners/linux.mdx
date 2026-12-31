@@ -53,11 +53,10 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 export PATH="$HOME/flutter/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 ```
 
-Accept the licences and install the platform tools. Gradle fetches the platform
-and build tools that each app asks for:
+Install the platform tools, which also accepts the Android SDK licence. Gradle
+fetches the platform and build tools that each app asks for:
 
 ```bash
-sdkmanager --licenses
 sdkmanager "platform-tools"
 ```
 

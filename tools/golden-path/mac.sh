@@ -64,7 +64,7 @@ grep -q 'Runner.app.zip' /tmp/files.txt
 step 'start/android/release'
 mkdir -p /tmp/release && cd /tmp/release
 # keytool reads the answers a person types from standard input.
-run start/android/release.mdx 'JAVA_BIN=' <<'ANSWERS'
+run start/android/release.mdx '"$JAVA_BIN/keytool" -genkeypair' <<'ANSWERS'
 upload-secret
 upload-secret
 Ada Lovelace

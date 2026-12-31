@@ -2,6 +2,8 @@
 # default role, then "Only me, on this computer" in the browser, then no folder.
 set timeout 600
 set web [lindex $argv 0]
+# GitHub's machines name no terminal, and Oore asks nothing in one without a name.
+set env(TERM) xterm-256color
 spawn oore install
 proc stop {why} { puts "\nStopped: $why"; exit 1 }
 expect {

@@ -121,10 +121,11 @@ JAVA_BIN="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin"
 "$JAVA_BIN/keytool" -printcert -jarfile app-release.aab
 ```
 
-`jarsigner` prints `jar verified.` It also warns that the certificate is
-self-signed and has no timestamp, and newer versions list many entries that are
-"signed in JarFile but not signed in JarInputStream". That is how every App
-Bundle signed with an upload key looks, so you can ignore those warnings.
+`jarsigner` prints `jar verified.` It also warns that the certificate chain is
+invalid, that the certificate is self-signed and that there is no timestamp. An
+upload key is always self-signed, so ignore those. Newer versions can also list
+many entries as "signed in JarFile but is not signed in JarInputStream", which
+comes from the way Gradle signs a bundle.
 `keytool` prints an `Owner` line with the name you entered in step 1.
 
 ## Troubleshooting

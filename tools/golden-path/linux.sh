@@ -31,7 +31,7 @@ step 'operate/runners/linux'
 run operate/runners/linux.mdx 'apt-get install' >/dev/null
 run operate/runners/linux.mdx 'commandlinetools-linux' >/dev/null
 run operate/runners/linux.mdx 'export ANDROID_HOME'
-run operate/runners/linux.mdx 'sdkmanager --licenses' < <(yes) >/dev/null
+run operate/runners/linux.mdx 'sdkmanager "platform-tools"' </dev/null >/dev/null
 run operate/runners/linux.mdx 'flutter precache'
 # The page shows an example code. Settings > Runners has a real one.
 join="$(web runner-join Linux | grep 'oore runner join')"
