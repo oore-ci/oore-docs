@@ -26,6 +26,14 @@ Only a person can answer, so sign in with
 
 `approve` and `deny` need `--yes` when no terminal is attached.
 
+<Callout type="warning" title="Keep your sign-in away from the agent">
+  A token cannot approve its own request, but an agent that can use your sign-in
+  can. `oore login` saves it for every program that runs as you, and on a Local
+  Only host any program on that computer can sign in as the owner. Run an agent
+  that must ask first under another account or on another computer, with only
+  its token.
+</Callout>
+
 ```bash
 oore approval list
 oore approval approve 38f135eb-3bfc-4d0e-b4d6-94c08d5e713a
