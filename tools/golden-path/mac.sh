@@ -38,7 +38,9 @@ run start/install.mdx $'oore.build/install | bash\n'
 export PATH="$HOME/.oore/bin:$PATH"
 install_browser
 # The guided install needs a terminal and a person at the browser.
-expect "$here/guided-install.exp" "$here/web.mjs" | tee /tmp/install.txt
+# Oore opens the setup link, which works once, in Safari. Leave it to web.mjs.
+mkdir -p /tmp/no-safari && ln -sf /usr/bin/true /tmp/no-safari/open
+PATH="/tmp/no-safari:$PATH" expect "$here/guided-install.exp" "$here/web.mjs" | tee /tmp/install.txt
 grep -q 'Complete setup is ready' /tmp/install.txt
 oore version
 oore status | tee /tmp/status.txt
