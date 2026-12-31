@@ -96,6 +96,7 @@ targets:
 | `in_app_update_priority` |         | How urgent the update is for Google's in-app updates, from 0 to 5.                                                                                                          |
 | `upload_mapping`         | `true`  | Upload R8's `mapping.txt` when the build produced one.                                                                                                                      |
 | `listing_dir`            |         | Send the [store listing](#store-listing-from-the-repository) in this folder with the upload.                                                                                |
+| `screenshots`            | `false` | `true` also sends the [pictures](#screenshots-and-graphics) in the repository.                                                                                              |
 | `preflight`              | `auto`  | What a failed `edits.validate` check does before the commit: `auto`, `block`, `warn` or `off`. `auto` blocks once the app has had a release on Play, and warns before that. |
 
 The upload sends the app version's release notes and uploads `mapping.txt` when
@@ -240,6 +241,32 @@ fastlane/metadata/android/
     short_description.txt  # at most 80 characters
     full_description.txt   # at most 4000 characters
     video.txt              # a YouTube URL
+```
+
+A file you leave out keeps what Play Console has. A file over Play's limit fails
+the upload before anything is sent.
+
+### Screenshots and graphics
+
+Pictures are off until you ask for them. Add `screenshots: true`, and each
+upload also sends the screenshots, icon and graphics in the repository:
+
+```yaml
+publish:
+  play:
+    track: production
+    listing_dir: fastlane/metadata/android
+    screenshots: true
+```
+
+<Callout type="warning" title="The first release replaces what the store has">
+  The first release after you add it replaces the pictures Google Play has, for
+  every language and device size with a picture in the repository.
+</Callout>
+
+```text
+fastlane/metadata/android/
+  en-US/
     images/
       icon.png             # 512 x 512
       featureGraphic.png   # 1024 x 500
@@ -250,9 +277,6 @@ fastlane/metadata/android/
       tvScreenshots/
       wearScreenshots/
 ```
-
-A file you leave out keeps what Play Console has. A file over Play's limit fails
-the upload before anything is sent.
 
 Pictures are PNG or JPEG. Google Play shows screenshots in the order of their
 file names. After an upload, a folder that has pictures is exactly what the

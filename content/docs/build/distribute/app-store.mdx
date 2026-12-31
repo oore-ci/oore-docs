@@ -66,6 +66,7 @@ For an App Store release, set `destination: app_store` and the fields below:
 | `cancel_previous_submission` | Let Oore cancel another open App Review submission for the app first. Apple allows one per app; with this off, the release is blocked until you cancel the other one. |
 | `release_notes_dir`          | A folder with one `<locale>.txt` file, or fastlane's `<locale>/release_notes.txt`, per language. Those files become the notes of the version the build makes.         |
 | `listing_dir`                | Send the [store listing](#store-listing-from-the-repository) in this folder with the version.                                                                         |
+| `screenshots`                | `true` also sends the [pictures](#screenshots) in the repository. Off by default.                                                                                     |
 | `preflight`                  | What a failed check before the upload does. See [Pre-flight](#pre-flight).                                                                                            |
 
 The key and bundle ID come from the app's App Store connection: on the app's
@@ -179,7 +180,24 @@ ahead and the release shows the refusal as a warning.
 
 ### Screenshots
 
-Screenshots go in fastlane's `screenshots` folder, beside the folder that
+Screenshots are off until you ask for them. Add `screenshots: true`, and each
+version Oore submits for review also gets the screenshots in the repository:
+
+```yaml
+publish:
+  app_store:
+    destination: app_store
+    submit_for_review: true
+    listing_dir: fastlane/metadata
+    screenshots: true
+```
+
+<Callout type="warning" title="The first release replaces what the store has">
+  The first release after you add it replaces the screenshots in App Store
+  Connect for every language and device size with a picture in the repository.
+</Callout>
+
+They go in fastlane's `screenshots` folder, beside the folder that
 `listing_dir` names:
 
 ```text
