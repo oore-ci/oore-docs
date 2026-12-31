@@ -56,7 +56,7 @@ oore version
 oore status | tee /tmp/status.txt
 grep -q '^State:    ready' /tmp/status.txt
 grep -q '^Access:   this device (passwordless loopback)' /tmp/status.txt
-grep -q '1 online' /tmp/status.txt
+web runners-online 1
 oore login
 oore doctor --platform android
 run start/ios/first-build.mdx 'oore doctor --platform ios'
