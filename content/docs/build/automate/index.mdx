@@ -54,9 +54,12 @@ option of `createOoreClient`.
 Check the connection:
 
 ```bash
-oore status --json
+oore whoami
 curl -fsS "$OORE_URL/v1/users/me" -H "Authorization: Bearer $OORE_TOKEN"
 ```
+
+Both say who the token acts as and, from version 0.1.56, what it may do, which
+apps it reaches and when it ends. On an older version, use `oore status`.
 
 ## 3. Find the pipeline
 
@@ -207,10 +210,12 @@ object on standard error:
 
 ```json
 {
-  "error": "Build not found",
+  "error": "build lookup failed (HTTP 404): Build not found",
   "code": "not_found",
   "status": 404,
-  "hint": "Check the build ID with `oore build list`."
+  "exit_code": 5,
+  "hint": "Check the ID. Apps you are not a member of also answer not found.",
+  "retryable": false
 }
 ```
 
@@ -226,8 +231,9 @@ An agent that times out and tries again must not start a second build. Send an
 `Idempotency-Key` header with a value you make up for that one action, such
 as a UUID, on calls that start work: create build, re-run, send to testers,
 release actions and promote. Oore keeps the key for 24 hours. The same key
-with the same body answers with the first response and starts nothing. The
-CLI sends a key for you.
+with the same body answers with the first response and starts nothing. With
+the CLI, pass the key as `--idempotency-key`. `oore` does not make one up, so a
+command you run twice without it acts twice.
 
 ```bash
 curl -fsS -X POST "$OORE_URL/v1/projects/$PROJECT_ID/builds" \
