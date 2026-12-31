@@ -96,10 +96,14 @@ cannot tell whether a secret missing from the project is an instance secret.
 That case is a `note:` line, not an error. Version 1 files name no signing
 identities, so only their `${{ secrets.NAME }}` references are checked.
 
-The check covers what the file names. A pipeline's
+A pipeline's
 [workflow settings](/reference/config/pipeline-settings#workflow-settings)
-can pick other identities when a build is created; the build checks those
-itself.
+can pick other signing identities than the file, or turn store uploads off.
+With `--pipeline`, the check applies them first, as a build does. Without it,
+the check covers what the file names.
+
+A build can name another workflow than the one its pipeline picks. That
+workflow is not checked.
 
 See [`.oore.yaml`](/reference/config/oore-yaml) and
 [`.oore.yaml` version 2](/reference/config/oore-yaml-v2) for the schemas, and
