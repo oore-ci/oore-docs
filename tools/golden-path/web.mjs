@@ -41,6 +41,17 @@ const steps = {
     await page.getByRole('button', { name: 'Choose' }).first().click()
     await page.getByRole('heading', { name: 'Home' }).waitFor()
   },
+  // start/docker: "a link, where you approve the code it shows"
+  async approve(link) {
+    await page.goto(link)
+    const approve = page.getByRole('button', { name: 'Approve' })
+    await approve.waitFor()
+    // Only reading and building are ticked at first.
+    for (const name of ['Read admin data', 'Manage settings'])
+      await page.getByRole('checkbox', { name, exact: true }).first().check()
+    await approve.click()
+    await approve.waitFor({ state: 'hidden' })
+  },
   // start/android/first-build, step 1 and "Without an .oore.yaml"
   async 'first-build'(folder) {
     await page.goto(`${site}/apps`)
@@ -71,7 +82,10 @@ const steps = {
     await sheet.getByLabel('Key alias').fill('upload')
     await sheet.getByRole('textbox', { name: 'Name' }).fill('upload-key')
     await sheet.getByRole('button', { name: 'Save' }).click()
-    await page.getByRole('main').getByText('upload-key').waitFor()
+    await page
+      .getByRole('main')
+      .getByText('upload-key', { exact: true })
+      .waitFor()
   },
   // start/android/release, step 3 and 4
   async 'release-build'(app) {
@@ -95,6 +109,16 @@ const steps = {
     await page.getByRole('tab', { name: system }).click()
     const command = page.getByText(/oore runner join http/).first()
     console.log(await command.innerText())
+  },
+  // operate/maintain/upgrade: "opens Settings > Updates and selects Update Oore"
+  async update() {
+    page.setDefaultTimeout(15 * 60_000)
+    await page.goto(`${site}/settings/updates`)
+    const start = page.getByRole('button', { name: 'Update Oore' })
+    await start.click()
+    // It says so, and reloads into the new version.
+    await page.getByText('Up to date').first().waitFor()
+    console.log(await page.getByRole('main').innerText())
   },
   async 'runners-online'(count) {
     await page.goto(`${site}/settings/runners`)

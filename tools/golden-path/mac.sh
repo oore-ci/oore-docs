@@ -45,7 +45,7 @@ if [[ -n "${OORE_CLI:-}" ]]; then
   # A CLI built from a branch, to check a fix before its release. It takes over
   # where the released one stops, as after an update.
   guided || echo "The released CLI stopped with $?"
-  rm ~/.oore/bin/oore
+  mv ~/.oore/bin/oore /tmp/released-oore
   cp "$OORE_CLI" ~/.oore/bin/oore
   guided oore setup | tee /tmp/install.txt
 else
