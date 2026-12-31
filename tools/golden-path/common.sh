@@ -32,7 +32,13 @@ run() {
   code="$(block "$1" "$2")"
   code="${3:-$code}"
   printf '$ %s\n' "$code"
-  eval "${code//https:\/\/oore.build/$site}"
+  code="${code//https:\/\/oore.build/$site}"
+  if [[ "$code" == *'docker compose'* ]]; then
+    # compose.yaml reads OORE_VERSION too, as an image tag.
+    OORE_VERSION='' eval "$code"
+  else
+    eval "$code"
+  fi
 }
 
 install_browser() {
