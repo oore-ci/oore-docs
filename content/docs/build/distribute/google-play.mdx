@@ -280,7 +280,8 @@ fastlane/metadata/android/
 
 An app has one store listing for all its tracks, so Oore sends pictures only with
 `track: production` and never with a draft: a test upload would change what
-everyone sees. Setting `screenshots` on another track is an error.
+everyone sees. With a staged rollout, everyone sees the new pictures at once,
+whatever share of users gets the build. Setting `screenshots` on another track is an error.
 
 Pictures are PNG or JPEG. If `screenshots` is on and Oore finds no picture, the
 upload stops and says which folder it looked in. Google Play shows screenshots in the order of their
