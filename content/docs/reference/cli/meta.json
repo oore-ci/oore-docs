@@ -43,6 +43,7 @@
     "oore-signing",
     "oore-tester",
     "oore-token",
+    "oore-approval",
     "oore-mcp",
     "oore-api",
     "oore-commands",

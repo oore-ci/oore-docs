@@ -1,0 +1,32 @@
+---
+title: '`oore approval`'
+description: 'List, approve and deny the calls that API tokens may make only once a person says yes.'
+---
+
+```text
+oore approval list    [--all] [--json]
+oore approval approve <APPROVAL_REQUEST_ID> [--yes] [--json]
+oore approval deny    <APPROVAL_REQUEST_ID> [--yes] [--json]
+```
+
+A token made with `--ask-first` waits for a person before calls that need the
+ability. These commands answer such a call from a terminal. The same requests
+are under **Approvals** in the web app. See
+[ask a person first](/team/api-tokens#ask-a-person-first). From version 0.1.56.
+
+Only a person can answer, so sign in with
+[`oore login`](/reference/cli/oore-login). An API token gets
+`approval_needs_person`. You can approve only what you could do yourself.
+
+| Subcommand | Effect                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| `list`     | List waiting calls. `--all` adds answered and expired ones. An API token sees only its own.    |
+| `approve`  | Show the call, ask, and run it once as the token that asked. Fails when the call itself fails. |
+| `deny`     | Show the call, ask, and refuse it.                                                             |
+
+`approve` and `deny` need `--yes` when no terminal is attached.
+
+```bash
+oore approval list
+oore approval approve 38f135eb-3bfc-4d0e-b4d6-94c08d5e713a
+```

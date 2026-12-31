@@ -135,6 +135,7 @@ approval** notification to your channels, and the request shows under
   make the call themselves approves or denies it. On approval the call runs
   once, as the token and with no more rights than the person who approved it,
   and the answer is kept on the request.
+- [`oore approval`](/reference/cli/oore-approval) does the same from a terminal.
 - Poll `GET /v1/approval-requests/{id}`: `pending`, `running` for a moment,
   then `approved` with the call's answer in `result`, or `denied`, `failed`
   (the call could not run, for example because the token was revoked) or
