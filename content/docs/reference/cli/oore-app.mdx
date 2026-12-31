@@ -57,7 +57,7 @@ can see.
 user ID, or the name of a service account, and must already have an account:
 see [`oore user invite`](/reference/cli/oore-user). `ROLE` is `maintainer`,
 `developer` or `viewer`; without it a developer joins as developer and a tester
-as viewer. Owners and admins open every app and are not listed. From version
+as viewer. Owners and admins open every app without being added. From version
 0.1.56.
 
 ```bash
@@ -66,7 +66,9 @@ oore app member set-role dana@example.com maintainer --app Coin
 oore app member remove dana@example.com --app Coin
 ```
 
-An app's maintainers can do this too. An API token needs the `manage` ability.
+The app's maintainers can do this too, signed in with
+[`oore login`](/reference/cli/oore-login). An API token can only when it acts as
+an Owner or Admin and has the `manage` ability.
 
 ## Names, numbers or IDs
 
