@@ -52,6 +52,9 @@ else
   guided | tee /tmp/install.txt
 fi
 grep -q 'Complete setup is ready' /tmp/install.txt
+# The address setup prints. The browser is signed in there, not on localhost.
+export OORE_WEB_URL=http://127.0.0.1:4173
+grep -q "$OORE_WEB_URL" /tmp/install.txt
 oore version
 oore status | tee /tmp/status.txt
 grep -q '^State:    ready' /tmp/status.txt
