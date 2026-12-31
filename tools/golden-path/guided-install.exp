@@ -4,6 +4,8 @@ set timeout 600
 set web [lindex $argv 0]
 # GitHub's machines name no terminal, and Oore asks nothing in one without a name.
 set env(TERM) xterm-256color
+# Released versions break a long link across lines in a narrow terminal.
+set stty_init "columns 250 rows 50"
 spawn oore install
 proc stop {why} { puts "\nStopped: $why"; exit 1 }
 expect {
@@ -12,7 +14,7 @@ expect {
   eof { stop "ended before the role question" }
 }
 expect {
-  -re {(http://[^ \r\n\x1b]*/setup#bootstrap_token=[0-9a-f]+)} {
+  -re {(http://[^ \r\n\x1b]*/setup[^ \r\n\x1b]*bootstrap_token=[0-9a-f]+)[^0-9a-f]} {
     puts [exec node $web setup $expect_out(1,string)]
   }
   timeout { stop "no setup link" }
