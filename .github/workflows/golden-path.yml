@@ -41,7 +41,11 @@ jobs:
           git init -q "$RUNNER_TEMP/oore" && cd "$RUNNER_TEMP/oore"
           git fetch -q --depth 1 https://github.com/oore-ci/oore.git "$CORE_REF"
           git checkout -q FETCH_HEAD
-          cargo build -q --locked -p oore --bin oore
+          # The CLI only works with a daemon of its own version, which here is
+          # the newest release's.
+          latest="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
+          perl -pi -e "s/^version = .*/version = \"${latest##*/v}\"/" Cargo.toml
+          cargo build -q -p oore --bin oore
           echo "OORE_CLI=$PWD/target/debug/oore" >>"$GITHUB_ENV"
       - name: Follow the pages
         run: tools/golden-path/mac.sh
