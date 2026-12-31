@@ -48,10 +48,12 @@ systemctl is-active oore-runner.service
 run operate/runners/linux.mdx 'uninstall-service'
 
 step 'start/docker: sign in again, update and back up'
-run start/docker.mdx $'exec oore link\n' | grep http
+run start/docker.mdx 'docker compose exec oore link' | grep http
 run start/docker.mdx 'docker compose pull'
-run start/docker.mdx 'docker compose stop'
+run start/docker.mdx 'tar czf'
 test -s oore-data.tgz
 tar tzf oore-data.tgz | grep -E 'oore\.db$|encryption\.key$'
+run start/docker.mdx 'tar xzf'
+run start/docker.mdx 'docker compose exec oore link' | grep http
 
 step 'The path works'
