@@ -78,7 +78,8 @@ if [[ -n "${UPDATE_TO:-}" ]]; then
 
   step 'Back to the copy, with the older release'
   echo 'OORE_VERSION=latest' >.env
-  docker compose up -d
+  # An older release cannot open the newer database, so do not start it yet.
+  docker compose create
   cp /tmp/before.tgz oore-data.tgz
   run start/docker.mdx 'tar xzf'
   for _ in $(seq 30); do container version && break; sleep 2; done

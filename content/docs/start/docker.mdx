@@ -155,6 +155,10 @@ Keep the copy as safe as the secrets in it. To go back to it, in the folder that
 has `compose.yaml` and the copy, run the lines below. They replace what Oore
 knows now. On a new computer, run `docker compose create` first.
 
+A copy from before an update can also take you back to the older release, which
+cannot open the updated data. Put that release in `.env`, such as
+`OORE_VERSION=0.1.55`, and run `docker compose create` first.
+
 ```bash
 docker compose stop
 docker run --rm -v oore_data:/data -v "$PWD":/backup debian \
