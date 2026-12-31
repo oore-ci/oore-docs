@@ -54,7 +54,9 @@ jobs:
           version="$FROM_VERSION"
           [[ -n "$version" ]] ||
             version="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
-          perl -pi -e "s/^version = .*/version = \"${version##*v}\"/" Cargo.toml
+          # A prerelease is built with the version it leads up to.
+          version="${version##*v}"
+          perl -pi -e "s/^version = .*/version = \"${version%%-*}\"/" Cargo.toml
           cargo build -q -p oore --bin oore
           echo "OORE_CLI=$PWD/target/debug/oore" >>"$GITHUB_ENV"
       - name: Follow the pages

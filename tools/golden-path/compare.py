@@ -9,8 +9,11 @@ MOVES.
 """
 import sqlite3, sys, tarfile, tempfile
 
-# Table to columns that move on a running Oore. '*' takes the whole table.
-MOVES = {}
+# Table to columns that move on a running Oore.
+MOVES = {
+    "api_tokens": ("last_used_at",),
+    "runners": ("capabilities", "last_heartbeat_at", "metrics", "updated_at"),
+}
 
 
 def database(archive):
@@ -47,7 +50,7 @@ kept = set(tables(after))
 for table in tables(before):
     keys = key(before, table)
     old = before.execute(f'SELECT {",".join(keys)}, * FROM "{table}"').fetchall()
-    if not old or MOVES.get(table) == "*":
+    if not old:
         continue
     if table not in kept:
         problems.append(f"{table}: gone, with {len(old)} rows")

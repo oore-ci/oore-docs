@@ -43,8 +43,8 @@ settings_kept() {
   "$@" token list | grep 'Kept token'
 }
 
+export NODE_PATH=/tmp/golden-path/node_modules
 install_browser() {
   npm install --silent --no-save --prefix /tmp/golden-path playwright@1.63.0
-  export NODE_PATH=/tmp/golden-path/node_modules
   "$NODE_PATH/.bin/playwright" install chromium >/dev/null
 }
