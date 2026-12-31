@@ -64,6 +64,10 @@ target it builds, the command checks:
   identity with ad hoc profiles;
 - each `publish.environment` against the project's tracks: the track exists and
   releases to the platform's store;
+- that a Google Play upload which names no `service_account`, or goes to a
+  `publish.environment`, has an account to use: the app's Google Play
+  connection, or one the pipeline saved before files could publish. Without
+  `--pipeline`, an app where only some pipelines saved one gets a `note:` line;
 - each `publish.play.service_account`, and each `${{ secrets.NAME }}`
   reference in a step command, target build command or env value, against
   the secrets the build could see: the project's
