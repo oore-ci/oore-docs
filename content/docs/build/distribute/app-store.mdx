@@ -175,8 +175,45 @@ The runner reads the files when it uploads the build, and Oore sets them on
 the version it submits, with "What's New". A file you leave out keeps what
 App Store Connect has, and `review_information` is skipped. A file over
 Apple's limit fails the upload. If Apple refuses a field, the submission goes
-ahead and the release shows the refusal as a warning. Screenshots are not
-uploaded; change them in App Store Connect.
+ahead and the release shows the refusal as a warning.
+
+### Screenshots
+
+Screenshots go in fastlane's `screenshots` folder, beside the folder that
+`listing_dir` names:
+
+```text
+fastlane/
+  metadata/
+  screenshots/
+    en-US/
+      1_home.png
+      2_search.png
+```
+
+Oore reads the device size from the picture, so one folder holds every size.
+The App Store shows them in the order of their file names. Each version Oore
+submits for review ends up with exactly the pictures in the repository:
+
+- A language and device size with no picture in the repository keeps what App
+  Store Connect has.
+- Screenshots that are already there are not sent again.
+- With a framed copy such as `1_home_framed.png` beside `1_home.png`, only the
+  framed one is sent.
+
+The runner checks the pictures before anything is uploaded. They must be PNG or
+JPEG without transparency, in one of
+[Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
+with at most 10 for each device size. A size that App Store Connect's API does
+not take yet stops the build; keep those pictures out of the folder. Oore sets them on the version before it
+attaches the build. If Apple refuses one, the release is **Blocked** with
+Apple's reason, and nothing is sent to review until it is fixed. Meanwhile,
+do not submit the version by hand in App Store Connect: it may show half of the
+new screenshots.
+
+App previews (videos), Apple TV, Mac, Vision Pro and iMessage screenshots are
+not uploaded. Nor are screenshots for a build that went to TestFlight first
+and is promoted to the App Store later; add those in App Store Connect.
 
 ## Pre-flight
 

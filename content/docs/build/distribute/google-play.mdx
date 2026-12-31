@@ -240,10 +240,24 @@ fastlane/metadata/android/
     short_description.txt  # at most 80 characters
     full_description.txt   # at most 4000 characters
     video.txt              # a YouTube URL
+    images/
+      icon.png             # 512 x 512
+      featureGraphic.png   # 1024 x 500
+      tvBanner.png         # 1280 x 720
+      phoneScreenshots/    # at most 8 pictures in each folder
+      sevenInchScreenshots/
+      tenInchScreenshots/
+      tvScreenshots/
+      wearScreenshots/
 ```
 
 A file you leave out keeps what Play Console has. A file over Play's limit fails
 the upload before anything is sent.
+
+Pictures are PNG or JPEG. Google Play shows screenshots in the order of their
+file names. After an upload, a folder that has pictures is exactly what the
+store shows for that language and device; an empty or missing folder keeps what
+Play Console has. A folder that has not changed is not sent again.
 
 ## Crashes and ANRs
 
