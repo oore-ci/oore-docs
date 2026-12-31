@@ -12,17 +12,12 @@ step() { printf '\n=== %s\n' "$*"; }
 block() { node "$here/block.mjs" "$@"; }
 web() { node "$here/web.mjs" "$@"; }
 
-# Cloudflare answers 403 to GitHub's machines on oore.build. There, take the
-# same files from the address behind it, and name the newest release, since the
-# installer cannot ask releases.oore.build for it.
+# Cloudflare answers 403 to GitHub's machines on oore.build and
+# releases.oore.build. There, take the same files from the addresses behind them.
 site=https://oore.build
 if ! curl -fsS -o /dev/null "$site/install"; then
   site=https://oore.pages.dev
-  # Not api.github.com: these machines share its hourly limit.
-  latest="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
-  OORE_VERSION="${latest##*/}"
-  [[ "$OORE_VERSION" == v* ]] || stop "No release version in $latest"
-  export OORE_VERSION
+  export OORE_RELEASE_INDEX_BASE_URL=https://oore-releases.pages.dev
 fi
 
 # Runs a page's code block in this shell, as a reader pastes it. A third
@@ -32,13 +27,20 @@ run() {
   code="$(block "$1" "$2")"
   code="${3:-$code}"
   printf '$ %s\n' "$code"
-  code="${code//https:\/\/oore.build/$site}"
-  if [[ "$code" == *'docker compose'* ]]; then
-    # compose.yaml reads OORE_VERSION too, as an image tag.
-    OORE_VERSION='' eval "$code"
-  else
-    eval "$code"
-  fi
+  eval "${code//https:\/\/oore.build/$site}"
+}
+
+# Settings, secrets, people and tokens, for an update to keep. $1 is the
+# command, and what follows its options.
+add_settings() {
+  printf 'kept-value' | "$@" secret set KEPT_SECRET
+  "$@" tester group create --name 'Kept testers' --member tester@example.com
+  "$@" token create --name 'Kept token' --role developer --json
+}
+settings_kept() {
+  "$@" secret list | grep KEPT_SECRET
+  "$@" tester group list | grep 'Kept testers'
+  "$@" token list | grep 'Kept token'
 }
 
 install_browser() {

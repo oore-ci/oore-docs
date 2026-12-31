@@ -41,6 +41,12 @@ const steps = {
     await page.getByRole('button', { name: 'Choose' }).first().click()
     await page.getByRole('heading', { name: 'Home' }).waitFor()
   },
+  // start/docker: "a link, where you approve the code it shows"
+  async approve(link) {
+    await page.goto(link)
+    await page.getByRole('button', { name: /^Approve/ }).click()
+    await page.getByText(/signed in|approved/i).first().waitFor()
+  },
   // start/android/first-build, step 1 and "Without an .oore.yaml"
   async 'first-build'(folder) {
     await page.goto(`${site}/apps`)

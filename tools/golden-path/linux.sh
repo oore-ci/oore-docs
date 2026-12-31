@@ -16,6 +16,8 @@ source "$here/common.sh"
 
 step 'start/docker'
 mkdir -p ~/oore && cd ~/oore
+# Images of another release than the newest stable one.
+[[ -z "${IMAGES:-}" ]] || echo "OORE_VERSION=$IMAGES" >.env
 run start/docker.mdx '-fsSLO https://oore.build/compose.yaml' | tee /tmp/up.txt
 install_browser
 web setup "$(grep -o 'http://localhost:4173/setup#[^ ]*' /tmp/up.txt | tail -1 | tr -d '\r')"
@@ -41,6 +43,51 @@ $join"
 systemctl is-active oore-runner.service
 ~/.oore/bin/oore doctor --platform android
 web runners-online 2
+
+if [[ -n "${UPDATE_TO:-}" ]]; then
+  step "Update from the newest stable release to $UPDATE_TO"
+  cd ~/oore
+  container() { docker compose exec -T oore oore "$@"; }
+  copy() {
+    run start/docker.mdx 'tar czf'
+    mv oore-data.tgz "/tmp/$1.tgz"
+    for _ in $(seq 30); do container status && break; sleep 2; done
+  }
+  sign_in() {
+    container login >/tmp/login.txt &
+    for _ in $(seq 30); do grep -q verification_url /tmp/login.txt && break; sleep 1; done
+    web approve "$(head -1 /tmp/login.txt | jq -r .verification_url_complete)"
+    wait $!
+  }
+  container version
+  sign_in
+  add_settings container
+  copy before
+  echo "OORE_VERSION=$UPDATE_TO" >.env
+  run start/docker.mdx 'docker compose pull'
+  copy after
+  container version
+  python3 "$here/compare.py" /tmp/before.tgz /tmp/after.tgz
+  # An update to v0.1.56 is the last that signs the command out.
+  sign_in
+  settings_kept container
+  ~/.oore/bin/oore update --channel "$UPDATE_TO" --switch-channel
+  sudo systemctl restart oore-runner.service
+  ~/.oore/bin/oore version
+  web runners-online 2
+
+  step 'Back to the copy, with the older release'
+  echo 'OORE_VERSION=latest' >.env
+  docker compose up -d
+  cp /tmp/before.tgz oore-data.tgz
+  run start/docker.mdx 'tar xzf'
+  for _ in $(seq 30); do container version && break; sleep 2; done
+  sign_in
+  settings_kept container
+  web runners-online 2
+  step 'The update works'
+  exit
+fi
 
 step 'Update, and remove the runner again'
 run operate/runners/linux.mdx 'oore update'

@@ -12,6 +12,10 @@ on:
     inputs:
       core_ref:
         description: Check a CLI built from this oore commit, before its release
+      channel:
+        description: Install the newest release of this channel, not of stable
+      update_to:
+        description: Also update from stable to this channel, and check that nothing is lost
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
       # new Mac stops at the runner (oore-ci/oore#1327). Once one is, remove the
       # commit below, so that this checks what readers install.
       - name: Build the CLI
+        if: ${{ !inputs.channel }}
         env:
           CORE_REF: ${{ inputs.core_ref || '49e0fb44e9a46010e3cd2403d0df2ac8a07ef9b4' }}
         run: |
@@ -48,7 +53,14 @@ jobs:
           cargo build -q -p oore --bin oore
           echo "OORE_CLI=$PWD/target/debug/oore" >>"$GITHUB_ENV"
       - name: Follow the pages
+        env:
+          OORE_CHANNEL: ${{ inputs.channel || 'stable' }}
         run: tools/golden-path/mac.sh
+      - name: Update
+        if: inputs.update_to
+        env:
+          UPDATE_TO: ${{ inputs.update_to }}
+        run: tools/golden-path/mac-update.sh "$UPDATE_TO"
       - name: What went wrong
         if: failure()
         run: |
@@ -72,6 +84,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Follow the pages
+        env:
+          OORE_CHANNEL: ${{ inputs.channel || 'stable' }}
+          IMAGES: ${{ inputs.channel }}
+          UPDATE_TO: ${{ inputs.update_to }}
         run: tools/golden-path/linux.sh
       - name: What went wrong
         if: failure()
