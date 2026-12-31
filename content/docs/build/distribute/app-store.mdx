@@ -66,6 +66,7 @@ For an App Store release, set `destination: app_store` and the fields below:
 | `cancel_previous_submission` | Let Oore cancel another open App Review submission for the app first. Apple allows one per app; with this off, the release is blocked until you cancel the other one. |
 | `release_notes_dir`          | A folder with one `<locale>.txt` file, or fastlane's `<locale>/release_notes.txt`, per language. Those files become the notes of the version the build makes.         |
 | `listing_dir`                | Send the [store listing](#store-listing-from-the-repository) in this folder with the version.                                                                         |
+| `screenshots`                | `true` also sends the [pictures](#screenshots) in the repository. Off by default.                                                                                     |
 | `preflight`                  | What a failed check before the upload does. See [Pre-flight](#pre-flight).                                                                                            |
 
 The key and bundle ID come from the app's App Store connection: on the app's
@@ -175,8 +176,62 @@ The runner reads the files when it uploads the build, and Oore sets them on
 the version it submits, with "What's New". A file you leave out keeps what
 App Store Connect has, and `review_information` is skipped. A file over
 Apple's limit fails the upload. If Apple refuses a field, the submission goes
-ahead and the release shows the refusal as a warning. Screenshots are not
-uploaded; change them in App Store Connect.
+ahead and the release shows the refusal as a warning.
+
+### Screenshots
+
+Screenshots are off until you ask for them. Add `screenshots: true`, and each
+version Oore submits for review also gets the screenshots in the repository:
+
+```yaml
+publish:
+  app_store:
+    destination: app_store
+    submit_for_review: true
+    listing_dir: fastlane/metadata
+    screenshots: true
+```
+
+<Callout type="warning" title="The first release replaces what the store has">
+  The first release after you add it replaces the screenshots in App Store
+  Connect for every language and device size with a picture in the repository.
+</Callout>
+
+They go in fastlane's `screenshots` folder, beside the folder that
+`listing_dir` names:
+
+```text
+fastlane/
+  metadata/
+  screenshots/
+    en-US/
+      1_home.png
+      2_search.png
+```
+
+Oore reads the device size from the picture, so one folder holds every size.
+The App Store shows them in the order of their file names. Each version Oore
+submits for review ends up with exactly the pictures in the repository:
+
+- A language and device size with no picture in the repository keeps what App
+  Store Connect has.
+- Screenshots that are already there are not sent again.
+- With a framed copy such as `1_home_framed.png` beside `1_home.png`, only the
+  framed one is sent.
+
+The runner checks the pictures before anything is uploaded. They must be PNG or
+JPEG without transparency, in one of
+[Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/),
+with at most 10 for each device size. A size that App Store Connect's API does
+not take yet stops the build; keep those pictures out of the folder. Oore sets them on the version before it
+attaches the build. If Apple refuses one, the release is **Blocked** with
+Apple's reason, and nothing is sent to review until it is fixed. Meanwhile,
+do not submit the version by hand in App Store Connect: it may show half of the
+new screenshots.
+
+App previews (videos), Apple TV, Mac, Vision Pro and iMessage screenshots are
+not uploaded. Nor are screenshots for a build that went to TestFlight first
+and is promoted to the App Store later; add those in App Store Connect.
 
 ## Pre-flight
 
