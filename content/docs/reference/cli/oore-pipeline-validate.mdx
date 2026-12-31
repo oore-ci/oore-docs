@@ -64,11 +64,11 @@ target it builds, the command checks:
   identity with ad hoc profiles;
 - each `publish.environment` against the project's tracks: the track exists and
   releases to the platform's store;
-- that a Google Play upload which names no `service_account`, or goes to a
+- from version 0.1.56, that a Google Play upload which names no `service_account`, or goes to a
   `publish.environment`, has an account to use: the app's Google Play
   connection, or one the pipeline saved before files could publish. Without
   `--pipeline`, an app where only some pipelines saved one gets a `note:` line;
-- that an App Store Connect upload has a key to use: the app's App Store
+- from version 0.1.56, that an App Store Connect upload has a key to use: the app's App Store
   Connect connection, or the key in the pipeline's iOS signing. It is a `note:`
   line where a build can succeed without it: no Mac runner is known and the
   file also builds Android, or a pipeline turns the workflow's uploads off;
@@ -112,6 +112,9 @@ the check covers what the file names.
 
 A build can name another workflow than the one its pipeline picks. That
 workflow is not checked.
+
+Up to version 0.1.55, `--pipeline` only adds the pipeline's secrets: every
+workflow is checked, and the pipeline's workflow settings are not applied.
 
 See [`.oore.yaml`](/reference/config/oore-yaml) and
 [`.oore.yaml` version 2](/reference/config/oore-yaml-v2) for the schemas, and
