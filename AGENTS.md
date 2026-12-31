@@ -24,3 +24,8 @@ Use Bun 1.4.4, Node 24 and the root Makefile.
 - CI checks pages against core `master`, so a page about an unmerged command
   stays red until core merges. For a paired preview, run Validate with
   `core_sha`. `tools/core.commit` only sets what a local `make setup` reads.
+- `make validate` fails on an `oore` command or flag in a page that core's CLI
+  reference does not have (`tools/shell-examples.ts`).
+- The Golden path workflow runs the "Get started" commands on fresh machines
+  when `content/docs/start/` changes. Update `tools/golden-path` with a changed
+  command.
