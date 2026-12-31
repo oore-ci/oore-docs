@@ -49,7 +49,7 @@ valid:
 | Option                   | Effect                                                                                                                                 |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `--app NAME`             | The project whose signing library and secrets to check against.                                                                        |
-| `--pipeline PIPELINE_ID` | Also count this pipeline's secrets. The pipeline must belong to the project.                                                           |
+| `--pipeline PIPELINE_ID` | Also count this pipeline's secrets, and check only the workflow it picks. The pipeline must belong to the project.                     |
 | `--url`                  | Backend URL; otherwise `OORE_URL`, `OORE_DAEMON_URL`, CLI config, then loopback.                                                       |
 | `--token`                | API or session token; otherwise `OORE_TOKEN`, `OORE_SESSION_TOKEN` or the session stored by [`oore login`](/reference/cli/oore-login). |
 

@@ -47,7 +47,7 @@ workflow release
   signing:
     android: the pipeline's Android signing settings
   store credentials:
-    google play: the service account secret in the pipeline's Google Play settings (targets.android.publish.play sets no service_account)
+    google play: the service account of the app's Google Play connection (targets.android.publish.play sets no service_account)
 
 Signing and store credentials are what the file names. A pipeline's Workflows settings can pick other identities or turn publishing off.
 ```
@@ -60,7 +60,7 @@ For each workflow, the version 2 plan adds:
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `signing:`           | Per Android and iOS target, the identity the workflow names and the field that names it, such as `workflows.release.signing.ios`, or the pipeline's signing settings when it names none                    |
 | `ios export:`        | `App Store` when the workflow uploads to App Store Connect, with the identity that must hold App Store profiles. Otherwise the export follows the named identity's profiles, or the pipeline's iOS signing |
-| `store credentials:` | For Google Play, the `service_account` secret, or the pipeline's Google Play settings. For App Store Connect, the API key in the pipeline's iOS signing settings                                           |
+| `store credentials:` | For Google Play, the `service_account` secret, or the app's Google Play connection. For App Store Connect, the API key of the app's App Store Connect connection                                           |
 
 The plan shows what the file names. When a build is created, the pipeline's
 [workflow settings](/reference/config/pipeline-settings#workflow-settings)
