@@ -1,0 +1,45 @@
+---
+title: '`oore user`'
+description: 'List, invite, disable and restore users, set their roles, and create service accounts from the terminal.'
+---
+
+```text
+oore user list                          [--search TEXT] [--service-accounts] [--json]
+oore user invite <EMAIL> --role <ROLE>  [--app <NAME|ID>]... [--json]
+oore user create-service-account <NAME> --role <ROLE> [--json]
+oore user set-role <USER> <ROLE>        [--json]
+oore user disable <USER>                [--yes] [--json]
+oore user enable <USER>                 [--json]
+```
+
+`ROLE` is `admin`, `developer` or `qa-viewer`, which the web app calls Tester.
+`USER` is an email, a user ID, or the name of a service account. From version
+0.1.56.
+
+These commands need an Owner or Admin. An API token needs the `manage` ability
+to change anything. Only the Owner can make or change an Admin.
+
+| Subcommand               | Effect                                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `invite`                 | Create the account, and add it to each `--app`: a developer as developer, a tester as viewer. Oore sends no email.                   |
+| `create-service-account` | Create an account for a CI job or an agent. Give it a token with [`oore token create --service-account`](/reference/cli/oore-token). |
+| `set-role`               | Change what the user may do on this Oore. App roles are set with [`oore app member`](/reference/cli/oore-app#give-people-an-app).    |
+| `disable`                | End the user's sessions and revoke their API tokens. The account stays. Needs `--yes` when no terminal is attached.                  |
+| `enable`                 | Let a disabled user back in. Revoked tokens stay revoked.                                                                            |
+
+A service account's name never matches when you pass an email or an ID, so
+name one like `deploy-bot`.
+
+`invite` takes one email. It finds every `--app` before it invites anyone. If
+adding an app fails after that, the command names the apps that are left and
+exits with an error.
+
+When the token must [ask a person first](/team/api-tokens#ask-a-person-first),
+only the invitation waits. Pass `--wait` to have the command wait for the answer
+and then add the apps. Every command here that changes something takes `--wait`.
+
+```bash
+oore user invite dana@example.com --role developer --app Coin --app Kite
+oore user create-service-account deploy-bot --role developer
+oore user disable dana@example.com
+```

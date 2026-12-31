@@ -170,8 +170,10 @@ revision `2026-07-28`:
   authorization response carries `iss`.
 - Scopes are the token abilities: `read`, `read_admin`, `build`, `release_operate`,
   `release_manage` and `manage`. They only suggest what to tick; the person
-  approving decides. A call that needs `read_admin` without it answers `403`
-  with `insufficient_scope` and the scopes to sign in again with.
+  approving decides. A call that needs an ability the token does not have
+  answers `403` with `insufficient_scope` and the scopes to sign in again with,
+  when the person's role can give it. Up to version 0.1.55, only `read_admin`
+  does.
 
 All of this answers `404` while the MCP server is off.
 
@@ -203,13 +205,14 @@ them: `app` and `pipeline` a name or an ID (`Coin/Release` says both), and
 
 Agents need no list of what Oore can do. They search for it:
 
-| Tool          | What it does                                                                                                                                | Arguments                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `find`        | Finds what does a job, in plain words: tools, everything else that can be read or changed, and guides. An exact name gives every field.     | `question`, `limit?` (5, up to 20)              |
-| `read_guide`  | Reads one short guide, such as how to sign an app or connect a store.                                                                       | `topic`                                         |
-| `read_data`   | Reads what has no tool of its own, such as insights, app sizes, members, runners, tester feedback and store vitals.                         | `operation`, `parameters?`, `path?`             |
-| `change_data` | Changes what has no tool of its own: adds an app or a pipeline, connects a store with a saved key, freezes releases. `dry_run` only checks. | `operation`, `parameters?`, `body?`, `dry_run?` |
-| `next_steps`  | Says what an app still needs, from its first build to testers and stores.                                                                   | `app?`                                          |
+| Tool          | What it does                                                                                                                                | Arguments                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `find`        | Finds what does a job, in plain words: tools, everything else that can be read or changed, and guides. An exact name gives every field.     | `question`, `limit?` (5, up to 20)                                  |
+| `read_guide`  | Reads one short guide, such as how to sign an app or connect a store.                                                                       | `topic`                                                             |
+| `read_data`   | Reads what has no tool of its own, such as insights, app sizes, members, runners, tester feedback and store vitals.                         | `operation`, `parameters?`, `path?`                                 |
+| `change_data` | Changes what has no tool of its own: adds an app or a pipeline, connects a store with a saved key, freezes releases. `dry_run` only checks. | `operation`, `parameters?`, `body?`, `dry_run?`, `idempotency_key?` |
+| `next_steps`  | Says what an app still needs, from its first build to testers and stores.                                                                   | `app?`                                                              |
+| `whoami`      | Says who the agent acts as, what its token may do, which apps it reaches and when it ends. From version 0.1.56.                             | None                                                                |
 
 `change_data` is listed only for an API token whose abilities were chosen when
 it was made and include `manage` or `release_manage`. Clients that ask you
@@ -217,6 +220,11 @@ before a change ask here too. Some things stay with a person whatever the token:
 for good, who may do what, keys, passwords and secrets, and settings of the
 instance. `find` still names those, and says which command or page a person
 uses.
+
+From version 0.1.56, `change_data` takes an `idempotency_key` for the
+operations that `find` marks `takes_idempotency_key`, such as `create_release`.
+A retry with the same key acts once. Other operations refuse the key, so an
+agent knows that a retry could do the work twice.
 
 Reading admin data (people, settings, API tokens, names of secrets and the audit
 log) needs a token with the `read_admin` ability, which is never on unless you
@@ -255,7 +263,7 @@ ability. Testers do not see them:
 | `run_build`                | Starts a build of a pipeline, by app and pipeline name or ID.                               | `pipeline?`, `app?`, `workflow?`, `branch?`, `commit_sha?`, `platforms?`, `store_notes?`, `rehearsal?`, `idempotency_key?` |
 | `cancel_build`             | Stops a queued or running build.                                                            | `build_id`                                                                                                                 |
 | `rerun_build`              | Builds the same commit and settings again.                                                  | `build_id`, `idempotency_key?`                                                                                             |
-| `retry_step`               | Runs an earlier build again from one step, such as a store upload.                          | `build_id`, `step`                                                                                                         |
+| `retry_step`               | Runs an earlier build again from one step, such as a store upload.                          | `build_id`, `step`, `idempotency_key?`                                                                                     |
 | `send_build`               | Sends a finished build to Google Play, TestFlight or the App Store. Nothing is built again. | `build_id`, `track`, `testflight_groups`, `rollout`, `draft`                                                               |
 | `set_release_notes`        | Saves an app version's release notes.                                                       | `app`, `version_name`, `text`, `locales?`                                                                                  |
 | `share_build_with_testers` | Sends a build to a tester group, by name or ID.                                             | `build_id`, `group`, `message?`, `idempotency_key?`                                                                        |
@@ -299,7 +307,11 @@ did not run.
 Results are kept small: builds
 leave out their full configuration, and log tools say when lines were left
 out and how to read more. A failed call answers with the API's error `code`,
-its HTTP `status` and a `hint`. Arguments a tool does not know are refused, not
+its HTTP `status` and a `hint`. From version 0.1.56 it also says whether the
+same call may work later (`retryable`), which fields were wrong, and, when the
+person's role is enough and only the token is not, the ability the token lacks
+(`needs_ability`). A tool that is not in the list for want of an ability answers
+`tool_not_allowed` the same way. Arguments a tool does not know are refused, not
 ignored. Each token may make 240 tool calls a minute.
 
 The server also offers the [`.oore.yaml` version 2
@@ -327,7 +339,7 @@ curl -sS <OORE_URL>/mcp \
 **`404 Not Found` from `/mcp`**
 
 The MCP server is off. An instance owner turns on **MCP server**
-in **Settings > General**.
+under **Settings > AI and agents**.
 
 **`401` and `invalid_session`**
 
@@ -354,10 +366,18 @@ The request came from a web page on another address. Browsers may only call
 computer. Desktop agents send no `Origin`
 and are not affected.
 
+**`tool_not_allowed`, or `403` with `needs_ability`**
+
+The token was not given that ability. A token's abilities cannot be changed, so
+make one that has it, such as `oore token create --name agent --ability build
+--ability release-operate`, or connect the chat app again and tick it.
+
 **A tool answers `404` for an app or build you expect**
 
 The token's owner is not a member of that app. Add them under **Access** on
-the app's **Settings** tab, or use a token of someone who is.
+the app's **Settings** tab, or use a token of someone who is. A token limited
+to chosen apps answers `404` for the others too. `whoami` lists the apps it
+reaches.
 
 ## Next step
 
