@@ -82,7 +82,7 @@ const steps = {
     await sheet.getByLabel('Key alias').fill('upload')
     await sheet.getByRole('textbox', { name: 'Name' }).fill('upload-key')
     await sheet.getByRole('button', { name: 'Save' }).click()
-    await page.getByRole('main').getByText('upload-key').waitFor()
+    await page.getByRole('main').getByText('upload-key', { exact: true }).waitFor()
   },
   // start/android/release, step 3 and 4
   async 'release-build'(app) {
