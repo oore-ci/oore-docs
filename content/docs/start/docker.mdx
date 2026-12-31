@@ -91,8 +91,8 @@ repository on GitHub or GitLab, because Oore reads it from there.
 ## Use the command line
 
 The `oore` command is in the container. Sign it in first: it prints a link, where
-you approve the code it shows. An update replaces the container, so sign in again
-after one.
+you approve the code it shows. Up to v0.1.55 an update signs it out, so sign in
+again after one. From v0.1.56 it stays signed in.
 
 ```bash
 docker compose exec oore oore login
