@@ -8,12 +8,14 @@ and receive verified source events. Oore creates a GitHub App for this
 instance; you do not need to create a personal access token or register a
 webhook manually.
 
-Connecting a source needs [External Access](/concepts/external-access), so
-GitHub can reach Oore.
+On a Mac, connecting a source needs
+[External Access](/concepts/external-access), so GitHub can reach Oore. Oore in
+[Docker](/start/docker) can connect without it, but pushes start no builds until
+GitHub can reach it.
 
 ## What you need
 
-- External Access configured for the Oore instance.
+- External Access configured for the Oore instance, or Oore in Docker.
 - An Oore instance owner or admin account.
 - Permission to create and install a GitHub App for the target GitHub account
   or organization.
@@ -68,7 +70,7 @@ permission on GitHub; until then, Oore reports checks only.
 **Oore says to turn on external access first**
 
 Configure External Access first. GitHub must be able to reach the generated
-webhook URL, so this flow is not available in Local Only.
+webhook URL, so a Mac in Local Only cannot use this flow.
 
 **GitHub returns an expired or invalid state**
 

@@ -10,23 +10,10 @@
 # Not covered, because they need an Apple or Google account: iOS signing,
 # TestFlight, the App Store and Google Play.
 set -euo pipefail
-[[ "$(uname -s)" == Darwin && "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] || {
-  echo 'Runs only on a GitHub-hosted Mac: it installs services and tools.' >&2
-  exit 1
-}
 here="$(cd "$(dirname "$0")" && pwd)"
+source "$here/common.sh"
+[[ "$(uname -s)" == Darwin ]] || stop 'Runs only on macOS.'
 app="$HOME/code/my_app"
-
-step() { printf '\n=== %s\n' "$*"; }
-block() { node "$here/block.mjs" "$@"; }
-# Runs a page's code block in this shell, as a reader pastes it.
-run() {
-  local code
-  code="$(block "$@")"
-  printf '$ %s\n' "$code"
-  eval "$code"
-}
-web() { node "$here/web.mjs" "$@"; }
 
 step 'start/prerequisites'
 run start/prerequisites.mdx 'uname -s'
@@ -47,18 +34,9 @@ git -C "$app" add -A
 git -C "$app" commit -qm 'First version'
 
 step 'start/install and start/first-run'
-# Cloudflare answers 403 to GitHub's Macs on oore.build. The same files, from
-# the address behind it.
-if curl -fsS -o /dev/null https://oore.build/install; then
-  run start/install.mdx $'oore.build/install | bash\n'
-else
-  install="$(block start/install.mdx $'oore.build/install | bash\n')"
-  eval "${install/oore.build/oore.pages.dev}"
-fi
+run start/install.mdx $'oore.build/install | bash\n'
 export PATH="$HOME/.oore/bin:$PATH"
-npm install --silent --no-save --prefix /tmp/golden-path playwright@1.63.0
-export NODE_PATH=/tmp/golden-path/node_modules
-"$NODE_PATH/.bin/playwright" install chromium >/dev/null
+install_browser
 # The guided install needs a terminal and a person at the browser.
 expect "$here/guided-install.exp" "$here/web.mjs" | tee /tmp/install.txt
 grep -q 'Complete setup is ready' /tmp/install.txt

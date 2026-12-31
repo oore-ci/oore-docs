@@ -88,6 +88,18 @@ const steps = {
     await sheet.getByRole('button', { name: 'Run build' }).click()
     await page.waitForURL(/\/builds\//)
   },
+  // operate/runners/linux, step 2
+  async 'runner-join'(system) {
+    await page.goto(`${site}/settings/runners`)
+    await page.getByRole('link', { name: 'Add runner' }).click()
+    await page.getByRole('tab', { name: system }).click()
+    const command = page.getByText(/oore runner join http/).first()
+    console.log(await command.innerText())
+  },
+  async 'runners-online'(count) {
+    await page.goto(`${site}/settings/runners`)
+    await page.getByText(`${count} of ${count} online`).waitFor()
+  },
 }
 
 try {

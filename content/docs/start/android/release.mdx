@@ -17,7 +17,8 @@ Gradle without your repository's code reading it.
   with one successful build. If the repository already has a `.oore.yaml`,
   follow [Add Android signing](/build/sign/android) instead.
 - Write access to the app's repository.
-- A JDK for `keytool`. Android Studio includes one.
+- A JDK for `keytool`. Android Studio includes one, and so does the
+  [Docker](/start/docker) builder.
 - Your app's application ID, such as `com.example.app`, from
   `android/app/build.gradle` or `android/app/build.gradle.kts`.
 
@@ -36,12 +37,23 @@ JAVA_BIN="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin"
   -alias upload
 ```
 
-`keytool` asks for a store password, your name and organization, and a key
-password. Write down both passwords and the alias `upload`.
+`keytool` asks for a password, your name and your organization. Write down the
+password and the alias `upload`. The key gets the same password as the keystore.
+
+If Oore runs in Docker, let the builder make the keystore and copy it out:
+
+```bash
+docker compose exec android keytool -genkeypair -v \
+  -keystore /tmp/upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -alias upload
+docker compose cp android:/tmp/upload-keystore.jks .
+docker compose exec android rm /tmp/upload-keystore.jks
+```
 
 <Callout type="warning" title="Keep a backup">
 
-Store the keystore and its passwords in a password manager or another secure
+Store the keystore and its password in a password manager or another secure
 place outside Oore. If you lose the upload key, you must ask Google to reset
 it before you can publish updates.
 
@@ -50,8 +62,8 @@ it before you can publish updates.
 ## 2. Add the key to Oore
 
 1. Open the app's **Settings** tab. Under **Signing files**, select **Add signing**. For **Type**, choose **Android keystore**.
-2. Select the **Keystore** file and enter the **Keystore password**,
-   **Key alias**, and **Key password**.
+2. Choose the **Keystore** file and enter the **Keystore password** and the
+   **Key alias**. Leave **Key password** empty unless an existing key has its own.
 3. In **Name**, enter `upload-key`, then select **Save**. The keystore is saved
    to the app's signing library.
 
@@ -78,11 +90,12 @@ it before you can publish updates.
    build a new number instead, see
    [Version codes](/reference/config/oore-yaml#version-codes).
 
-2. Commit the file to the app's default branch.
+2. Commit the file to the app's default branch. Push it if the app comes from
+   GitHub or GitLab.
 3. On the app's **Builds** tab, select **Add pipeline**. In **Builds**, pick
-   the file. If it is not listed, pick **Another file** and enter
-   `.oore/release-android.yaml`.
-4. In **Name**, enter `Release Android`, then add the pipeline.
+   **Another file**, and in **File**, enter `.oore/release-android.yaml`.
+4. In **Name**, enter `Release Android`, then select **Add**. Oore opens the
+   pipeline's page.
 
 The debug pipeline from the first page keeps building from its own settings,
 because it reads `.oore.yaml`, which the repository does not have.
@@ -109,14 +122,16 @@ JAVA_BIN="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin"
 ```
 
 `jarsigner` prints `jar verified.` It also warns that the certificate is
-self-signed. Upload keys are self-signed, so you can ignore that warning.
+self-signed and has no timestamp, and newer versions list many entries that are
+"signed in JarFile but not signed in JarInputStream". That is how every App
+Bundle signed with an upload key looks, so you can ignore those warnings.
 `keytool` prints an `Owner` line with the name you entered in step 1.
 
 ## Troubleshooting
 
 **Oore rejects the keystore when you save**
 
-The keystore file, alias, and passwords must all belong to the same keystore.
+The keystore file, alias, and password must all belong to the same keystore.
 Check the alias with `"$JAVA_BIN/keytool" -list -keystore upload-keystore.jks`.
 
 **The build fails with "artifact patterns matched no files"**

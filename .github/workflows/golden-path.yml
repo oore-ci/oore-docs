@@ -1,10 +1,11 @@
-# Runs the commands of "Get started" on a Mac that has never had Oore, against
-# the released Oore, so a page that stops being true fails here.
+# Runs the commands of "Get started" on machines that have never had Oore,
+# against the released Oore, so a page that stops being true fails here.
 name: Golden path
 on:
   pull_request:
     paths:
       - content/docs/start/**
+      - content/docs/operate/runners/linux.mdx
       - tools/golden-path/**
       - .github/workflows/golden-path.yml
   workflow_dispatch:
@@ -41,3 +42,20 @@ jobs:
           path: /tmp/golden-path-*.png
           if-no-files-found: ignore
           retention-days: 3
+
+  linux:
+    name: Docker and a Linux runner
+    # GitHub's own machine too, for the same reason.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Follow the pages
+        run: tools/golden-path/linux.sh
+      - name: What went wrong
+        if: failure()
+        run: |
+          (cd ~/oore && docker compose logs --tail 100) || true
+          journalctl -u oore-runner.service -n 100 --no-pager || true

@@ -25,32 +25,51 @@ account's permissions. It is not a hostile-code sandbox. See
 
 ## 1. Install the build tools
 
-Sign in as the build account and install Git, a JDK, Flutter and the Android
-SDK. On Ubuntu:
+Sign in as the build account and install Git, a JDK, the Android SDK and Flutter.
+On Ubuntu:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git curl unzip xz-utils openjdk-17-jdk-headless
+sudo apt-get install -y git curl openssh-client unzip xz-utils openjdk-17-jdk-headless
 ```
 
-For Flutter apps, install Flutter from the
-[Flutter Linux install guide](https://docs.flutter.dev/get-started/install/linux),
-and the Android SDK command-line tools from
-[Android Studio's downloads](https://developer.android.com/studio#command-line-tools-only).
-For React Native, Expo and Capacitor apps, install [Node](https://nodejs.org)
-with the package manager they use. Then install the SDK packages your apps need:
+Get the Android command-line tools, which Google keeps on
+[Android Studio's downloads](https://developer.android.com/studio#command-line-tools-only)
+page:
 
 ```bash
-sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+mkdir -p ~/Android/Sdk/cmdline-tools
+cd ~/Android/Sdk/cmdline-tools
+curl -fLo tools.zip https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip
+unzip -q tools.zip && mv cmdline-tools latest && rm tools.zip
+cd ~
 ```
 
-Put `flutter` on the `PATH` and set `ANDROID_HOME`, for example in
-`~/.profile`:
+Set `ANDROID_HOME` and put the tools on the `PATH`. Add these lines to
+`~/.profile` too:
 
 ```bash
 export ANDROID_HOME="$HOME/Android/Sdk"
-export PATH="$HOME/flutter/bin:$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$HOME/flutter/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 ```
+
+Accept the licences and install the platform tools. Gradle fetches the platform
+and build tools that each app asks for:
+
+```bash
+sdkmanager --licenses
+sdkmanager "platform-tools"
+```
+
+For Flutter apps, install the version they use. Replace `3.50.4` with yours:
+
+```bash
+git clone --branch 3.50.4 --depth 1 https://github.com/flutter/flutter.git ~/flutter
+flutter precache --android
+```
+
+For React Native, Expo and Capacitor apps, install [Node](https://nodejs.org)
+with the package manager they use.
 
 Oore also finds the SDK in `~/Android/Sdk` without `ANDROID_HOME`, and the
 JDK behind the `java` on the `PATH` without `JAVA_HOME`.
@@ -82,8 +101,9 @@ systemctl status oore-runner.service
 journalctl -u oore-runner.service -f
 ```
 
-Without systemd, for example in a container, keep `oore runner start` running
-under your own process supervisor instead.
+Without systemd, for example in a container, `oore runner join` registers the
+runner and then stops with an error that says so. Keep `oore runner start`
+running under your own process supervisor instead.
 
 ## 3. Send Android builds to it
 
