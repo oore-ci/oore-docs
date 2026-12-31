@@ -44,8 +44,13 @@ const steps = {
   // start/docker: "a link, where you approve the code it shows"
   async approve(link) {
     await page.goto(link)
-    await page.getByRole('button', { name: /^Approve/ }).click()
-    await page.getByText(/signed in|approved/i).first().waitFor()
+    const approve = page.getByRole('button', { name: 'Approve' })
+    await approve.waitFor()
+    // Only reading and building are ticked at first.
+    for (const name of ['Read admin data', 'Manage settings'])
+      await page.getByRole('checkbox', { name, exact: true }).first().check()
+    await approve.click()
+    await approve.waitFor({ state: 'hidden' })
   },
   // start/android/first-build, step 1 and "Without an .oore.yaml"
   async 'first-build'(folder) {

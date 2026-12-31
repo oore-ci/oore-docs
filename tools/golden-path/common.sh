@@ -34,7 +34,7 @@ run() {
 # command, and what follows its options.
 add_settings() {
   printf 'kept-value' | "$@" secret set KEPT_SECRET
-  "$@" tester group create --name 'Kept testers' --member tester@example.com
+  "$@" tester group create --name 'Kept testers'
   "$@" token create --name 'Kept token' --role developer --json
 }
 settings_kept() {
