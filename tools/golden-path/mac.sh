@@ -47,8 +47,14 @@ git -C "$app" add -A
 git -C "$app" commit -qm 'First version'
 
 step 'start/install and start/first-run'
-run start/install.mdx 'oore.build/install | bash
-'
+# Cloudflare answers 403 to GitHub's Macs on oore.build. The same files, from
+# the address behind it.
+if curl -fsS -o /dev/null https://oore.build/install; then
+  run start/install.mdx $'oore.build/install | bash\n'
+else
+  install="$(block start/install.mdx $'oore.build/install | bash\n')"
+  eval "${install/oore.build/oore.pages.dev}"
+fi
 export PATH="$HOME/.oore/bin:$PATH"
 npm install --silent --no-save --prefix /tmp/golden-path playwright@1.63.0
 export NODE_PATH=/tmp/golden-path/node_modules
