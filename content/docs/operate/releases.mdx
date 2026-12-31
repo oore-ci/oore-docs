@@ -132,11 +132,11 @@ Add `--field tag=vX.Y.Z-alpha.N` to promote a specific alpha, or `--field dry-ru
 
 These live in their own repositories. Each Oore release builds the exact commits that core pins:
 
-| Part    | Repository                                              | Pin in core            |
-| ------- | ------------------------------------------------------- | ---------------------- |
-| Web app | [oore-web](https://github.com/oore-ci/oore-web)         | `tools/web.commit`     |
-| Docs    | [oore-docs](https://github.com/oore-ci/oore-docs)       | `tools/docs.commit`    |
-| Website | [oore-website](https://github.com/oore-ci/oore-website) | `tools/website.commit` |
+| Part    | Repository                                                | Pin in core            |
+| ------- | --------------------------------------------------------- | ---------------------- |
+| Web app | [oore-web](https://github.com/karyalabs/oore-web)         | `tools/web.commit`     |
+| Docs    | [oore-docs](https://github.com/karyalabs/oore-docs)       | `tools/docs.commit`    |
+| Website | [oore-website](https://github.com/karyalabs/oore-website) | `tools/website.commit` |
 
 A change merged in one of these repositories ships only after its pin in core moves. Twice an hour, **Sync Oore Web** and **Sync Oore Docs** look for a newer `main` commit that passed its own validation. They keep one pull request per repository that moves the pin. Review and merge it. No workflow moves the website pin, so change that file in a pull request.
 
@@ -213,7 +213,7 @@ install -m 0644 \
   tools/release-signing-key.pub
 gh secret set OORE_RELEASE_SIGNING_KEY \
   --env release-signing \
-  --repo oore-ci/oore \
+  --repo karyalabs/oore \
   < "$oore_signing_dir/oore-release-signing-key"
 ```
 
@@ -221,7 +221,7 @@ Enable [Immutable Releases](https://docs.github.com/en/code-security/how-tos/sec
 
 Create the protected `release-publication` environment. Allow only the protected `master` branch, with no required reviewers, as for `release-signing`.
 
-Create a fine-grained token for only `oore-ci/oore`.
+Create a fine-grained token for only `karyalabs/oore`.
 
 Grant `Administration: read`, `Contents: write`, and `Workflows: write` repository permissions.
 
