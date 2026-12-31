@@ -61,9 +61,8 @@ Google can take a few minutes to accept a newly invited service account.
 Oore checks the key with Google Play, and the row turns red with Google's
 reason if it is refused.
 
-Oore stores the key as an encrypted secret of the app, named
-`PLAY_SERVICE_ACCOUNT` unless that name is taken. Nobody can read it back, and builds see it only as
-`***` in logs.
+Oore stores the key as an encrypted secret of the app. Nobody can read it back,
+and logs show it only as `***`.
 
 ## 4. Turn on publishing
 
@@ -75,12 +74,15 @@ Oore stores the key as an encrypted secret of the app, named
        build: flutter build appbundle --release
        artifacts: ['build/app/outputs/bundle/release/*.aab']
        publish:
-         play: { track: internal, service_account: PLAY_SERVICE_ACCOUNT }
+         play: { track: internal }
    ```
 
-   `internal` is the name the Play API gives internal testing.
+   `internal` is the name the Play API gives internal testing. The upload uses
+   the service account you connected in step 3.
 
-2. Commit the file to the branch you build.
+2. If the bundle you uploaded by hand was built from the same `version`, raise
+   the number after `+` in `pubspec.yaml`. Google Play takes each one once.
+3. Commit both files to the branch you build.
 
 ## 5. Run a release build
 
