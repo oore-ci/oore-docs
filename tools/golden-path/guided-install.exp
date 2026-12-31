@@ -1,0 +1,34 @@
+# Answers `oore install` as start/install and start/first-run describe: the
+# default role, then "Only me, on this computer" in the browser, then no folder.
+# With other words than `oore install` it runs those, such as `oore setup`.
+set timeout 600
+set web [lindex $argv 0]
+set command [lrange $argv 1 end]
+if {$command eq ""} { set command {oore install} }
+# GitHub's machines name no terminal, and Oore asks nothing in one without a name.
+set env(TERM) xterm-256color
+# Released versions break a long link across lines in a narrow terminal.
+set stty_init "columns 250 rows 50"
+set asked_folder 0
+spawn {*}$command
+expect {
+  "What will this device do" { sleep 1; send "\r"; exp_continue }
+  -re {(http://[^ \r\n\x1b]*/setup[^ \r\n\x1b]*bootstrap_token=[0-9a-f]+)[^0-9a-f]} {
+    puts [exec node $web setup $expect_out(1,string)]
+    exp_continue
+  }
+  "Which folder is your Flutter app in" {
+    set asked_folder 1
+    sleep 1
+    send "\r"
+    exp_continue
+  }
+  timeout { puts "\nStopped: no answer for 10 minutes"; exit 1 }
+  eof {}
+}
+lassign [wait] pid spawn_id os_error status
+if {$status == 0 && !$asked_folder} {
+  puts "\nStopped: no question for the app's folder"
+  exit 1
+}
+exit $status

@@ -83,7 +83,9 @@ flutter --version
 flutter doctor
 ```
 
-`flutter --version` prints the version you installed. `flutter doctor` shows
+`flutter --version` prints the version you installed. `flutter doctor` may warn
+that Flutter is on an unknown channel, because you installed one release and not
+a channel. Ignore that. `flutter doctor` shows
 a check mark for **Android toolchain**, **Xcode**, or both, depending on what
 you installed. After you install Oore, `oore doctor --platform android` or
 `oore doctor --platform ios` runs the same checks the runner needs.
