@@ -18,7 +18,10 @@ web() { node "$here/web.mjs" "$@"; }
 site=https://oore.build
 if ! curl -fsS -o /dev/null "$site/install"; then
   site=https://oore.pages.dev
-  OORE_VERSION="$(curl -fsS https://api.github.com/repos/oore-ci/oore.build/releases/latest | jq -r .tag_name)"
+  # Not api.github.com: these machines share its hourly limit.
+  latest="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
+  OORE_VERSION="${latest##*/}"
+  [[ "$OORE_VERSION" == v* ]] || stop "No release version in $latest"
   export OORE_VERSION
 fi
 
