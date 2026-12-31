@@ -54,9 +54,12 @@ option of `createOoreClient`.
 Check the connection:
 
 ```bash
-oore status --json
+oore whoami
 curl -fsS "$OORE_URL/v1/users/me" -H "Authorization: Bearer $OORE_TOKEN"
 ```
+
+Both say who the token acts as and, from version 0.1.56, what it may do, which
+apps it reaches and when it ends. On an older version, use `oore status`.
 
 ## 3. Find the pipeline
 

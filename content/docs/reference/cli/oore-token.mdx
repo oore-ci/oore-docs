@@ -1,6 +1,6 @@
 ---
 title: '`oore token`'
-description: 'Create, list and revoke API tokens for agents and scripts from the terminal.'
+description: 'Create, list, replace and revoke API tokens for agents and scripts from the terminal.'
 ---
 
 ```text
@@ -9,6 +9,7 @@ oore token create --name <NAME> [--role ROLE] [--expires DURATION]
                   [--ask-first <ABILITY>]... [--service-account <NAME_OR_ID>]
                   [--json]
 oore token list   [--search TEXT] [--json]
+oore token rotate <TOKEN_ID> [--expires DURATION] [--keep-old] [--yes] [--json]
 oore token revoke <TOKEN_ID> [--yes] [--json]
 ```
 
@@ -20,23 +21,25 @@ subcommand takes `--url` and `--token` (or `OORE_URL` and `OORE_TOKEN`) like
 On a Local Only host, sign in with [`oore login`](/reference/cli/oore-login),
 then create a token for the agent. No browser is needed.
 
-| Subcommand | Effect                                                                                   |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| `create`   | Create a token. The token is printed once on standard output, and never shown again.     |
-| `list`     | List tokens with their role, state, expiry, last use and creator. Secrets are not shown. |
-| `revoke`   | Revoke a token. Anything using it stops working at once. Asks first, or needs `--yes`.   |
+| Subcommand | Effect                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| `create`   | Create a token. The token is printed once on standard output, and never shown again.              |
+| `list`     | List tokens with their role, state, expiry, last use and creator. Secrets are not shown.          |
+| `rotate`   | Replace a token with a new one that may do the same, and revoke the old one. From version 0.1.56. |
+| `revoke`   | Revoke a token. Anything using it stops working at once. Asks first, or needs `--yes`.            |
 
 | Option                         | Effect                                                                                                                                                                                                                                |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--name NAME`                  | `create`: who or what uses the token, such as `release agent`. Required.                                                                                                                                                              |
 | `--role ROLE`                  | `create`: `owner`, `admin`, `developer` or `qa-viewer`. Defaults to your own role, or the service account's when that is lower.                                                                                                       |
-| `--expires DURATION`           | `create`: how long it lives, such as `30d` or `12h`, or `never`. Defaults to `90d`.                                                                                                                                                   |
+| `--expires DURATION`           | `create`: how long it lives, such as `30d` or `12h`, or `never`. Defaults to `90d`. `rotate`: the same, and defaults to as long as the old token was made for.                                                                        |
 | `--app NAME`                   | `create`: limit the token to this app. Repeat for several. Without it, the token reaches every app its role lets you reach.                                                                                                           |
 | `--ability ABILITY`            | `create`: what the token may do: `read`, `read-admin`, `build`, `release-operate`, `release-manage` or `manage`. Repeat for several. Without it, read and build. `read` is always included.                                           |
 | `--ask-first ABILITY`          | `create`: calls that need this ability wait until a person approves them in Oore. Repeat for several. Gives the token the ability too. Not for `read` or `read-admin`. See [ask a person first](/team/api-tokens#ask-a-person-first). |
 | `--service-account NAME_OR_ID` | `create`: make the token for this service account, so it acts as the account rather than you. Owners and admins only. See [service accounts](/team/api-tokens#tokens-for-ci-jobs-and-agents-service-accounts).                        |
+| `--keep-old`                   | `rotate`: leave the old token working, so you can switch over first.                                                                                                                                                                  |
 | `--search TEXT`                | `list`: only tokens whose name contains the text.                                                                                                                                                                                     |
-| `--yes`                        | `revoke`: do not ask. Required when no terminal is attached.                                                                                                                                                                          |
+| `--yes`                        | `rotate` and `revoke`: do not ask. Required when no terminal is attached.                                                                                                                                                             |
 | `--json`                       | Print the daemon's response as JSON. For `create` it includes the token.                                                                                                                                                              |
 
 ```bash
@@ -64,6 +67,24 @@ release but nothing more:
 oore token create --name 'release watcher' --role developer \
   --app Coin --ability release-operate
 ```
+
+Before a token expires, replace it. The new one keeps the name, role, abilities,
+apps and ask-first choices:
+
+```bash
+export OORE_TOKEN="$(oore token rotate tok_123 --yes)"
+```
+
+Rotate only your own tokens and those of service accounts: a new token for
+someone else's would act as you. The token you sign in with must reach the same
+apps and last as long, must not ask a person first for more, and must not ask
+first for `manage`. Otherwise the command refuses and nothing changes. The old
+token ends only after the new one is printed. A token cannot replace itself, because one it
+makes ends when it does. Tokens that a chat app got by signing in, and tokens
+from before abilities existed, are made anew instead.
+
+[`oore whoami`](/reference/cli/oore-whoami) says what the token in use may do and
+when it ends.
 
 The notes about the new token go to standard error, so the command above
 captures only the token. Revoke it when the agent is done:

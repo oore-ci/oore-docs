@@ -31,6 +31,7 @@ says what an app still needs.
 | `next`        | Show what an app still needs                                       |
 | `login`       | Sign in on this device or from another, or import a token          |
 | `logout`      | Forget the saved session and end it on the server                  |
+| `whoami`      | Show who you are signed in as and what your token may do           |
 | `recovery`    | Mint a single-use browser recovery link on the backend host        |
 | `status`      | Show public setup status and authenticated runtime details         |
 | `runner`      | Register, start, install, configure, list or remove a build runner |
@@ -46,7 +47,7 @@ says what an app still needs.
 | `release`     | Read and drive store releases and release freezes                  |
 | `promote`     | Promote a build's release into another track                       |
 | `tester`      | Manage tester groups                                               |
-| `token`       | Create, list and revoke API tokens                                 |
+| `token`       | Create, list, replace and revoke API tokens                        |
 | `approval`    | List, approve and deny the calls that wait for a person            |
 | `secret`      | Set, list and delete secrets                                       |
 | `signing`     | List, add and remove an app's signing identities                   |
@@ -97,6 +98,7 @@ and retires once `oore` has Linux builds; use `oore` where you can.
 - [`oore doctor`](/reference/cli/oore-doctor)
 - [`oore status`](/reference/cli/oore-status)
 - [`oore login` and `oore logout`](/reference/cli/oore-login)
+- [`oore whoami`](/reference/cli/oore-whoami)
 - [`oore find` and `oore docs`](/reference/cli/oore-find)
 - [`oore next`](/reference/cli/oore-next)
 - [`oore init`](/reference/cli/oore-init)
