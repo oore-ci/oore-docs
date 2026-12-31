@@ -16,12 +16,14 @@ on:
         description: Install the newest release of this channel, not of stable
       update_to:
         description: Also update from stable to this channel, and check that nothing is lost
+      from_version:
+        description: Install this release of update_to's channel first, and update in the web app
 
 permissions:
   contents: read
 
 concurrency:
-  group: golden-path-${{ github.ref }}
+  group: golden-path-${{ github.ref }}-${{ inputs.channel }}-${{ inputs.update_to }}-${{ inputs.from_version }}
   cancel-in-progress: true
 
 jobs:
@@ -41,6 +43,7 @@ jobs:
       - name: Build the CLI
         if: ${{ !inputs.channel }}
         env:
+          FROM_VERSION: ${{ inputs.from_version }}
           CORE_REF: ${{ inputs.core_ref || '49e0fb44e9a46010e3cd2403d0df2ac8a07ef9b4' }}
         run: |
           git init -q "$RUNNER_TEMP/oore" && cd "$RUNNER_TEMP/oore"
@@ -48,18 +51,22 @@ jobs:
           git checkout -q FETCH_HEAD
           # The CLI only works with a daemon of its own version, which here is
           # the newest release's.
-          latest="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
-          perl -pi -e "s/^version = .*/version = \"${latest##*/v}\"/" Cargo.toml
+          version="$FROM_VERSION"
+          [[ -n "$version" ]] ||
+            version="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/oore-ci/oore.build/releases/latest)"
+          perl -pi -e "s/^version = .*/version = \"${version##*v}\"/" Cargo.toml
           cargo build -q -p oore --bin oore
           echo "OORE_CLI=$PWD/target/debug/oore" >>"$GITHUB_ENV"
       - name: Follow the pages
         env:
-          OORE_CHANNEL: ${{ inputs.channel || 'stable' }}
+          OORE_CHANNEL: ${{ inputs.channel || (inputs.from_version && inputs.update_to) || 'stable' }}
+          OORE_VERSION: ${{ inputs.from_version || 'latest' }}
         run: tools/golden-path/mac.sh
       - name: Update
         if: inputs.update_to
         env:
           UPDATE_TO: ${{ inputs.update_to }}
+          UPDATE_IN: ${{ inputs.from_version && 'web' || 'terminal' }}
         run: tools/golden-path/mac-update.sh "$UPDATE_TO"
       - name: What went wrong
         if: failure()
@@ -76,6 +83,7 @@ jobs:
 
   linux:
     name: Docker and a Linux runner
+    if: ${{ !inputs.from_version }}
     # GitHub's own machine too, for the same reason.
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -107,6 +107,16 @@ const steps = {
     const command = page.getByText(/oore runner join http/).first()
     console.log(await command.innerText())
   },
+  // operate/maintain/upgrade: "opens Settings > Updates and selects Update Oore"
+  async update() {
+    page.setDefaultTimeout(15 * 60_000)
+    await page.goto(`${site}/settings/updates`)
+    const start = page.getByRole('button', { name: 'Update Oore' })
+    await start.click()
+    // It says so, and reloads into the new version.
+    await page.getByText('Up to date').first().waitFor()
+    console.log(await page.getByRole('main').innerText())
+  },
   async 'runners-online'(count) {
     await page.goto(`${site}/settings/runners`)
     await page.getByText(`${count} of ${count} online`).waitFor()

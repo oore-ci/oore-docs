@@ -21,8 +21,20 @@ settings_kept oore
 step 'A copy, then the update'
 oore backup create --output /tmp/before.tar.gz
 oore backup verify --input /tmp/before.tar.gz
-run operate/maintain/upgrade.mdx 'oore update --channel alpha' \
-  "$(block operate/maintain/upgrade.mdx 'oore update --channel alpha' | sed "s/alpha/$channel/")"
+if [[ "${UPDATE_IN:-terminal}" == web ]]; then
+  # The services look for releases too, and are refused like this machine is.
+  if [[ -n "${OORE_RELEASE_INDEX_BASE_URL:-}" ]]; then
+    sudo launchctl setenv OORE_RELEASE_INDEX_BASE_URL "$OORE_RELEASE_INDEX_BASE_URL"
+    for service in oored oore-web; do
+      sudo launchctl kickstart -k "system/build.oore.$service"
+    done
+    sleep 10
+  fi
+  web update
+else
+  run operate/maintain/upgrade.mdx 'oore update --channel alpha' \
+    "$(block operate/maintain/upgrade.mdx 'oore update --channel alpha' | sed "s/alpha/$channel/")"
+fi
 [[ "$(oore version)" != "$from" ]] || stop "Still $from"
 oore version
 oore status | tee /tmp/status.txt
