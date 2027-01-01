@@ -1,6 +1,7 @@
 name: Publish
-# Tells oore-ci/oore to put main live once it has passed Validate. Core holds
-# the Pages credentials and chooses the commit, so nothing is passed along.
+# Tells core, the oore repository in the same organization, to put main live
+# once it has passed Validate. Core holds the Pages credentials and chooses the
+# commit, so nothing is passed along.
 on:
   workflow_run:
     workflows: [Validate]
@@ -18,12 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Start Publish sites in oore-ci/oore
+      - name: Start Publish sites in core
         env:
           GH_TOKEN: ${{ secrets.PUBLISH_SITES_TOKEN }}
+          CORE: ${{ github.repository_owner }}/oore
         run: |
           if [[ -z "$GH_TOKEN" ]]; then
-            echo '::error::Set the PUBLISH_SITES_TOKEN secret (Actions write on oore-ci/oore), or dispatch Publish sites there by hand.'
+            echo "::error::Set the PUBLISH_SITES_TOKEN secret (Actions write on $CORE), or dispatch Publish sites there by hand."
             exit 1
           fi
-          gh workflow run publish-sites.yml --repo oore-ci/oore --ref master
+          gh workflow run publish-sites.yml --repo "$CORE" --ref master
