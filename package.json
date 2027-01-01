@@ -12,6 +12,7 @@
     "test": "bun test tools"
   },
   "dependencies": {
+    "@base-ui/react": "^1.7.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "fumadocs-core": "16.15.4",

@@ -5,7 +5,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs'
 import { DocsPage, type DocsPageProps } from 'fumadocs-ui/layouts/docs/page'
 import { useMemo, type ReactNode } from 'react'
 
-import StaticSearchDialog from '@/components/search'
+import { LazySearchDialog } from '@/components/lazy-search'
 import { baseOptions, DocsRootProvider } from '@/lib/layout.shared'
 
 export function DocsShell({
@@ -30,7 +30,7 @@ export function DocsShell({
     <DocsRootProvider
       pathname={pathname}
       params={params}
-      search={{ SearchDialog: StaticSearchDialog }}
+      search={{ SearchDialog: LazySearchDialog }}
     >
       <DocsLayout {...baseOptions()} tree={loadedTree}>
         {children}
