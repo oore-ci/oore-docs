@@ -1,6 +1,6 @@
 ---
 title: '`oore approval`'
-description: 'List, approve and deny the calls that API tokens may make only once a person says yes.'
+description: 'See what waits for your approval, and answer the calls that API tokens may make only once a person says yes.'
 ---
 
 ```text
@@ -18,11 +18,14 @@ Only a person can answer, so sign in with
 [`oore login`](/reference/cli/oore-login). An API token gets
 `approval_needs_person`. You can approve only what you could do yourself.
 
-| Subcommand | Effect                                                                                         |
-| ---------- | ---------------------------------------------------------------------------------------------- |
-| `list`     | List waiting calls. `--all` adds answered and expired ones. An API token sees only its own.    |
-| `approve`  | Show the call, ask, and run it once as the token that asked. Fails when the call itself fails. |
-| `deny`     | Show the call, ask, and refuse it.                                                             |
+| Subcommand | Effect                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| `list`     | List the builds and calls that wait. `--all` adds answered and expired calls. An API token sees only its own calls. |
+| `approve`  | Show the call, ask, and run it once as the token that asked. Fails when the call itself fails.                      |
+| `deny`     | Show the call, ask, and refuse it.                                                                                  |
+
+Answer a build with
+[`oore build approve` or `oore build reject`](/reference/cli/oore-build-control).
 
 `approve` always asks, and works only in a terminal. `deny` needs `--yes` when
 no terminal is attached.

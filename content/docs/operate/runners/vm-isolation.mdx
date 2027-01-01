@@ -63,10 +63,10 @@ no restart. Run `oore doctor` on the Runner Mac to confirm that it finds Tart.
 
 ## 2. Turn on VM isolation
 
-For a pipeline that builds from its own settings, set `isolation` to `vm` in
-its `execution_config` through the
-[Update pipeline](/openapi/operations/update_pipeline) operation; the web
-app has no field for it yet.
+For a pipeline that builds from its own settings, open its **Settings** tab,
+edit **Builds** and turn on **Build in a fresh VM**, from version 0.1.56. In
+earlier versions, set `isolation` to `vm` in its `execution_config` with the
+[Update pipeline](/openapi/operations/update_pipeline) operation.
 
 If the repository has a `.oore.yaml`, set `isolation` there instead. The file
 wins over the pipeline's settings when it exists:

@@ -1,16 +1,20 @@
 ---
-title: '`oore app` and `oore pipeline list`'
-description: 'Add an app, list apps and pipelines, and name apps, pipelines and builds the way people do.'
+title: '`oore app`, and `oore pipeline list`, `update` and `delete`'
+description: 'Add, change and delete apps, list and change pipelines, and name apps, pipelines and builds the way people do.'
 ---
 
 ```text
 oore app add [REPOSITORY|PATH] [--name NAME] [--branch BRANCH] [--json]
 oore app list [--search TEXT] [--json]
-oore app member list                     --app <NAME|ID> [--json]
+oore app update <APP> [--name NAME] [--description TEXT] [--default-branch BRANCH] [--auto-add-pipelines true|false] [--json]
+oore app delete <APP> [--yes] [--json]
+oore app member list                     [--app <NAME|ID>] [--json]
 oore app member add <USER>               --app <NAME|ID> [--role ROLE] [--json]
 oore app member set-role <USER> <ROLE>   --app <NAME|ID> [--json]
 oore app member remove <USER>            --app <NAME|ID> [--yes] [--json]
 oore pipeline list [--app <NAME|ID>] [--search TEXT] [--json]
+oore pipeline update <PIPELINE> [--app <NAME|ID>] [--name NAME] [--config-file PATH] [--timeout MINUTES] [--enable | --disable] [--json]
+oore pipeline delete <PIPELINE> [--app <NAME|ID>] [--yes] [--json]
 ```
 
 ## Add an app
@@ -51,6 +55,24 @@ pl_77e2    Pull requests     Coin  checks
 `oore pipeline list` without `--app` lists the pipelines of every app you
 can see.
 
+## Change or delete an app or a pipeline
+
+From version 0.1.56:
+
+```bash
+oore app update Coin --name "Coin by Zerodha"
+oore pipeline update Coin/Nightly --disable
+oore pipeline update Coin/Release --config-file .oore.release.yaml --timeout 90
+oore pipeline delete Coin/Nightly
+```
+
+Nothing starts a pipeline that is disabled, until `--enable`.
+
+`delete` says what goes and asks. Without a terminal it needs `--yes`. An app
+goes with its pipelines, builds, files and releases, and a pipeline with its
+builds, files, secrets and settings. Neither can be undone. Oore refuses while
+builds run or a release is on its way out.
+
 ## Give people an app
 
 `oore app member` lists and changes who can open an app. `USER` is an email, a
@@ -81,7 +103,8 @@ Every command takes what Oore shows on screen, as well as an ID:
 | A build    | Its number, such as `48`, `Coin#48` when several apps have one, or `latest` |
 
 Names match whole and ignore case. In a clone of an app's repository, commands
-that need an app use that one when you leave `--app` out.
+that need an app use that one when you leave `--app` out. Before version 0.1.56
+this worked only for an app whose name contains the repository's full name.
 
 When a name matches more than one, the command fails with exit code `1` and
 code `ambiguous_name`, and lists the matches. Add `--app` to narrow it, or pass

@@ -4,10 +4,10 @@ description: 'Read, write and draft the release notes of an app version.'
 ---
 
 ```text
-oore notes show  --app <NAME|ID> --version <VERSION> [--json]
-oore notes set   --app <NAME|ID> --version <VERSION> (--text TEXT | --file PATH)
+oore notes show  [--app <NAME|ID>] --version <VERSION> [--json]
+oore notes set   [--app <NAME|ID>] --version <VERSION> (--text TEXT | --file PATH)
                  [--locale LOCALE=PATH]... [--json]
-oore notes draft --app <NAME|ID> --version <VERSION> [--json]
+oore notes draft [--app <NAME|ID>] --version <VERSION> [--json]
 ```
 
 Release notes belong to an app version, such as `2.5.1` from `pubspec.yaml`,
@@ -22,14 +22,14 @@ and needs a signed-in session.
 | `set`      | Save the notes. Needs upload access to the project. Refused with `notes_in_repository` when they come from a file in the repository. |
 | `draft`    | Print notes drafted from the commit titles since the last released version. Nothing is saved.                                        |
 
-| Option                 | Effect                                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `--app <NAME           | ID>`                                                                                            | The app the version belongs to, by name or ID. Required. |
-| `--version VERSION`    | The app version without the `+build` number. Required.                                          |
-| `--text TEXT`          | `set`: the notes in the default language.                                                       |
-| `--file PATH`          | `set`: read the notes from a file, or from standard input with `-`.                             |
-| `--locale LOCALE=PATH` | `set`: notes in another language from a file. Repeat for several; replaces the saved languages. |
-| `--json`               | Print the daemon's response as JSON.                                                            |
+| Option                 | Effect                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `--app APP`            | The app the version belongs to, by name or ID. Without it, the app of the repository you are in. |
+| `--version VERSION`    | The app version without the `+build` number. Required.                                           |
+| `--text TEXT`          | `set`: the notes in the default language.                                                        |
+| `--file PATH`          | `set`: read the notes from a file, or from standard input with `-`.                              |
+| `--locale LOCALE=PATH` | `set`: notes in another language from a file. Repeat for several; replaces the saved languages.  |
+| `--json`               | Print the daemon's response as JSON.                                                             |
 
 ```bash
 oore notes draft --app Coin --version 2.5.1 > notes.txt

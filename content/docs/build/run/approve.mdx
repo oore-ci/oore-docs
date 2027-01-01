@@ -33,6 +33,10 @@ audit log.
 Oore cancels a build that nobody decides on in time: after 7 days, unless the
 pipeline's **Approval timeout** says otherwise.
 
+In a terminal, from version 0.1.56, `oore approval list` shows the builds you
+may decide on, and [`oore build approve` or `oore build reject`](/reference/cli/oore-build-control)
+answers one.
+
 The same decisions are available through
 [Approve build](/openapi/operations/approve_build) and
 [Reject build](/openapi/operations/reject_build).
