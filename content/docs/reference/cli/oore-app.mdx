@@ -66,7 +66,8 @@ oore pipeline update Coin/Release --config-file .oore.release.yaml --timeout 90
 oore pipeline delete Coin/Nightly
 ```
 
-Nothing starts a pipeline that is disabled, until `--enable`.
+Pushes and schedules do not start a disabled pipeline until `--enable`. A
+person still can.
 
 `delete` says what goes and asks. Without a terminal it needs `--yes`. An app
 goes with its pipelines, builds, files and releases, and a pipeline with its

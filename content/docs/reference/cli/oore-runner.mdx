@@ -46,8 +46,9 @@ oore runner delete office-mac-1
 
 `--labels` replaces the labels you added, and `--labels ""` removes them. The
 labels Oore detects stay. `--max-builds` is how many builds run at the same
-time, from 1 to 8. A removed runner takes no more builds. Run
-`oore runner uninstall-service` on its machine to stop the service too.
+time, from 1 to 8. A removed runner can no longer connect, and it stays in the
+list, offline, when builds ran on it. Run `oore runner uninstall-service` on its
+machine to stop the service too.
 
 ## `oore runner join`
 
