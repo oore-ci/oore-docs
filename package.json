@@ -9,7 +9,11 @@
     "preview": "astro preview --host 127.0.0.1 --port 4173",
     "types:check": "astro check",
     "lint": "astro sync && oxlint --type-aware .",
-    "test": "bun test tools"
+    "test": "bun test tools",
+    "checks": "astro sync && bun run --parallel --no-exit-on-error check:format check:lint check:types test",
+    "check:format": "oxfmt --check .",
+    "check:lint": "oxlint --type-aware .",
+    "check:types": "astro check --noSync"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

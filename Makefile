@@ -30,4 +30,7 @@ format:
 format-check:
 	bun run oxfmt --check .
 
-validate: format-check lint test check-types build
+# The checks only read, so they run side by side. The build writes, so it waits.
+validate:
+	bun run checks
+	$(MAKE) build
