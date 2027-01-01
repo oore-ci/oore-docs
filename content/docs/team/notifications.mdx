@@ -104,7 +104,7 @@ To stop a channel without losing its settings, select **Disable** in its menu.
 
 Oore works out who to mention in this order:
 
-1. **Slack member IDs on the channel.** Each entry maps an Oore sign-in email or a Git username to a Slack member ID, such as `dev@example.com` to `U0123ABCD`. The web app has no field for them yet: set `slack_mentions` with [Update notification channel](/openapi/operations/update_notification_channel). Builds started from Oore or the API match the sign-in email. Builds triggered by a Git push or merge request match the Git username. Releases match the email of the person who acted. This needs no bot token, so it works with an incoming webhook alone.
+1. **Slack member IDs on the channel.** Each entry maps an Oore sign-in email or a Git username to a Slack member ID, such as `dev@example.com` to `U0123ABCD`. Fill in **Mentions** on the channel, from version 0.1.56: one person a line, the email or username first, then the member ID. In earlier versions, set `slack_mentions` with [Update notification channel](/openapi/operations/update_notification_channel). Builds started from Oore or the API match the sign-in email. Builds triggered by a Git push or merge request match the Git username. Releases match the email of the person who acted. This needs no bot token, so it works with an incoming webhook alone.
 2. **The bot token.** If the email is not mapped, Oore looks it up with Slack's `users.lookupByEmail`. Git usernames cannot be looked up this way, so map them under Slack member IDs.
 3. **Plain text.** Otherwise the message names the person by email or Git username without a mention.
 

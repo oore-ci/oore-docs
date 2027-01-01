@@ -14,6 +14,8 @@ oore runner install-service [--config <PATH> | --managed-local [--daemon-url <UR
 oore runner rotate-token
 oore runner uninstall-service
 oore runner list [--json]
+oore runner update <RUNNER> [--name <NAME>] [--labels <LABELS>] [--max-builds <COUNT>] [--json]
+oore runner delete <RUNNER> [--yes] [--json]
 ```
 
 To add a build Mac, install the Runner profile instead. See [Add a Direct macOS runner](/operate/runners/direct). To add a Linux machine for Android builds, see [Add a Linux runner](/operate/runners/linux).
@@ -31,6 +33,22 @@ ID        NAME          STATUS  LABELS               LAST SEEN
 run_123   office-mac-1  online  macos,arm64,xcode-26 2026-11-16 20:44 UTC
 1 of 1 online.
 ```
+
+## `oore runner update` and `oore runner delete`
+
+Change or remove a registered runner, named by its name or ID. They need an
+Owner or Admin. From version 0.1.56.
+
+```bash
+oore runner update office-mac-1 --labels release,gpu --max-builds 2
+oore runner delete office-mac-1
+```
+
+`--labels` replaces the labels you added, and `--labels ""` removes them. The
+labels Oore detects stay. `--max-builds` is how many builds run at the same
+time, from 1 to 8. A removed runner can no longer connect, and it stays in the
+list, offline, when builds ran on it. Run `oore runner uninstall-service` on its
+machine to stop the service too.
 
 ## `oore runner join`
 

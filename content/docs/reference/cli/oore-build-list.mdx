@@ -6,13 +6,23 @@ description: 'Find builds by app, pipeline, branch, status, workflow or commit, 
 ```text
 oore build list [--app <NAME|ID>] [--pipeline <NAME|ID>] [--branch BRANCH]
                 [--status STATUS] [--workflow NAME] [--commit SHA] [--mine]
+                [--trigger KIND,...] [--actor WHO] [--since WHEN] [--before WHEN]
                 [--limit N] [--json]
 oore build show <BUILD> [--json]
 ```
 
 `oore build list` prints the newest builds first, 20 by default and up to 200.
 `--commit` takes a full SHA or a prefix. `--mine` keeps the builds you
-started.
+started and those of the apps you pinned.
+
+From version 0.1.56, `--trigger` keeps the builds started one way: `manual`,
+`api`, `schedule`, `push`, `pull_request` or `tag_push`. `--actor` takes the
+email of the person who started them. `--since` and `--before` take how long ago,
+such as `12h`, `7d` or `2w`, or a day in UTC, such as `2026-12-31`:
+
+```bash
+oore build list --app Coin --trigger schedule --since 7d
+```
 
 ```text
 $ oore build list --app Coin --status failed --limit 3

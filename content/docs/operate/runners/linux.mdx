@@ -117,8 +117,9 @@ Linux then, give it the `linux` label:
 
 - In `.oore.yaml`, set `runs_on: linux` and push it to the default branch.
   Pipelines that build from the file take the label from it.
-- For a pipeline without a file, set `runs_on` to `["linux"]` in its
-  `execution_config` through the API.
+- For a pipeline without a file, open its **Settings** tab, edit **Builds** and
+  enter `linux` in **Runner labels**, from version 0.1.56. In earlier versions,
+  set `runs_on` to `["linux"]` in its `execution_config` through the API.
 
 Oore rejects `runs_on: linux` for a pipeline that also builds iOS or macOS,
 or that uses `isolation: vm`. Split those into an Android pipeline and an iOS

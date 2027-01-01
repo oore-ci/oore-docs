@@ -197,8 +197,13 @@ approval, so the new release does not wait again.
 
 ### Choose who approves
 
-By default any app maintainer approves. To narrow or widen that, set the
-track's `approvers` through the API; the web app has no field for them yet:
+By default any app maintainer approves. To narrow or widen that, edit the track
+on the app's **Releases** tab: with **Needs approval** on, **Approved by**
+offers maintainers, developers and maintainers, maintainers and chosen people,
+or only chosen people, and **People** lists who you can choose. From version
+0.1.56.
+
+The API field is `approvers`:
 
 - `role`: `maintainer`, or `developer` for developers and maintainers. Leave
   it out for only named approvers.

@@ -31,6 +31,11 @@ replace the events, as described in
 | **Limits** > **Max size increase**                                | `size_budget.rules`            |
 | **Limits** > **Fail build if exceeded**                           | `size_budget.mode`             |
 
+A pipeline without a file also has **Builds**, which sets `execution_config`:
+the commands and files, and from version 0.1.56 the Flutter version, commands
+before and after, variables, what to add to the build number, runner labels and
+VM isolation.
+
 Growth limits in bytes (`max_increase_bytes`) are set through the API only.
 
 An update replaces each top-level field it names as a whole. To change one

@@ -24,6 +24,17 @@ found in the log, the failed tests with their first message line, the last
 lines of the failed step (40 by default, `--tail` up to 200), and the build's
 page.
 
+From version 0.1.56, it also says what a queued build waits for: an approval, a
+runner that is missing, offline or lacks a label, paused builds, its pipeline's
+limit, or the builds before it.
+
+```text
+$ oore build why latest
+Build #49 queued; it has not finished.
+Every runner is offline.
+Fix: Start one. `oore status` on its machine says what is wrong.
+```
+
 With `--json`, it prints the shape of `GET /v1/builds/{build_id}/diagnosis`:
 
 ```json
